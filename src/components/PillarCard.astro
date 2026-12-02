@@ -1,0 +1,16 @@
+---
+import type { ServicePage } from '../data/services';
+interface Props { s: ServicePage; showTags?: boolean }
+const { s, showTags = true } = Astro.props;
+---
+<article class="card card--link pillar">
+  {s.number && <span class="num" aria-hidden="true">{s.number}</span>}
+  <h3><a href={`/services/${s.slug}/`} class="stretched">{s.navTitle}</a></h3>
+  <p>{s.summary}</p>
+  {showTags && s.tags && <ul class="tags" aria-label="Capabilities">{s.tags.map((t) => <li>{t}</li>)}</ul>}
+  <span class="arrow-link more" aria-hidden="true">Explore service</span>
+</article>
+<style>
+  .num { font-family: var(--serif); font-size: 1.1rem; color: var(--burg); margin-bottom: 0.75rem; }
+  .more { margin-top: auto; color: var(--burg); }
+</style>

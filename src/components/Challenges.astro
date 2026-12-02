@@ -1,0 +1,230 @@
+---
+/**
+ * "What challenge are you trying to solve?" — scroll-driven feature list.
+ * Desktop: numbered challenges on the left; a sticky detail panel on the right cross-fades to the active one
+ * (activated by scrolling, hovering or keyboard focus). Mobile / no JS: each challenge shows its own details inline.
+ */
+import { getService } from '../data/services';
+
+const items = [
+  {
+    t: 'Need a website or app?',
+    d: 'Build a credible digital presence or a business application.',
+    href: '/services/website-development/',
+    pillar: 'product-technology-solutions',
+    help: ['Sitemap, messaging and conversion paths planned first', 'Fast, accessible, search-ready build', 'Working forms, tracking and handover'],
+    icon: '<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 9h18M8 21h8"/>',
+  },
+  {
+    t: 'Want to build or improve a product?',
+    d: 'Move from idea and requirements to prototype, development and product improvement.',
+    href: '/services/mvp-product-development/',
+    pillar: 'product-technology-solutions',
+    help: ['Product discovery and a sharp MVP scope', 'Clickable prototype tested with users', 'Coordinated build in short iterations'],
+    icon: '<rect x="7" y="3" width="13" height="10" rx="2"/><rect x="4" y="10" width="13" height="10" rx="2"/>',
+  },
+  {
+    t: 'Business processes not working?',
+    d: 'Improve workflows, documentation, implementation and adoption.',
+    href: '/services/business-process-transformation/',
+    pillar: 'business-process-transformation',
+    help: ['Current- and target-state process maps', 'BRD / FRD and user stories your vendors can build from', 'UAT, SOPs and adoption support'],
+    icon: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.2 8.2l3.6 7.6M16.8 8.2l-3.6 7.6"/>',
+  },
+  {
+    t: 'Want to use AI in your business?',
+    d: 'Find practical automation opportunities and implement AI-enabled workflows.',
+    href: '/services/ai-intelligent-automation/',
+    pillar: 'ai-intelligent-automation',
+    help: ['AI opportunity map scored by value and risk', 'Workflow automations with human approval', 'Role-specific team training'],
+    icon: '<path d="M12 3l2 5.5L19.5 10 14 12l-2 6-2-6-5.5-2L10 8.5z"/>',
+  },
+  {
+    t: 'Need better sales presentations?',
+    d: 'Strengthen pitches, product demos, proposals and presales communication.',
+    href: '/services/sales-enablement-presales/',
+    pillar: 'business-growth-revenue-strategy',
+    help: ['Pitch deck restructured around buyer outcomes', 'Demo storyline and talk track per buyer role', 'Proposal template and RFP answer library'],
+    icon: '<path d="M4 18l5-5 4 3 7-8"/><path d="M15 8h5v5"/>',
+  },
+  {
+    t: 'Need more leads or visibility?',
+    d: 'Improve digital presence, search visibility and demand generation.',
+    href: '/services/digital-presence-demand-generation/',
+    pillar: 'digital-presence-demand-generation',
+    help: ['Digital presence and SEO audit', 'SEO, GEO and AEO fixes prioritised by value', 'Content plan and conversion tracking'],
+    icon: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+  },
+].map((it) => ({ ...it, pillarName: getService(it.pillar)?.navTitle ?? '' }));
+---
+<section class="chal" aria-labelledby="prob-h">
+  <div class="wrap">
+    <div class="chal-head">
+      <div>
+        <span class="eyebrow">Start with the problem</span>
+        <h2 id="prob-h" data-split>What challenge are you <em>trying to solve?</em></h2>
+      </div>
+      <p class="lede">Tell us what is holding your business back. We will help you identify a practical next step.</p>
+    </div>
+
+    <div class="chal-grid" data-chal>
+      <ol class="chal-list" role="list">
+        {items.map((it, i) => (
+          <li class:list={['row', { 'is-active': i === 0 }]} data-i={i}>
+            <a href={it.href} class="row-link">
+              <span class="row-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="row-main">
+                <span class="row-t">{it.t}</span>
+                <span class="row-d">{it.d}</span>
+              </span>
+              <span class="row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+            </a>
+            <span class="row-bar" aria-hidden="true"><i></i></span>
+            <!-- inline details (mobile / no-JS) -->
+            <ul class="row-help" role="list">{it.help.map((h) => <li>{h}</li>)}</ul>
+          </li>
+        ))}
+      </ol>
+
+      <div class="chal-panel" aria-hidden="true">
+        <div class="panel-card">
+          <div class="pc-glow"></div>
+          {items.map((it, i) => (
+            <div class:list={['pc', { 'is-on': i === 0 }]} data-i={i}>
+              <div class="pc-top">
+                <span class="pc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={it.icon} /></span>
+                <span class="pc-pillar">{it.pillarName}</span>
+              </div>
+              <p class="pc-k">How we help</p>
+              <p class="pc-t">{it.t}</p>
+              <ul class="pc-help">
+                {it.help.map((h, j) => <li><span class="pc-num">{j + 1}</span>{h}</li>)}
+              </ul>
+              <a href={it.href} class="pc-link" tabindex="-1">See how we approach it <span>→</span></a>
+            </div>
+          ))}
+          <div class="pc-progress"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .chal { padding-block: var(--section); background: var(--paper); border-top: 1px solid var(--line); }
+  .chal-head { display: grid; gap: 1.5rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  @media (min-width: 900px) { .chal-head { grid-template-columns: 1.4fr 1fr; } }
+  .chal-head h2 { margin: 0; max-width: 15ch; }
+  .chal-head em { color: var(--crimson); }
+  .chal-head .lede { margin: 0; }
+
+  .chal-grid { display: grid; gap: clamp(2rem, 4vw, 4rem); }
+  @media (min-width: 1000px) { .chal-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } }
+
+  /* list */
+  .chal-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+  .row { position: relative; margin: 0; border-bottom: 1px solid var(--line); }
+  .row-link { display: grid; grid-template-columns: 3rem 1fr 44px; gap: 1rem; align-items: center; padding: clamp(1.3rem, 2.6vw, 1.9rem) 0.25rem; color: var(--ink); text-decoration: none; }
+  .row-n { font: 600 0.85rem/1 var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; transition: color 0.4s; }
+  .row-t { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 2.6vw, 2.1rem); letter-spacing: -0.035em; line-height: 1.1; color: rgb(21 18 26 / 0.38); transition: color 0.5s var(--ease-out), transform 0.6s var(--ease-out); }
+  .row-d { display: block; margin-top: 0.4rem; font-size: 0.95rem; color: var(--ink-2); max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.6s var(--ease-out), opacity 0.4s; }
+  .row-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink-2); transition: background-color 0.4s, color 0.4s, transform 0.6s var(--ease-out), border-color 0.4s; }
+  .row-arrow svg { width: 18px; }
+  .row-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; }
+  .row-bar i { display: block; height: 100%; background: var(--crimson); transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease-out); }
+  .row-help { display: none; }
+
+  .row.is-active .row-t { color: var(--ink); transform: translateX(0.35rem); }
+  .row.is-active .row-n { color: var(--crimson); }
+  .row.is-active .row-d { max-height: 8rem; opacity: 1; }
+  .row.is-active .row-arrow { background: var(--ink); border-color: var(--ink); color: var(--ivory); transform: rotate(-45deg); }
+  .row.is-active .row-bar i { transform: scaleX(1); }
+  .row-link:hover .row-t { color: var(--ink); }
+  .row-link:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; border-radius: 8px; }
+
+  /* panel */
+  .chal-panel { display: none; }
+  @media (min-width: 1000px) { .chal-panel { display: block; position: sticky; top: 110px; } }
+  .panel-card { position: relative; overflow: hidden; min-height: 420px; border-radius: 28px; background: var(--ink); color: var(--ivory); padding: 2rem 2rem 3.25rem; box-shadow: 0 30px 70px -20px rgb(21 18 26 / 0.45); isolation: isolate; }
+  .pc-glow { position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; right: -20%; top: -30%; border-radius: 50%; background: radial-gradient(closest-side, rgb(166 30 52 / 0.75), transparent); transition: transform 1.2s var(--ease-out); }
+  .pc { position: absolute; inset: 2rem; opacity: 0; visibility: hidden; }
+  .pc.is-on { position: relative; inset: auto; opacity: 1; visibility: visible; }
+  .pc-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; }
+  .pc-ico { width: 56px; height: 56px; border-radius: 16px; background: rgb(246 241 232 / 0.08); border: 1px solid rgb(246 241 232 / 0.14); display: grid; place-items: center; color: var(--amber); }
+  .pc-ico svg { width: 26px; }
+  .pc-pillar { font: 600 0.75rem/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-2); border: 1px solid rgb(246 241 232 / 0.2); border-radius: 999px; padding: 0.5rem 0.8rem; }
+  .pc-k { font: 700 0.72rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); margin: 0 0 0.75rem; }
+  .pc-t { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 2.4vw, 2.1rem); letter-spacing: -0.035em; line-height: 1.1; margin: 0 0 1.5rem; }
+  .pc-help { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0.6rem; }
+  .pc-help li { margin: 0; display: flex; align-items: center; gap: 0.85rem; padding: 0.85rem 1rem; border-radius: 14px; background: rgb(246 241 232 / 0.06); border: 1px solid rgb(246 241 232 / 0.1); color: rgb(246 241 232 / 0.92); }
+  .pc-num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ivory); color: var(--ink); font: 700 0.75rem/26px var(--sans); text-align: center; }
+  .pc-link { color: var(--ivory); font-weight: 650; text-decoration: none; border-bottom: 1.5px solid var(--amber); padding-bottom: 2px; }
+  .pc-progress { position: absolute; left: 2rem; right: 2rem; bottom: 1.25rem; height: 2px; background: rgb(246 241 232 / 0.12); border-radius: 2px; }
+  .pc-progress span { display: block; height: 100%; width: calc(100% / 6); background: var(--amber); border-radius: 2px; transition: transform 0.7s var(--ease-out); }
+
+  /* Mobile: inline details for the active row */
+  @media (max-width: 999px) {
+    .row-help { display: grid; gap: 0.4rem; list-style: none; margin: 0; padding: 0 0.25rem 0 4rem; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.6s var(--ease-out), opacity 0.4s, padding 0.6s var(--ease-out); }
+    .row-help li { margin: 0; font-size: 0.92rem; color: var(--ink-2); padding-left: 1.1rem; position: relative; }
+    .row-help li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--crimson); }
+    .row.is-active .row-help { max-height: 12rem; opacity: 1; padding-bottom: 1.4rem; }
+    .row-link { grid-template-columns: 2.2rem 1fr 40px; }
+    .row-help { padding-left: 3.2rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .row-t, .row-d, .row-arrow, .row-bar i, .row-help, .pc-progress span, .pc-glow { transition: none; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const root = document.querySelector<HTMLElement>('[data-chal]');
+  if (root) {
+    const rows = [...root.querySelectorAll<HTMLElement>('.row')];
+    const pcs = [...root.querySelectorAll<HTMLElement>('.pc')];
+    const prog = root.querySelector<HTMLElement>('.pc-progress span');
+    const glow = root.querySelector<HTMLElement>('.pc-glow');
+    const motion = document.documentElement.classList.contains('motion');
+    let cur = 0;
+
+    const set = (i: number) => {
+      if (i === cur) return;
+      const prev = cur;
+      cur = i;
+      rows.forEach((r, j) => r.classList.toggle('is-active', j === i));
+      if (prog) prog.style.transform = `translateX(${i * 100}%)`;
+      if (glow) glow.style.transform = `translate(${(i % 2) * -30}%, ${i * 12}%)`;
+      if (!pcs.length) return;
+      if (!motion) { pcs.forEach((p, j) => p.classList.toggle('is-on', j === i)); return; }
+      const out = pcs[prev], inn = pcs[i];
+      gsap.killTweensOf([out, inn, ...inn.querySelectorAll('li, .pc-t, .pc-k, .pc-top, .pc-link')]);
+      gsap.to(out, { opacity: 0, y: -16, filter: 'blur(6px)', duration: 0.35, ease: 'power2.in', onComplete: () => { out.classList.remove('is-on'); gsap.set(out, { clearProps: 'all' }); } });
+      inn.classList.add('is-on');
+      gsap.set(inn, { opacity: 1, visibility: 'visible' });
+      gsap.fromTo(inn.querySelectorAll('.pc-top, .pc-k, .pc-t'), { opacity: 0, y: 18, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7, stagger: 0.06, delay: 0.2, ease: 'expo.out' });
+      gsap.fromTo(inn.querySelectorAll('.pc-help li'), { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.7, stagger: 0.08, delay: 0.32, ease: 'expo.out' });
+      gsap.fromTo(inn.querySelector('.pc-link'), { opacity: 0 }, { opacity: 1, duration: 0.5, delay: 0.55 });
+    };
+
+    // Hover / focus activates on any screen
+    rows.forEach((r, i) => {
+      r.addEventListener('pointerenter', () => set(i));
+      r.addEventListener('focusin', () => set(i));
+    });
+
+    // Scroll activates on desktop
+    if (motion) {
+      gsap.matchMedia().add('(min-width: 1000px)', () => {
+        rows.forEach((r, i) => ScrollTrigger.create({ trigger: r, start: 'top 55%', end: 'bottom 55%', onToggle: (s) => s.isActive && set(i) }));
+        gsap.from(rows, { opacity: 0, y: 30, duration: 0.9, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: root, start: 'top 80%', once: true } });
+        gsap.from(root.querySelector('.panel-card'), { opacity: 0, y: 40, scale: 0.97, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: root, start: 'top 75%', once: true } });
+      });
+      gsap.matchMedia().add('(max-width: 999px)', () => {
+        rows.forEach((r, i) => ScrollTrigger.create({ trigger: r, start: 'top 60%', end: 'bottom 40%', onToggle: (s) => s.isActive && set(i) }));
+      });
+    }
+  }
+</script>

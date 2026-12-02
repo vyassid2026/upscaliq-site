@@ -1,0 +1,99 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import { industries, type Industry } from '../../data/industries';
+import { getService } from '../../data/services';
+import { getCaseStudy } from '../../data/caseStudies';
+import { bookHref } from '../../config/site';
+
+export function getStaticPaths() {
+  return industries.map((i) => ({ params: { slug: i.slug }, props: { i } }));
+}
+const { i } = Astro.props as { i: Industry };
+const svc = i.services.map(getService).filter((x) => !!x);
+const cases = i.caseStudies.map(getCaseStudy).filter((x) => !!x);
+const others = industries.filter((x) => x.slug !== i.slug);
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: i.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+---
+<Layout title={i.seoTitle} description={i.description} breadcrumbs={[{ name: 'Industries', href: '/industries/' }, { name: i.name, href: `/industries/${i.slug}/` }]} jsonLd={[faqLd]}>
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Industry · {i.name}</span>
+      <h1>{i.h1}</h1>
+      <p class="lede">{i.intro}</p>
+      <div class="btn-row" style="margin-top:2rem"><a href={bookHref} class="btn btn--primary" data-event="book_discovery_click">Discuss Your Requirement</a></div>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="ctx-h">
+    <div class="wrap split">
+      <div><span class="eyebrow">Our perspective</span><h2 id="ctx-h">Why context comes first</h2></div>
+      <div class="prose">
+        <p class="lede" style="color:var(--ink)">{i.context}</p>
+        <p class="voc-h">Language we work in</p>
+        <ul class="tags voc">{i.vocabulary.map((v) => <li>{v}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand" aria-labelledby="ch-h">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Common challenges</span><h2 id="ch-h">What we usually find</h2></div>
+      <div class="grid grid-2">{i.challenges.map((c) => <div class="card"><h3>{c.title}</h3><p>{c.text}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="hw-h">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">How we help</span><h2 id="hw-h">Where Upscaliq fits</h2></div>
+      <ol class="hw">{i.howWeHelp.map((h, n) => <li><span class="n" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span><div><h3>{h.title}</h3><p>{h.text}</p></div></li>)}</ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="svc-h">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">Relevant services</span><h2 id="svc-h">Services for {i.name.toLowerCase()} businesses</h2></div>
+      <div class="grid grid-4">
+        {svc.map((s) => (
+          <article class="card card--link">
+            <h3><a href={`/services/${s!.slug}/`} class="stretched">{s!.navTitle}</a></h3>
+            <p>{s!.summary}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {cases.length > 0 && (
+    <section class="section section--paper" aria-labelledby="cs-h">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Experience</span><h2 id="cs-h">Related work</h2></div>
+        <div class="grid grid-3">{cases.map((c) => <CaseCard c={c!} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <Faq items={i.faqs} />
+
+  <section class="section--tight section--sand">
+    <div class="wrap others">
+      <span class="muted small">Other industries:</span>
+      {others.map((o) => <a href={`/industries/${o.slug}/`}>{o.name}</a>)}
+    </div>
+  </section>
+
+  <CtaBand heading={`Working in ${i.name.toLowerCase()}?`} text="Tell us what is slowing your team down. We will share how we would approach it." cta="Discuss Your Requirement" />
+</Layout>
+
+<style>
+  .voc-h { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--burg); margin: 1.5rem 0 0.5rem; }
+  .hw { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .hw li { margin: 0; display: flex; gap: 1.25rem; }
+  .hw .n { font-family: var(--serif); font-size: 1.8rem; color: var(--champ); line-height: 1; }
+  .hw h3 { color: var(--on-dark); }
+  .hw p { color: var(--on-dark-2); margin: 0; }
+  .others { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; align-items: center; padding-block: 1.75rem; }
+  .others a { font-weight: 600; }
+</style>

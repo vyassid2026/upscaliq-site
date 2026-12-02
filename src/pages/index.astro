@@ -1,0 +1,264 @@
+---
+import Layout from '../layouts/Layout.astro';
+import HeroClean from '../components/HeroClean.astro';
+import Challenges from '../components/Challenges.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Faq from '../components/Faq.astro';
+import TalkForm from '../components/TalkForm.astro';
+import PillarStack from '../components/PillarStack.astro';
+import Testimonials from '../components/Testimonials.astro';
+import { industries } from '../data/industries';
+import { caseStudies, typeLabel } from '../data/caseStudies';
+import { site, mailHref, telHref, whatsappHref } from '../config/site';
+
+const homeFaqs = [
+  { q: 'What does Upscaliq actually do?', a: 'We are a business growth and technology partner. We help startups and growing businesses with five things: growth and sales strategy, digital presence and lead generation, business process improvement, digital products and websites, and practical AI automation — from planning through to implementation.' },
+  { q: 'Who do you work with?', a: 'Startup founders, SaaS and technology companies, growing SMEs, pharmaceutical businesses and selected manufacturing companies — in India and internationally, including the USA, Australia, New Zealand and the Middle East.' },
+  { q: 'How does an engagement start, and how is it priced?', a: 'It starts with a free 30-minute discovery call. If there is a fit, we send a written proposal with a fixed scope, deliverables and price before any work begins, so there are no surprises. Work can be a one-off project, monthly advisory or team training.' },
+  { q: 'Do you build the software yourselves?', a: 'Strategy, requirements, product direction and delivery management are led by Upscaliq’s founder. Engineering, paid media and specialist design are delivered with vetted partners under that leadership — and we always tell you who is doing what.' },
+  { q: 'Do you guarantee results?', a: 'No honest partner can guarantee revenue, rankings or savings. We agree clear, measurable goals at the start and report on what actually changes.' },
+];
+
+const why = [
+  { t: 'Business-first', d: 'We understand the operating challenge before proposing a tool.' },
+  { t: 'Cross-functional', d: 'We connect strategy, requirements, product, process and delivery.' },
+  { t: 'Implementation focus', d: 'We move beyond recommendations into practical execution.' },
+  { t: 'Flexible delivery', d: 'We coordinate specialist delivery resources where required — and say so.' },
+  { t: 'Outcome-aware', d: 'We define how success will be measured before work begins.' },
+];
+
+const featured = ['saas-10-day-transformation', 'pharma-sales-distribution-workflows', 'ai-sales-product-enhancement', 'asset-management-rfid-platform']
+  .map((s) => caseStudies.find((c) => c.slug === s)!);
+const covers = ['crimson', 'lilac', 'amber', 'ink'];
+---
+<Layout
+  title="Business Growth & Technology Partner | Upscaliq"
+  description="Upscaliq helps startups and growing businesses grow revenue, fix processes, build digital products and use practical AI — from strategy to implementation."
+  jsonLd={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}
+>
+  <!-- a. HERO -->
+  <HeroClean />
+
+  <!-- b. WHAT CHALLENGES -->
+  <Challenges />
+
+  <!-- c. FIVE WAYS WE HELP -->
+  <PillarStack />
+
+  <!-- c2. HOW IT WORKS (added for clarity) -->
+  <HowItWorks />
+
+  <!-- d. BUSINESS CONTEXT -->
+  <section class="section bg-ivory" aria-labelledby="ind-h">
+    <div class="wrap">
+      <div class="section-head split-head">
+        <div>
+          <span class="eyebrow">Industries</span>
+          <h2 id="ind-h" data-split>Business context <em>matters.</em></h2>
+        </div>
+        <p class="lede">The right solution starts with understanding the way your industry works.</p>
+      </div>
+      <ul class="ind-list" role="list">
+        {industries.map((ind, i) => (
+          <li class="ind-row">
+            <a href={`/industries/${ind.slug}/`}>
+              <span class="ind-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="ind-name">{ind.name}</span>
+              <span class="ind-text">{ind.cardText}</span>
+              <span class="ind-arrow" aria-hidden="true"></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- e. PRACTICAL EXPERIENCE (portfolio) -->
+  <section class="section bg-paper" aria-labelledby="work-h">
+    <div class="wrap">
+      <div class="section-head split-head">
+        <div>
+          <span class="eyebrow">Selected work</span>
+          <h2 id="work-h" data-split>Practical experience. <em>Real business challenges.</em></h2>
+        </div>
+        <p class="lede">Anonymised examples from Upscaliq engagements and the founder’s professional experience — each clearly labelled.</p>
+      </div>
+      <div class="work-grid">
+        {featured.map((c, i) => (
+          <article class="work-card">
+            <div class={`work-cover bg-${covers[i]}`} data-tilt>
+              <span class="work-type">{typeLabel[c.type]}</span>
+              <span class="work-cap">{c.capability}</span>
+            </div>
+            <h3><a href={`/work/${c.slug}/`} class="stretched">{c.title}</a></h3>
+            <p>{c.challenge}</p>
+          </article>
+        ))}
+      </div>
+      <div class="center-cta"><a href="/work/" class="btn btn--ink btn--arrow" data-magnetic>See all case studies</a></div>
+    </div>
+  </section>
+
+  <!-- f. WHY UPSCALIQ (with "We bring business strategy…" statement) -->
+  <section class="section bg-ink why" aria-labelledby="why-h">
+    <div class="wrap">
+      <span class="eyebrow eyebrow--amber">Why Upscaliq</span>
+      <h2 id="why-h" class="why-h" data-split>Business thinking. <em>Technology execution.</em></h2>
+      <p class="statement-text" data-scrub-words>We bring business strategy, technology and implementation together — from identifying the problem to designing and implementing the solution.</p>
+      <div class="why-grid">
+        <ul class="facts" role="list">
+          <li><span class="fact-n" data-count="11" data-suffix="+">11+</span><span class="fact-l">years of founder experience in SaaS, implementation, product and presales</span></li>
+          <li><span class="fact-n" data-count="5">5</span><span class="fact-l">service pillars, from growth strategy to AI automation</span></li>
+          <li><span class="fact-n" data-count="4">4</span><span class="fact-l">focus industries with real domain context</span></li>
+          <li><span class="fact-n" data-count="1">1</span><span class="fact-l">accountable lead — every engagement is founder-led</span></li>
+        </ul>
+        <ol class="why-list" role="list">
+          {why.map((w, i) => (
+            <li><span class="why-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span><div><h3>{w.t}</h3><p>{w.d}</p></div></li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- g. TESTIMONIALS -->
+  <Testimonials heading="What clients value" />
+
+  <!-- g2. FAQ (added for clarity) -->
+  <Faq items={homeFaqs} heading="Questions people ask first" openFirst />
+
+  <!-- h + i. LET'S TALK -->
+  <section class="section bg-crimson talk" id="lets-talk" aria-labelledby="talk-sec-h">
+    <div class="wrap talk-grid">
+      <div class="talk-copy">
+        <span class="eyebrow eyebrow--amber">Let’s talk</span>
+        <h2 id="talk-sec-h" class="final-h" data-split>Have a business challenge <em>in mind?</em></h2>
+        <p class="lede">Share a few details and we’ll get back within one business day with a practical next step.</p>
+        <ul class="talk-alt" role="list">
+          <li><a href={whatsappHref} rel="noopener" target="_blank">WhatsApp us<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href={mailHref}>{site.contact.email}</a></li>
+          <li><a href={telHref}>{site.contact.phoneDisplay}</a></li>
+        </ul>
+      </div>
+      <div class="talk-card">
+        <TalkForm id="home-form" tone="dark" />
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* MARQUEE */
+  .band-amber { background: var(--amber); color: var(--ink); padding-block: clamp(1rem, 2vw, 1.5rem); border-block: 1.5px solid var(--ink); }
+  .marquee-track { padding-left: 1.5rem; }
+
+  /* STATEMENT */
+  .statement-text { font-family: var(--display); font-weight: 600; font-size: clamp(1.9rem, 4.4vw, 3.8rem); line-height: 1.08; letter-spacing: -0.04em; max-width: 22ch; margin: 0 0 clamp(3rem, 7vw, 5rem); }
+  .facts { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .facts li { margin: 0; border-top: 1.5px solid rgb(246 241 232 / 0.25); padding-top: 1.25rem; }
+  .fact-n { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(3.5rem, 7vw, 6rem); line-height: 1; letter-spacing: -0.05em; color: var(--amber); }
+  .fact-l { display: block; color: var(--on-dark-2); margin-top: 0.6rem; max-width: 26ch; }
+
+  /* split section heads */
+  .split-head { max-width: none; display: grid; gap: 1.5rem; align-items: end; }
+  @media (min-width: 900px) { .split-head { grid-template-columns: 1.4fr 1fr; } }
+  .split-head h2 { margin-bottom: 0; max-width: 16ch; }
+  .split-head .lede { margin: 0; }
+  h2 em { color: var(--crimson); }
+
+  /* PROBLEM CARDS */
+  .problems { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); }
+  .prob { position: relative; margin: 0; border-radius: var(--radius); padding: 1.75rem 1.75rem 4.5rem; min-height: 260px; background: var(--paper); border: 1.5px solid var(--ink); overflow: hidden; isolation: isolate; transition: color 0.4s var(--ease-out); }
+  .prob::before { content: ''; position: absolute; inset: 0; z-index: -1; transform: translateY(101%); transition: transform 0.55s var(--ease-out); border-radius: inherit; }
+  .prob-lilac::before { background: var(--lilac); } .prob-amber::before { background: var(--amber); } .prob-crimson::before { background: var(--crimson); } .prob-ink::before { background: var(--ink); }
+  .prob:hover::before, .prob:focus-within::before { transform: none; }
+  .prob-crimson:hover, .prob-ink:hover, .prob-crimson:focus-within, .prob-ink:focus-within { color: var(--ivory); }
+  .prob-crimson:hover p, .prob-ink:hover p, .prob-crimson:focus-within p, .prob-ink:focus-within p { color: rgb(246 241 232 / 0.85); }
+  .prob-n { font: 700 0.8rem/1 var(--sans); letter-spacing: 0.12em; opacity: 0.6; }
+  .prob h3 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); letter-spacing: -0.03em; margin: 1rem 0 0.6rem; max-width: 16ch; }
+  .prob h3 a { color: inherit; text-decoration: none; }
+  .prob h3 a::after { content: ''; position: absolute; inset: 0; }
+  .prob h3 a:focus-visible { outline: none; }
+  .prob:focus-within { outline: 3px solid var(--coral); outline-offset: 3px; }
+  .prob p { color: var(--ink-2); margin: 0; transition: color 0.4s; }
+  .prob-go { position: absolute; right: 1.25rem; bottom: 1.25rem; width: 46px; height: 46px; border-radius: 50%; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6f1e8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/18px no-repeat; transition: transform 0.5s var(--ease-out); }
+  .prob:hover .prob-go { transform: rotate(-45deg) scale(1.08); }
+  .prob-ink:hover .prob-go, .prob-crimson:hover .prob-go { background-color: var(--amber); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315121a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+
+  /* INDUSTRIES */
+  .ind-list { list-style: none; padding: 0; margin: 0; border-top: 1.5px solid var(--ink); }
+  .ind-row { margin: 0; border-bottom: 1.5px solid var(--ink); }
+  .ind-row a { position: relative; display: grid; grid-template-columns: 3rem 1fr auto; gap: 1rem; align-items: center; padding: clamp(1.25rem, 3vw, 2rem) 0.5rem; color: var(--ink); text-decoration: none; isolation: isolate; overflow: hidden; }
+  @media (min-width: 900px) { .ind-row a { grid-template-columns: 4rem 1.2fr 1fr 60px; } }
+  .ind-row a::before { content: ''; position: absolute; inset: 0; background: var(--amber); z-index: -1; transform: scaleY(0); transform-origin: bottom; transition: transform 0.5s var(--ease-out); }
+  .ind-row a:hover::before, .ind-row a:focus-visible::before { transform: scaleY(1); }
+  .ind-n { font: 700 0.85rem/1 var(--sans); opacity: 0.6; }
+  .ind-name { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 4vw, 3.2rem); letter-spacing: -0.04em; line-height: 1; transition: transform 0.5s var(--ease-out); }
+  .ind-row a:hover .ind-name { transform: translateX(0.75rem); }
+  .ind-text { display: none; color: var(--ink-2); }
+  @media (min-width: 900px) { .ind-text { display: block; } }
+  .ind-arrow { width: 52px; height: 52px; border-radius: 50%; border: 1.5px solid var(--ink); background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2315121a' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/18px no-repeat; transition: transform 0.5s var(--ease-out), background-color 0.3s; justify-self: end; }
+  .ind-row a:hover .ind-arrow { transform: rotate(-45deg); background-color: var(--ivory); }
+
+  /* WORK */
+  .work-grid { display: grid; gap: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2vw, 1.75rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .work-card { position: relative; }
+  .work-cover { aspect-ratio: 16 / 10; border-radius: var(--radius); padding: 1.5rem; display: flex; flex-direction: column; justify-content: space-between; margin-bottom: 1.25rem; overflow: hidden; will-change: transform; }
+  .work-type { align-self: flex-start; font: 700 0.75rem/1 var(--sans); letter-spacing: 0.1em; text-transform: uppercase; border: 1.5px solid currentColor; border-radius: 999px; padding: 0.45rem 0.8rem; }
+  .work-cap { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 3vw, 2.6rem); letter-spacing: -0.04em; line-height: 1; max-width: 14ch; transition: transform 0.6s var(--ease-out); }
+  .work-card:hover .work-cap { transform: translateY(-6px); }
+  .work-card h3 { font-size: 1.3rem; margin-bottom: 0.4rem; }
+  .work-card h3 a { color: inherit; text-decoration: none; }
+  .work-card h3 a::after { content: ''; position: absolute; inset: 0; }
+  .work-card:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+  .work-card p { color: var(--ink-2); margin: 0; }
+  .work-card:focus-within { outline: 3px solid var(--coral); outline-offset: 6px; border-radius: var(--radius); }
+  .work-card h3 a:focus-visible { outline: none; }
+  .center-cta { margin-top: clamp(2.5rem, 5vw, 3.5rem); display: flex; justify-content: center; }
+
+  /* WHY (ink) */
+  .why-h { max-width: 14ch; }
+  .why-h em { color: var(--amber) !important; }
+  .why .statement-text { color: var(--ivory); }
+  .why-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); }
+  @media (min-width: 960px) { .why-grid { grid-template-columns: 1fr 1.1fr; align-items: start; } .why .facts { grid-template-columns: 1fr 1fr; } }
+  .why .why-list li { border-color: rgb(246 241 232 / 0.22) !important; }
+  .why .why-list h3 { color: var(--ivory); }
+  .why .why-list p { color: var(--on-dark-2) !important; }
+  .why .why-n { color: var(--amber) !important; }
+  /* LET'S TALK */
+  .talk-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  @media (min-width: 960px) { .talk-grid { grid-template-columns: 1fr 1fr; } }
+  .talk .final-h { font-size: clamp(2.6rem, 6.5vw, 5.8rem); }
+  .talk .lede { color: rgb(246 241 232 / 0.92); }
+  .talk-alt { list-style: none; padding: 0; margin: 2rem 0 0; display: grid; gap: 0.6rem; }
+  .talk-alt li { margin: 0; }
+  .talk-alt a { color: var(--ivory); font-weight: 650; font-size: 1.1rem; text-decoration: none; border-bottom: 1.5px solid rgb(246 241 232 / 0.4); padding-bottom: 2px; }
+  .talk-alt a:hover { border-color: var(--amber); color: var(--amber); }
+  .talk-card { background: rgb(21 18 26 / 0.22); border: 1px solid rgb(246 241 232 / 0.18); border-radius: var(--radius); padding: clamp(1.25rem, 3vw, 2rem); }
+  /* WHY */
+  .eyebrow--ink { color: var(--ink) !important; }
+  .lede--ink { color: var(--ink) !important; }
+  .bg-lilac h2 em { color: var(--crimson); }
+  .why-list { list-style: none; padding: 0; margin: 0; }
+  .why-list li { margin: 0; display: grid; grid-template-columns: 3.5rem 1fr; gap: 1rem; padding: 1.4rem 0; border-top: 1.5px solid var(--ink); }
+  .why-list li:last-child { border-bottom: 1.5px solid var(--ink); }
+  .why-n { font-family: var(--display); font-weight: 600; font-size: 1.6rem; color: var(--crimson); }
+  .why-list h3 { margin-bottom: 0.25rem; }
+  .why-list p { margin: 0; color: var(--ink); }
+
+  .founder .lede { color: var(--ink); }
+
+  /* FINAL CTA */
+  .final { padding-block: var(--section); }
+  .eyebrow--amber { color: var(--amber) !important; }
+  .final-h { font-size: clamp(2.8rem, 8vw, 7.5rem); line-height: 0.95; letter-spacing: -0.055em; max-width: 14ch; margin-bottom: clamp(2rem, 4vw, 3rem); }
+  .final-h em { color: var(--amber); }
+  .final-row { display: grid; gap: 2rem; align-items: end; }
+  @media (min-width: 900px) { .final-row { grid-template-columns: 1fr auto; } }
+  .final .lede { color: rgb(246 241 232 / 0.9); margin: 0; }
+  .btn--xl { min-height: 64px; font-size: 1.1rem; padding-left: 1.75rem; }
+  .btn--ghost-light { color: var(--ivory); border-color: rgb(246 241 232 / 0.6); background: transparent; }
+  .btn--ghost-light:hover { background: var(--ivory); color: var(--ink); }
+</style>
+

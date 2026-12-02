@@ -1,0 +1,42 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { pillars, childrenOf } from '../data/services';
+import { industries } from '../data/industries';
+import { caseStudies } from '../data/caseStudies';
+import { getCollection } from 'astro:content';
+const posts = await getCollection('insights');
+---
+<Layout title="Sitemap | Upscaliq" description="Every page on the Upscaliq website: services, industries, case studies, insights and company information in one place." breadcrumbs={[{ name: 'Sitemap', href: '/sitemap/' }]}>
+  <section class="section">
+    <div class="wrap">
+      <h1>Sitemap</h1>
+      <div class="cols">
+        <div>
+          <h2>Company</h2>
+          <ul><li><a href="/">Home</a></li><li><a href="/about/">About</a></li><li><a href="/contact/">Contact</a></li><li><a href="/privacy/">Privacy Policy</a></li><li><a href="/terms/">Terms</a></li></ul>
+        </div>
+        <div>
+          <h2><a href="/services/">Services</a></h2>
+          <ul>{pillars.map((p) => (
+            <li><a href={`/services/${p.slug}/`}>{p.navTitle}</a>
+              {childrenOf(p.slug).length > 0 && <ul>{childrenOf(p.slug).map((c) => <li><a href={`/services/${c.slug}/`}>{c.navTitle}</a></li>)}</ul>}
+            </li>))}
+          </ul>
+        </div>
+        <div>
+          <h2><a href="/industries/">Industries</a></h2>
+          <ul>{industries.map((i) => <li><a href={`/industries/${i.slug}/`}>{i.name}</a></li>)}</ul>
+          <h2><a href="/work/">Our Work</a></h2>
+          <ul>{caseStudies.map((c) => <li><a href={`/work/${c.slug}/`}>{c.title}</a></li>)}</ul>
+          <h2><a href="/insights/">Insights</a></h2>
+          <ul>{posts.map((p) => <li><a href={`/insights/${p.id}/`}>{p.data.title}</a></li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+<style>
+  .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  h2 { font-family: var(--sans); font-size: 1.15rem; font-weight: 700; margin-top: 1.5rem; }
+  ul ul { margin-top: 0.4rem; }
+</style>

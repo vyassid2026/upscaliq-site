@@ -1,0 +1,37 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, mailHref } from '../config/site';
+---
+<Layout title="Terms of Use | Upscaliq" description="Terms governing the use of the Upscaliq website, including content, case studies, intellectual property and limitation of liability." breadcrumbs={[{ name: 'Terms', href: '/terms/' }]}>
+  <section class="section">
+    <div class="wrap prose">
+      <h1>Terms of Use</h1>
+      <p class="muted">Last updated: 2 December 2026</p>
+      <p>These terms govern your use of www.upscaliq.com, operated by {site.legalName}. By using the website you agree to them.</p>
+
+      <h2>Information on this website</h2>
+      <p>Content on this website is general information about our services and approach. It is not professional advice for your specific situation, and it does not create a client relationship. Any engagement is governed by a separate written proposal or agreement.</p>
+
+      <h2>No guarantees of results</h2>
+      <p>Examples and case studies describe past work and are not a promise of similar outcomes. Results depend on many factors outside our control, and we do not guarantee revenue growth, search rankings, cost savings or other specific outcomes.</p>
+
+      <h2>Case studies and experience</h2>
+      <p>Case studies are anonymised. Those labelled “founder experience” describe work from the founder’s professional career, including roles held before Upscaliq was founded, and are not presented as Upscaliq client engagements.</p>
+
+      <h2>Intellectual property</h2>
+      <p>The text, design, logo and the Qai and Scalai characters on this website belong to Upscaliq unless stated otherwise. You may share links to our pages, but you may not copy or reuse our content or characters for commercial purposes without written permission.</p>
+
+      <h2>Third-party links</h2>
+      <p>Links to other websites (for example LinkedIn, Instagram or WhatsApp) are provided for convenience. We are not responsible for their content or practices.</p>
+
+      <h2>Limitation of liability</h2>
+      <p>To the extent permitted by law, Upscaliq is not liable for any loss arising from your use of, or reliance on, this website.</p>
+
+      <h2>Governing law</h2>
+      <p>These terms are governed by the laws of India. Any dispute will be subject to the jurisdiction of the competent courts in India.</p>
+
+      <h2>Contact</h2>
+      <p>Questions about these terms: <a href={mailHref}>{site.contact.email}</a>.</p>
+    </div>
+  </section>
+</Layout>

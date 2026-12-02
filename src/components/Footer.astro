@@ -1,0 +1,84 @@
+---
+import { site, bookHref, telHref, mailHref, whatsappHref } from '../config/site';
+import { pillars } from '../data/services';
+import { industries } from '../data/industries';
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="top">
+      <div class="about">
+        <p class="brand-name">upscaliq</p>
+        <p class="tag">{site.tagline}</p>
+        <p class="desc">{site.positioning}. {site.promise}</p>
+        <a href={bookHref} class="btn btn--primary" data-event="book_discovery_click">Book a Discovery Call</a>
+      </div>
+      <nav aria-label="Services">
+        <h2 class="col-h">Services</h2>
+        <ul>{pillars.map((p) => <li><a href={`/services/${p.slug}/`}>{p.navTitle}</a></li>)}</ul>
+      </nav>
+      <nav aria-label="Industries">
+        <h2 class="col-h">Industries</h2>
+        <ul>{industries.map((i) => <li><a href={`/industries/${i.slug}/`}>{i.name}</a></li>)}</ul>
+        <h2 class="col-h col-h--gap">Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/work/">Our Work</a></li>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/contact/">Contact</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h2 class="col-h">Contact</h2>
+        <ul class="contact">
+          <li><a href={mailHref}>{site.contact.email}</a></li>
+          <li><a href={telHref}>{site.contact.phoneDisplay}</a></li>
+          <li><a href={whatsappHref} rel="noopener" target="_blank">WhatsApp us<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li class="muted-dark">{site.contact.hours}</li>
+          <li class="muted-dark">{site.contact.location}</li>
+        </ul>
+        <ul class="social">
+          <li><a href={site.social.linkedin} rel="noopener" target="_blank">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+          <li><a href={site.social.instagram} rel="noopener" target="_blank">Instagram<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="giant" aria-hidden="true" data-reveal>upscaliq<span>.</span></p>
+    <div class="bottom">
+      <p>© {year} {site.legalName}. All rights reserved.</p>
+      <ul>
+        <li><a href="/privacy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/sitemap/">Sitemap</a></li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+
+<style>
+  .site-footer { background: var(--obs); color: var(--on-dark-2); padding-block: clamp(3.5rem, 7vw, 5rem) 2rem; font-size: 0.95rem; }
+  .site-footer a { color: var(--on-dark); text-decoration: none; }
+  .site-footer a:hover { color: var(--champ-lt); text-decoration: underline; }
+  .site-footer a.btn { color: var(--obs); text-decoration: none; }
+  .site-footer .btn--primary { background: var(--amber); }
+  .giant { font-family: var(--display); font-weight: 650; font-size: clamp(4.5rem, 19vw, 17rem); line-height: 0.8; letter-spacing: -0.07em; color: var(--ivory); margin: clamp(3rem, 6vw, 5rem) 0 0; text-align: center; }
+  .giant span { color: var(--crimson); }
+  .top { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
+  @media (min-width: 760px) { .top { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; } }
+  .brand-name { font-family: var(--display); font-weight: 650; letter-spacing: -0.04em; font-size: 1.9rem; color: var(--on-dark); margin: 0 0 0.25rem; }
+  .tag { color: var(--champ); font-weight: 600; margin-bottom: 0.75rem; }
+  .desc { max-width: 34ch; margin-bottom: 1.5rem; }
+  .col-h { font: 700 0.78rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--champ); margin-bottom: 1rem; }
+  .col-h--gap { margin-top: 1.75rem; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li + li { margin-top: 0.55rem; }
+  .muted-dark { color: var(--on-dark-2); }
+  .social { display: flex; gap: 1.25rem; margin-top: 1.25rem; }
+  .social li + li { margin-top: 0; }
+  .bottom { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid rgb(250 246 238 / 0.12); display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; font-size: 0.88rem; }
+  .bottom p { margin: 0; }
+  .bottom ul { display: flex; gap: 1.25rem; }
+  .bottom li + li { margin-top: 0; }
+
+</style>

@@ -1,0 +1,64 @@
+---
+import Layout from '../layouts/Layout.astro';
+import TalkForm from '../components/TalkForm.astro';
+import { site, telHref, mailHref, whatsappHref } from '../config/site';
+const contactLd = { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Upscaliq', url: `${site.url}/contact/` };
+---
+<Layout
+  title="Contact Upscaliq — Book a Discovery Call"
+  description="Book a 20–30 minute discovery call with Upscaliq. Tell us about your business challenge by form, email, phone or WhatsApp."
+  breadcrumbs={[{ name: 'Contact', href: '/contact/' }]}
+  jsonLd={[contactLd]}
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Contact</span>
+      <h1>Book a Discovery Call</h1>
+      <p class="lede">A 20–30 minute conversation about where your business is today, what you want to achieve and what practical next step makes sense. No obligation and no hard sell.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap contact-grid">
+      <div class="form-card card" id="talk-card">
+        <h2 class="fh">Tell us about your challenge</h2>
+        <p class="muted">We will reply within one business day to arrange a call at a time that suits you. Call times are in India Standard Time (IST, UTC+5:30) unless you tell us otherwise.</p>
+        <TalkForm id="talk" />
+      </div>
+
+      <aside class="side" aria-label="Other ways to reach us">
+        <div class="card">
+          <h2 class="sh">Prefer to talk now?</h2>
+          <ul class="ways">
+            <li><span class="lbl">Email</span><a href={mailHref}>{site.contact.email}</a></li>
+            <li><span class="lbl">Phone</span><a href={telHref}>{site.contact.phoneDisplay}</a></li>
+            <li><span class="lbl">WhatsApp</span><a href={whatsappHref} rel="noopener" target="_blank">Message us on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+            <li><span class="lbl">Hours</span>{site.contact.hours}</li>
+            <li><span class="lbl">Location</span>{site.contact.location}</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h2 class="sh">What happens next</h2>
+          <ol class="next">
+            <li>We read your message and reply within one business day.</li>
+            <li>We hold a 20–30 minute discovery call to understand the challenge.</li>
+            <li>If there is a fit, we send a short proposal with scope, deliverables and assumptions.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+</Layout>
+<style>
+  .contact-grid { display: grid; gap: 2rem; }
+  @media (min-width: 1000px) { .contact-grid { grid-template-columns: 1.7fr 1fr; align-items: start; } .side { position: sticky; top: 100px; } }
+  .fh { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+  .side { display: grid; gap: 1.25rem; }
+  .sh { font-family: var(--sans); font-size: 1.15rem; font-weight: 700; }
+  .ways { list-style: none; padding: 0; margin: 0; }
+  .ways li { display: grid; gap: 0.1rem; }
+  .ways li + li { margin-top: 0.9rem; }
+  .lbl { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--burg); }
+  .ways a { font-weight: 600; word-break: break-word; }
+  .next { margin: 0; padding-left: 1.2rem; color: var(--ink-2); }
+</style>

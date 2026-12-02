@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="Page Not Found | Upscaliq" description="The page you were looking for could not be found. Explore Upscaliq services, industries, case studies or contact us." noindex>
+  <section class="section">
+    <div class="wrap nf">
+      <span class="eyebrow">404</span>
+      <h1>We couldn’t find that page.</h1>
+      <p class="lede">It may have moved, or the link may be out of date. These pages might help:</p>
+      <ul class="links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/work/">Our Work</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+    </div>
+  </section>
+</Layout>
+<style>.nf { max-width: 760px; } .links { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0; } .links li { margin: 0; } .links a { font-weight: 650; }</style>

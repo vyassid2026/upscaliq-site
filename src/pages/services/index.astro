@@ -1,0 +1,64 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Process from '../../components/Process.astro';
+import { pillars, childrenOf } from '../../data/services';
+---
+<Layout
+  title="Services — Growth, Digital, Process, Product & AI | Upscaliq"
+  description="Five service pillars: growth and revenue strategy, digital presence, process transformation, product and technology, and AI automation."
+  breadcrumbs={[{ name: 'Services', href: '/services/' }]}
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Services</span>
+      <h1>Five Ways We Help Your Business Grow</h1>
+      <p class="lede">We lead with your business problem, then bring the right mix of strategy, technology and implementation. Each pillar below links to the specific services within it.</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap pillars">
+      {pillars.map((p) => {
+        const kids = childrenOf(p.slug);
+        return (
+          <article class="pillar-row" aria-labelledby={`p-${p.slug}`}>
+            <span class="num" aria-hidden="true">{p.number}</span>
+            <div>
+              <h2 id={`p-${p.slug}`}><a href={`/services/${p.slug}/`}>{p.navTitle}</a></h2>
+              <p class="lede">{p.summary}</p>
+              <ul class="tags">{p.tags?.map((t) => <li>{t}</li>)}</ul>
+            </div>
+            <div class="side">
+              {kids.length > 0 && (
+                <>
+                  <p class="side-h">Specific services</p>
+                  <ul>{kids.map((k) => <li><a href={`/services/${k.slug}/`}>{k.navTitle}</a></li>)}</ul>
+                </>
+              )}
+              <a href={`/services/${p.slug}/`} class="arrow-link">Explore {p.navTitle}</a>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <Process heading="One way of working across every service" intro="Whether the work is a sales deck or a software platform, the sequence is the same — and every step has agreed deliverables." />
+  <CtaBand heading="Not sure which service fits?" text="Most challenges cross more than one pillar. Describe the problem and we will tell you where to start." />
+</Layout>
+
+<style>
+  .pillars { display: grid; gap: 0; }
+  .pillar-row { display: grid; gap: 1.5rem; padding-block: 2.5rem; border-top: 1px solid var(--line); grid-template-columns: 1fr; }
+  .pillar-row:last-child { border-bottom: 1px solid var(--line); }
+  @media (min-width: 900px) { .pillar-row { grid-template-columns: 70px 1.6fr 1fr; } }
+  .num { font-family: var(--serif); font-size: 2.2rem; color: var(--burg); line-height: 1; }
+  h2 { font-size: clamp(1.6rem, 2.8vw, 2.2rem); }
+  h2 a { color: var(--ink); text-decoration: none; }
+  h2 a:hover { color: var(--burg); text-decoration: underline; }
+  .lede { font-size: 1.08rem; }
+  .side-h { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--burg); margin-bottom: 0.5rem; }
+  .side ul { list-style: none; padding: 0; margin: 0 0 1.25rem; }
+  .side li a { font-weight: 550; }
+</style>

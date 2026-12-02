@@ -1,0 +1,155 @@
+---
+/**
+ * Minimal enquiry form: name, phone (with country code), optional email, description.
+ * Submits to /api/contact/ (Vercel function → Resend email). Without JS it is a normal POST that redirects.
+ * With JS it posts JSON and only goes to /thank-you/ if the email was actually sent.
+ * `id` keeps element IDs unique when the form appears twice on one page (drawer + section).
+ */
+import { priorityCountries, otherCountries, flag } from '../data/countries';
+import { site, mailHref, whatsappHref } from '../config/site';
+interface Props { id: string; tone?: 'light' | 'dark' }
+const { id, tone = 'light' } = Astro.props;
+const f = (n: string) => `${id}-${n}`;
+---
+<form id={id} class:list={['talk-form', `tone-${tone}`]} name="lets-talk" method="POST" action="/api/contact/" novalidate data-talk-form>
+  <input type="hidden" name="source_page" value="" />
+  <p class="hp" aria-hidden="true"><label>Leave empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
+
+  <div class="field">
+    <label for={f('name')}>Your name</label>
+    <input id={f('name')} name="name" type="text" autocomplete="name" required maxlength="100" aria-describedby={f('e-name')} placeholder="Full name" />
+    <p class="err" id={f('e-name')} hidden>Please enter your name.</p>
+  </div>
+
+  <div class="field">
+    <label for={f('phone')}>Phone / WhatsApp</label>
+    <div class="phone">
+      <label class="visually-hidden" for={f('cc')}>Country code</label>
+      <select id={f('cc')} name="country_code" autocomplete="tel-country-code">
+        <optgroup label="Popular">
+          {priorityCountries.map((c) => <option value={`${c.dial} ${c.iso}`} selected={c.iso === 'IN'}>{flag(c.iso)} {c.dial} · {c.name}</option>)}
+        </optgroup>
+        <optgroup label="All countries">
+          {otherCountries.map((c) => <option value={`${c.dial} ${c.iso}`}>{flag(c.iso)} {c.dial} · {c.name}</option>)}
+        </optgroup>
+      </select>
+      <input id={f('phone')} name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="16" aria-describedby={f('e-phone')} placeholder="98765 43210" />
+    </div>
+    <p class="err" id={f('e-phone')} hidden>Please enter a valid phone number (digits only).</p>
+  </div>
+
+  <div class="field">
+    <label for={f('email')}>Email <span class="opt">(optional)</span></label>
+    <input id={f('email')} name="email" type="email" autocomplete="email" maxlength="150" aria-describedby={f('e-email')} placeholder="you@company.com" />
+    <p class="err" id={f('e-email')} hidden>Please check the email address.</p>
+  </div>
+
+  <div class="field">
+    <label for={f('msg')}>How can we help?</label>
+    <textarea id={f('msg')} name="message" rows="4" required minlength="10" maxlength="3000" aria-describedby={f('e-msg')} placeholder="A few lines about your business and the challenge you’re facing."></textarea>
+    <p class="err" id={f('e-msg')} hidden>Please add a short description (at least 10 characters).</p>
+  </div>
+
+  <div class="status" role="alert" hidden>
+    <strong>Sorry — your message could not be sent.</strong> Please try again, or email <a href={mailHref}>{site.contact.email}</a> or <a href={whatsappHref} rel="noopener" target="_blank">WhatsApp us</a>.
+  </div>
+
+  <div class="foot">
+    <button type="submit" class="btn btn--arrow submit">Send message</button>
+    <p class="consent">By sending, you agree we may contact you about this enquiry. See our <a href="/privacy/">Privacy Policy</a>.</p>
+  </div>
+</form>
+
+<style>
+  .talk-form { display: grid; gap: 1rem; }
+  .field { display: grid; gap: 0.4rem; }
+  label { font-weight: 650; font-size: 0.92rem; }
+  .opt { font-weight: 400; opacity: 0.7; }
+  input, select, textarea { font: inherit; font-size: 1rem; width: 100%; min-height: 52px; border-radius: 14px; padding: 0.8rem 1rem; border: 1.5px solid; transition: border-color 0.2s, box-shadow 0.2s; }
+  textarea { resize: vertical; min-height: 120px; }
+  .phone { display: grid; grid-template-columns: minmax(0, 8.5rem) 1fr; gap: 0.5rem; }
+  .phone select { padding-right: 0.5rem; text-overflow: ellipsis; }
+  input:focus, select:focus, textarea:focus { outline: none; box-shadow: 0 0 0 3px rgb(91 79 214 / 0.35); }
+  .tone-light input, .tone-light select, .tone-light textarea { background: var(--paper); color: var(--ink); border-color: #c9c1b4; }
+  .tone-light input:focus, .tone-light select:focus, .tone-light textarea:focus { border-color: var(--ink); }
+  .tone-dark label { color: var(--ivory); }
+  .tone-dark input, .tone-dark select, .tone-dark textarea { background: rgb(246 241 232 / 0.97); color: var(--ink); border-color: transparent; }
+  ::placeholder { color: #8a8290; }
+  [aria-invalid='true'] { border-color: #c4271e !important; box-shadow: 0 0 0 3px rgb(196 39 30 / 0.2); }
+  .err { margin: 0; font-size: 0.85rem; font-weight: 650; color: #b3261e; }
+  .tone-dark .err { color: #ffd9a8; }
+  .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .status { background: #fdecea; border: 1px solid #f1b7b2; color: #5f1410; border-radius: 12px; padding: 0.9rem 1rem; font-size: 0.95rem; }
+  .status a { color: #5f1410; }
+  .foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 0.25rem; }
+  .submit { background: var(--ink); color: var(--ivory); }
+  .submit:hover { background: #2a2531; color: var(--ivory); }
+  .tone-dark .submit { background: var(--amber); color: var(--ink); }
+  .tone-dark .submit::after { background-color: var(--ink); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23f6f1e8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+  .submit[disabled] { opacity: 0.7; cursor: progress; }
+  .consent { margin: 0; font-size: 0.82rem; opacity: 0.8; flex: 1 1 14rem; }
+  .tone-dark .consent, .tone-dark .consent a { color: var(--ivory); }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-talk-form]').forEach((form) => {
+    if (form.dataset.bound) return;
+    form.dataset.bound = '1';
+    const status = form.querySelector<HTMLElement>('.status')!;
+    const submit = form.querySelector<HTMLButtonElement>('.submit')!;
+    const src = form.querySelector<HTMLInputElement>('[name="source_page"]')!;
+    src.value = location.pathname;
+    const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[name="name"], input[name="phone"], input[name="email"], textarea')];
+
+    const check = (el: HTMLInputElement | HTMLTextAreaElement) => {
+      const err = document.getElementById(el.getAttribute('aria-describedby') || '');
+      const v = el.value.trim();
+      let ok = el.checkValidity();
+      if (el.required && !v) ok = false;
+      if (el.name === 'phone') ok = ok && v.replace(/\D/g, '').length >= 6;
+      el.setAttribute('aria-invalid', String(!ok));
+      if (err) err.hidden = ok;
+      return ok;
+    };
+    fields.forEach((el) => {
+      el.addEventListener('blur', () => { if (el.value || el.getAttribute('aria-invalid')) check(el); });
+      el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') check(el); });
+    });
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.hidden = true;
+      const bad = fields.filter((el) => !check(el));
+      if (bad.length) { bad[0].focus(); return; }
+      submit.disabled = true;
+      const label = submit.textContent;
+      submit.textContent = 'Sending…';
+      try {
+        const payload = Object.fromEntries(new FormData(form).entries());
+        const res = await fetch('/api/contact/', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(payload) });
+        const out = await res.json().catch(() => ({}));
+        if (res.status === 422 && out.fields) {
+          // server-side validation messages
+          const map: Record<string, string> = { name: 'name', phone: 'phone', email: 'email', message: 'message' };
+          let first: HTMLElement | null = null;
+          for (const [k, msg] of Object.entries(out.fields as Record<string, string>)) {
+            const el = form.querySelector<HTMLInputElement>(`[name="${map[k] || k}"]`);
+            const err = el && document.getElementById(el.getAttribute('aria-describedby') || '');
+            if (el) { el.setAttribute('aria-invalid', 'true'); first ??= el; }
+            if (err) { err.textContent = msg; err.hidden = false; }
+          }
+          first?.focus();
+          submit.disabled = false; submit.textContent = label;
+          return;
+        }
+        if (!res.ok || !out.ok) throw new Error(String(res.status));
+        (window as unknown as { upscaliqTrack?: (n: string, p?: Record<string, string>) => void }).upscaliqTrack?.('form_submit', { form_id: 'lets-talk' });
+        location.assign('/thank-you/');
+      } catch {
+        status.hidden = false;
+        submit.disabled = false;
+        submit.textContent = label;
+      }
+    });
+  });
+</script>

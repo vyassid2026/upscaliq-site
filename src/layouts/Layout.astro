@@ -1,0 +1,143 @@
+---
+import '@fontsource-variable/bricolage-grotesque';
+import '@fontsource/instrument-serif/400-italic.css';
+import '@fontsource-variable/dm-sans';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import { site } from '../config/site';
+
+export interface Crumb { name: string; href: string }
+interface Props {
+  title: string;
+  description: string;
+  noindex?: boolean;
+  breadcrumbs?: Crumb[];
+  jsonLd?: Record<string, unknown>[];
+  ogType?: 'website' | 'article';
+}
+
+const { title, description, noindex = false, breadcrumbs = [], jsonLd = [], ogType = 'website' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url).href;
+const ogImage = new URL('/og-image.png', site.url).href;
+
+const orgId = `${site.url}/#organization`;
+const baseLd: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    '@id': orgId,
+    name: site.name,
+    url: site.url,
+    logo: new URL('/icon-512.png', site.url).href,
+    description: site.description,
+    slogan: site.tagline,
+    email: site.contact.email,
+    telephone: site.contact.phoneE164,
+    founder: { '@type': 'Person', name: site.founder.name, jobTitle: 'Founder', url: `${site.url}/about/` },
+    sameAs: Object.values(site.social).filter(Boolean),
+    areaServed: ['IN', 'US', 'AU', 'NZ', 'AE'].map((c) => ({ '@type': 'Country', name: c })),
+    knowsAbout: ['Business growth strategy', 'Sales enablement', 'Presales consulting', 'Business process transformation', 'Business analysis', 'BRD and FRD documentation', 'Software implementation', 'MVP development', 'SaaS product enhancement', 'Website development', 'SEO, GEO and AEO', 'AI workflow automation', 'AI agents', 'Pharmaceutical sales technology'],
+    contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.contact.email, telephone: site.contact.phoneE164, availableLanguage: ['English'], areaServed: 'Worldwide' }],
+  },
+  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url, inLanguage: 'en-IN', publisher: { '@id': orgId } },
+];
+if (breadcrumbs.length) {
+  baseLd.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [{ name: 'Home', href: '/' }, ...breadcrumbs].map((c, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: c.name,
+      item: new URL(c.href, site.url).href,
+    })),
+  });
+}
+const allLd = [...baseLd, ...jsonLd];
+const ga4 = site.analytics.ga4Id;
+---
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta name="theme-color" content="#15121a" />
+    <script is:inline>
+      // Enable motion only if the visitor has not asked for reduced motion.
+      // Safety net: if the motion script fails to load, show everything after 2.5s.
+      if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('motion');
+        setTimeout(function () { if (!window.__motionReady) document.documentElement.classList.remove('motion'); }, 2500);
+      }
+    </script>
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="author" content="Upscaliq" />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow, max-image-preview:large, max-snippet:-1"} />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {allLd.map((ld) => <script type="application/ld+json" set:html={JSON.stringify(ld)} />)}
+
+    {ga4 && (
+      <>
+        <script async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`}></script>
+        <script is:inline define:vars={{ ga4 }}>
+          window.dataLayer = window.dataLayer || [];
+          function gtag(){dataLayer.push(arguments);}
+          window.gtag = gtag;
+          gtag('js', new Date());
+          gtag('config', ga4);
+        </script>
+      </>
+    )}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      {breadcrumbs.length > 0 && <Breadcrumbs items={breadcrumbs} />}
+      <slot />
+    </main>
+    <Footer />
+
+    <script>
+      import '../scripts/motion';
+    </script>
+    <script>
+      // Analytics event layer. Sends event names and link context only — never form field values.
+      function track(name: string, params: Record<string, string> = {}) {
+        const w = window as unknown as { gtag?: (...a: unknown[]) => void; dataLayer?: unknown[] };
+        if (typeof w.gtag === 'function') w.gtag('event', name, params);
+        else (w.dataLayer = w.dataLayer || []).push({ event: name, ...params });
+      }
+      (window as unknown as { upscaliqTrack: typeof track }).upscaliqTrack = track;
+      document.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement).closest('a');
+        if (!a) return;
+        const href = a.getAttribute('href') || '';
+        const page = location.pathname;
+        if (a.dataset.event) track(a.dataset.event, { page, link_text: (a.textContent || '').trim().slice(0, 60) });
+        else if (href.startsWith('tel:')) track('click_to_call', { page });
+        else if (href.startsWith('mailto:')) track('email_click', { page });
+        else if (href.includes('wa.me/')) track('whatsapp_click', { page });
+      });
+    </script>
+  </body>
+</html>

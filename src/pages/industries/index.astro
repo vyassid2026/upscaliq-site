@@ -1,0 +1,35 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { industries } from '../../data/industries';
+---
+<Layout
+  title="Industries We Serve: Pharma, SaaS, SMEs | Upscaliq"
+  description="Industry-aware growth, process and technology consulting for pharmaceutical, SaaS and technology, startups and SMEs, and manufacturing and industrial businesses."
+  breadcrumbs={[{ name: 'Industries', href: '/industries/' }]}
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Industries</span>
+      <h1>Business Context Matters</h1>
+      <p class="lede">The right solution starts with understanding the way your industry works — its workflows, its vocabulary and the constraints your team lives with.</p>
+    </div>
+  </header>
+  <section class="section">
+    <div class="wrap grid grid-2">
+      {industries.map((i) => (
+        <article class="card card--link">
+          <h2 class="ih"><a href={`/industries/${i.slug}/`} class="stretched">{i.name}</a></h2>
+          <p>{i.intro}</p>
+          <ul class="tags">{i.vocabulary.slice(0, 4).map((v) => <li>{v}</li>)}</ul>
+          <span class="arrow-link" style="margin-top:auto" aria-hidden="true">Explore {i.name}</span>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</Layout>
+<style>
+  .ih { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+  .ih a { color: var(--ink); text-decoration: none; }
+</style>

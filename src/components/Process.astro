@@ -1,0 +1,39 @@
+---
+interface Props { steps?: string[]; heading?: string; intro?: string }
+const names = ['Discover', 'Define', 'Design', 'Implement', 'Improve'];
+const {
+  steps = [
+    'Understand your business, your customers and what is getting in the way.',
+    'Agree the problem worth solving, the scope and how success will be measured.',
+    'Design the process, product, sales or AI solution — and how people will use it.',
+    'Build, configure and roll out with your team, with partners where specialist skills are needed.',
+    'Measure what changed, learn from it and improve the next iteration.',
+  ],
+  heading = 'How we work',
+  intro,
+} = Astro.props;
+---
+<section class="section section--sand" aria-labelledby="process-h">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">Engagement process</span>
+      <h2 id="process-h">{heading}</h2>
+      {intro && <p class="lede">{intro}</p>}
+    </div>
+    <ol class="steps">
+      {names.map((n, i) => (
+        <li>
+          <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <h3>{n}</h3>
+          <p>{steps[i]}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<style>
+  .steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); counter-reset: s; }
+  .steps li { margin: 0; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; position: relative; }
+  .num { font-family: var(--serif); font-size: 2rem; color: var(--burg); line-height: 1; display: block; margin-bottom: 0.75rem; }
+  .steps p { color: var(--ink-2); margin: 0; font-size: 0.97rem; }
+</style>

@@ -1,0 +1,89 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { caseStudies, typeLabel, type CaseStudy } from '../../data/caseStudies';
+import { getService } from '../../data/services';
+import { getIndustry } from '../../data/industries';
+
+export function getStaticPaths() {
+  return caseStudies.map((c) => ({ params: { slug: c.slug }, props: { c } }));
+}
+const { c } = Astro.props as { c: CaseStudy };
+const svc = c.services.map(getService).filter((x) => !!x);
+const inds = c.industries.map(getIndustry).filter((x) => !!x);
+const more = caseStudies.filter((x) => x.slug !== c.slug).slice(0, 3);
+---
+<Layout title={c.seoTitle} description={c.description} breadcrumbs={[{ name: 'Our Work', href: '/work/' }, { name: c.title, href: `/work/${c.slug}/` }]}>
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">Case study · {typeLabel[c.type]}</span>
+      <h1>{c.title}</h1>
+      <p class="lede">{c.description}</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap cs">
+      <aside class="facts" aria-label="Case study summary">
+        <dl>
+          <dt>Type</dt><dd>{typeLabel[c.type]}</dd>
+          <dt>Business</dt><dd>{c.businessType}</dd>
+          <dt>Capability</dt><dd>{c.capability}</dd>
+          <dt>Services</dt><dd>{svc.map((s, n) => <>{n > 0 && ', '}<a href={`/services/${s!.slug}/`}>{s!.navTitle}</a></>)}</dd>
+          <dt>Industry</dt><dd>{inds.map((s, n) => <>{n > 0 && ', '}<a href={`/industries/${s!.slug}/`}>{s!.name}</a></>)}</dd>
+        </dl>
+        {c.type === 'experience' && (
+          <p class="small muted disclaimer">This example comes from the founder’s professional experience, including roles held before Upscaliq was founded. Client and product names are withheld; it is not presented as an Upscaliq client engagement.</p>
+        )}
+      </aside>
+
+      <div class="prose">
+        <h2>The challenge</h2>
+        <p>{c.challenge}</p>
+        <h3>Why it mattered</h3>
+        <p>{c.whyItMattered}</p>
+        <h2>Role and contribution</h2>
+        <p>{c.role}</p>
+        <h2>Approach</h2>
+        <ul>{c.approach.map((a) => <li>{a}</li>)}</ul>
+        <h2>Deliverables</h2>
+        <ul class="checklist">{c.deliverables.map((d) => <li>{d}</li>)}</ul>
+        <h2>Outcome</h2>
+        <p>{c.outcome}</p>
+        {c.metrics && (
+          <ul class="metrics" role="list">
+            {c.metrics.map((m) => <li><span class="mv">{m.value}</span><span class="ml">{m.label}</span></li>)}
+          </ul>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand section--tight" aria-labelledby="more-h">
+    <div class="wrap">
+      <h2 id="more-h" class="more-h">More work</h2>
+      <ul class="more">{more.map((m) => <li><a href={`/work/${m.slug}/`}>{m.title}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <CtaBand heading="Facing a similar challenge?" text="Tell us about it. We will share how we would approach it and what a sensible first step looks like." cta="Discuss a Similar Project" />
+</Layout>
+
+<style>
+  .cs { display: grid; gap: clamp(2rem, 5vw, 4rem); }
+  @media (min-width: 960px) { .cs { grid-template-columns: 320px 1fr; } .facts { position: sticky; top: 100px; align-self: start; } }
+  .facts { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
+  dl { margin: 0; }
+  dt { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--burg); margin-top: 1rem; }
+  dt:first-child { margin-top: 0; }
+  dd { margin: 0.2rem 0 0; }
+  .disclaimer { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }
+  .prose h2:first-child { margin-top: 0; }
+  .metrics { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+  .metrics li { margin: 0; background: var(--obs); color: var(--on-dark); border-radius: var(--radius); padding: 1.25rem; }
+  .mv { display: block; font-family: var(--serif); font-size: 2rem; color: var(--champ); line-height: 1.1; }
+  .ml { font-size: 0.9rem; color: var(--on-dark-2); }
+  .more-h { font-family: var(--sans); font-size: 1.1rem; font-weight: 700; }
+  .more { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .more a { font-weight: 600; }
+</style>

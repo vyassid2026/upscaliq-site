@@ -1,0 +1,94 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Process from '../components/Process.astro';
+import Testimonials from '../components/Testimonials.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { Image } from 'astro:assets';
+import qai from '../assets/qai.jpg';
+import scalai from '../assets/scalai.jpg';
+import { site } from '../config/site';
+const personLd = { '@context': 'https://schema.org', '@type': 'Person', name: site.founder.name, jobTitle: 'Founder', worksFor: { '@id': `${site.url}/#organization` }, url: `${site.url}/about/`, knowsAbout: ['Enterprise SaaS implementation', 'Business analysis', 'Product management', 'Presales', 'AI adoption'] };
+const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Upscaliq', url: `${site.url}/about/`, about: { '@id': `${site.url}/#organization` } };
+---
+<Layout
+  title="About Upscaliq — Founder-Led Growth & Technology Partner"
+  description="Founder-led business growth and technology partner, led by Siddharth Vyas — 11+ years in enterprise SaaS, implementation, product and presales."
+  breadcrumbs={[{ name: 'About', href: '/about/' }]}
+  jsonLd={[aboutLd, personLd]}
+>
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">About Upscaliq</span>
+      <h1>{site.positioning}</h1>
+      <p class="lede">{site.description}</p>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="why-h">
+    <div class="wrap split">
+      <div><span class="eyebrow">Why we exist</span><h2 id="why-h">Strategy and execution, in the same room</h2></div>
+      <div class="prose">
+        <p class="lede" style="color:var(--ink)">Most growing businesses end up managing separate consultants, agencies and developers — each seeing only part of the problem. Upscaliq exists to connect business understanding, strategy, technology and implementation.</p>
+        <p>Our name combines <em>upscale</em> with <em>IQ</em>: growth that is intelligent and measurable rather than loud. We work with startups, SaaS and technology companies, growing SMEs, pharmaceutical businesses and selected manufacturing and industrial companies.</p>
+        <p>We are based in India and work with clients across India, with selected international engagements in markets including the USA, Australia and New Zealand — in person where practical, and remotely everywhere else.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper" aria-labelledby="founder-h">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Founder</span>
+        <h2 id="founder-h">{site.founder.name}</h2>
+        <p class="muted">{site.founder.role}, Upscaliq</p>
+      </div>
+      <div class="prose">
+        <p class="lede" style="color:var(--ink)">Upscaliq is led by a SaaS and business technology professional with more than 11 years of experience across enterprise software implementation, business analysis, product management and delivery, presales and cross-functional business operations.</p>
+        <p>Siddharth has worked across multiple product categories and business workflows — including field-force and distribution in pharma, lead management, asset tracking, e-learning and AI-enabled sales tools — helping translate operational needs into product requirements, implementation plans and usable solutions.</p>
+        <p>Much of that experience was gained in roles held before Upscaliq was founded. What it brings to every engagement today is a practical sense of how software, processes and sales actually work inside a business — and where they tend to break.</p>
+        <p>Every Upscaliq engagement is led by Siddharth personally. Where specialist skills are needed — engineering, paid media or design production — he brings in vetted delivery partners and remains accountable for the outcome.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="chars-h">
+    <div class="wrap split split--even chars">
+      <div>
+        <span class="eyebrow">Our characters</span>
+        <h2 id="chars-h">Meet Qai and Scalai</h2>
+        <p class="lede">Qai and Scalai are how we tell the Upscaliq story — two consultants who listen first, map the problem with your team and help build what comes next.</p>
+        <p><strong style="color:var(--champ)">Qai</strong> represents intelligence and AI: finding where automation and better information genuinely help.</p>
+        <p><strong style="color:var(--champ)">Scalai</strong> represents growth: positioning, visibility, sales and the systems that help a business scale.</p>
+      </div>
+      <div class="char-pair">
+        <Image src={qai} alt="Qai, a burgundy robot character with the Upscaliq growth logo on its chest" widths={[240, 360, 480]} sizes="(max-width: 900px) 45vw, 240px" loading="lazy" />
+        <Image src={scalai} alt="Scalai, a warm golden robot character with the Upscaliq growth logo on its chest" widths={[240, 360, 480]} sizes="(max-width: 900px) 45vw, 240px" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="val-h">
+    <div class="wrap">
+      <div class="section-head"><span class="eyebrow">How we work</span><h2 id="val-h">Principles we hold ourselves to</h2></div>
+      <div class="grid grid-3">
+        <div class="card"><h3>Problem before product</h3><p>We do not arrive with a tool to sell. We start with how your business works and what is getting in the way.</p></div>
+        <div class="card"><h3>Honest about delivery</h3><p>We tell you who is doing the work. If a partner is involved, you will know who they are and what they own.</p></div>
+        <div class="card"><h3>No inflated promises</h3><p>We do not guarantee revenue, rankings or AI savings. We agree measures up front and report what actually changed.</p></div>
+        <div class="card"><h3>Implementation, not just advice</h3><p>Recommendations are only useful if they are adopted. We stay involved through rollout, training and review.</p></div>
+        <div class="card"><h3>Human oversight on AI</h3><p>Every AI workflow we design includes clear points where people review and approve.</p></div>
+        <div class="card"><h3>Confidentiality by default</h3><p>We do not publish client names, data or materials without written permission.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <Process />
+  <Testimonials />
+  <CtaBand />
+</Layout>
+<style>
+  .chars .lede { margin-bottom: 1.25rem; }
+  .chars p:not(.lede) { color: var(--on-dark-2); }
+  .char-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 500px; justify-self: center; }
+  .char-pair img { border-radius: 18px; }
+  .char-pair img:last-child { transform: translateY(1.5rem); }
+</style>

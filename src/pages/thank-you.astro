@@ -1,0 +1,15 @@
+---
+import Layout from '../layouts/Layout.astro';
+import { site, mailHref } from '../config/site';
+---
+<Layout title="Thank You | Upscaliq" description="Your enquiry has been received." noindex>
+  <section class="section">
+    <div class="wrap ty">
+      <span class="eyebrow">Enquiry received</span>
+      <h1>Thank you — we have your message.</h1>
+      <p class="lede">We will reply within one business day ({site.contact.hours}) to arrange a discovery call. If it is urgent, email <a href={mailHref}>{site.contact.email}</a>.</p>
+      <div class="btn-row"><a href="/work/" class="btn btn--primary">See our work</a><a href="/" class="btn btn--ghost">Back to home</a></div>
+    </div>
+  </section>
+</Layout>
+<style>.ty { max-width: 760px; text-align: center; } .ty .lede { margin: 0 auto 2rem; } .ty .btn-row { justify-content: center; }</style>

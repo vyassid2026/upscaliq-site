@@ -1,0 +1,103 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import { getService } from '../../data/services';
+import { site } from '../../config/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('insights');
+  return posts.map((p) => ({ params: { slug: p.id }, props: { p, all: posts } }));
+}
+const { p, all } = Astro.props as { p: CollectionEntry<'insights'>; all: CollectionEntry<'insights'>[] };
+const { Content, headings } = await render(p);
+const d = p.data;
+const url = `${site.url}/insights/${p.id}/`;
+const services = d.services.map(getService).filter((x) => !!x);
+const others = all.filter((x) => x.id !== p.id);
+const fmt = (dt: Date) => dt.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+const toc = headings.filter((h) => h.depth === 2);
+const articleLd = {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: d.title, description: d.description,
+  datePublished: d.date.toISOString(), dateModified: (d.updated ?? d.date).toISOString(),
+  author: { '@type': 'Person', name: site.founder.name, jobTitle: 'Founder, Upscaliq', url: `${site.url}/about/` },
+  publisher: { '@id': `${site.url}/#organization` }, mainEntityOfPage: url, image: `${site.url}/og-image.png`,
+  articleSection: d.category, wordCount: (p.body ?? '').split(/\s+/).length, inLanguage: 'en-IN',
+};
+const faqLd = d.faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [];
+---
+<Layout title={d.seoTitle} description={d.description} ogType="article" breadcrumbs={[{ name: 'Insights', href: '/insights/' }, { name: d.title, href: `/insights/${p.id}/` }]} jsonLd={[articleLd, ...faqLd]}>
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">{d.category}</span>
+      <h1>{d.title}</h1>
+      <p class="byline">By <a href="/about/">{site.founder.name}</a>, Founder · <time datetime={d.date.toISOString()}>{fmt(d.date)}</time> · {d.readMinutes} min read</p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="wrap art">
+      <aside class="side">
+        <div class="side-in">
+          {toc.length > 0 && (
+            <nav aria-label="On this page">
+              <p class="side-h">On this page</p>
+              <ol>{toc.map((h) => <li><a href={`#${h.slug}`}>{h.text}</a></li>)}</ol>
+            </nav>
+          )}
+          {services.length > 0 && (
+            <div>
+              <p class="side-h">Related services</p>
+              <ul>{services.map((s) => <li><a href={`/services/${s!.slug}/`}>{s!.navTitle}</a></li>)}</ul>
+            </div>
+          )}
+        </div>
+      </aside>
+      <article class="body">
+        <div class="answer"><p class="answer-k">The short answer</p><p>{d.answer}</p></div>
+        <div class="prose md"><Content /></div>
+      </article>
+    </div>
+  </section>
+
+  {d.faqs.length > 0 && <Faq items={d.faqs} />}
+
+  <section class="section section--sand section--tight" aria-labelledby="more-h">
+    <div class="wrap">
+      <h2 id="more-h" class="more-h">More insights</h2>
+      <ul class="more">{others.map((o) => <li><a href={`/insights/${o.id}/`}>{o.data.title}</a> <span class="muted small">· {o.data.category}</span></li>)}</ul>
+    </div>
+  </section>
+
+  <CtaBand heading="Want help applying this in your business?" text="Tell us about your challenge. We will suggest a practical next step." />
+</Layout>
+
+<style>
+  .byline { color: var(--on-dark-2); margin: 0; }
+  .byline a { color: var(--ivory); }
+  .art { display: grid; gap: 3rem; }
+  @media (min-width: 1000px) { .art { grid-template-columns: 260px minmax(0, 1fr); } .side-in { position: sticky; top: 110px; } }
+  .side { font-size: 0.92rem; }
+  .side-h { font: 700 0.72rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); margin: 0 0 0.6rem; }
+  .side ol, .side ul { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0.5rem; }
+  .side li { margin: 0; }
+  .side a { color: var(--ink-2); text-decoration: none; }
+  .side a:hover { color: var(--ink); text-decoration: underline; }
+  .body { max-width: 760px; }
+  .answer { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--crimson); border-radius: 14px; padding: 1.25rem 1.4rem; margin-bottom: 2.5rem; }
+  .answer-k { font: 700 0.72rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); margin: 0 0 0.5rem; }
+  .answer p:last-child { margin: 0; font-size: 1.08rem; color: var(--ink); }
+  .md :global(h2) { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: 2.2em; scroll-margin-top: 100px; }
+  .md :global(h2:first-child) { margin-top: 0; }
+  .md :global(table) { width: 100%; border-collapse: collapse; margin: 1.5rem 0; font-size: 0.95rem; }
+  .md :global(th), .md :global(td) { text-align: left; padding: 0.7rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .md :global(th) { background: var(--sand); font-weight: 700; }
+  .md :global(ul.contains-task-list) { list-style: none; padding: 0; }
+  .md :global(.task-list-item) { display: flex; gap: 0.6rem; align-items: flex-start; }
+  .md :global(.task-list-item input) { margin-top: 0.35rem; accent-color: var(--crimson); }
+  .md :global(blockquote) { border-left: 3px solid var(--amber); margin: 1.5rem 0; padding-left: 1rem; color: var(--ink-2); }
+  .more-h { font-family: var(--sans); font-size: 1.1rem; font-weight: 700; }
+  .more { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; }
+  .more a { font-weight: 600; }
+</style>

@@ -1,0 +1,165 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Process from '../../components/Process.astro';
+import Faq from '../../components/Faq.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import CaseCard from '../../components/CaseCard.astro';
+import { services, getService, childrenOf, type ServicePage } from '../../data/services';
+import { getIndustry } from '../../data/industries';
+import { getCaseStudy } from '../../data/caseStudies';
+import { bookHref, site } from '../../config/site';
+import { getCollection } from 'astro:content';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
+}
+const { s } = Astro.props as { s: ServicePage };
+const parent = s.pillar ? getService(s.pillar) : undefined;
+const children = s.kind === 'pillar' ? childrenOf(s.slug) : [];
+const related = s.related.map(getService).filter((x): x is ServicePage => !!x && x.slug !== s.slug);
+const inds = s.industries.map(getIndustry).filter((x) => !!x);
+const cases = s.caseStudies.map(getCaseStudy).filter((x) => !!x);
+const reading = (await getCollection('insights')).filter((a) => a.data.services.includes(s.slug) || (s.pillar && a.data.services.includes(s.pillar)));
+const crumbs = [{ name: 'Services', href: '/services/' }, ...(parent ? [{ name: parent.navTitle, href: `/services/${parent.slug}/` }] : []), { name: s.navTitle, href: `/services/${s.slug}/` }];
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: s.navTitle,
+  description: s.description,
+  serviceType: s.navTitle,
+  provider: { '@id': `${site.url}/#organization` },
+  url: `${site.url}/services/${s.slug}/`,
+};
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: s.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+};
+---
+<Layout title={s.seoTitle} description={s.description} breadcrumbs={crumbs} jsonLd={[serviceLd, faqLd]}>
+  <header class="page-hero">
+    <div class="wrap">
+      <span class="eyebrow">{s.kind === 'pillar' ? `Service pillar ${s.number}` : parent?.navTitle}</span>
+      <h1>{s.h1}</h1>
+      <p class="lede">{s.summary}</p>
+      <div class="btn-row" style="margin-top:2rem">
+        <a href={bookHref} class="btn btn--primary" data-event="book_discovery_click">Discuss Your Requirement</a>
+        {children.length > 0 && <a href="#services-list" class="btn btn--ghost">See specific services</a>}
+      </div>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="for-h">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Who it is for</span>
+        <h2 id="for-h">The problem we solve</h2>
+      </div>
+      <div class="prose">
+        <p class="lede" style="color:var(--ink)">{s.forWho}</p>
+        <p>{s.problem}</p>
+        {s.objective && <p><strong>Business objective:</strong> {s.objective}</p>}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--sand section--tight" aria-labelledby="impact-h">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Business impact</span>
+        <h2 id="impact-h">What it costs to leave it alone</h2>
+      </div>
+      <ul class="impact" role="list">{s.impact.map((i) => <li>{i}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">How Upscaliq helps</span>
+        <h2 id="how-h">Our approach</h2>
+        <p class="lede">{s.approachIntro}</p>
+      </div>
+      <div class="grid grid-2">
+        {s.approach.map((a) => <div class="card"><h3>{a.title}</h3><p>{a.text}</p></div>)}
+      </div>
+      {s.deliveryNote && <p class="note"><strong>How delivery works:</strong> {s.deliveryNote}</p>}
+    </div>
+  </section>
+
+  {children.length > 0 && (
+    <section class="section section--paper" id="services-list" aria-labelledby="sub-h">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Specific services</span><h2 id="sub-h">Go deeper</h2></div>
+        <div class="grid grid-3">
+          {children.map((c) => (
+            <article class="card card--link">
+              <h3><a href={`/services/${c.slug}/`} class="stretched">{c.navTitle}</a></h3>
+              <p>{c.summary}</p>
+              <span class="arrow-link" style="margin-top:auto" aria-hidden="true">Learn more</span>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--dark" aria-labelledby="del-h">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Deliverables</span>
+        <h2 id="del-h">What you can expect</h2>
+        <p class="lede">Specific outputs, agreed up front. The exact list depends on scope and is confirmed in your proposal.</p>
+      </div>
+      <ul class="checklist deliv">{s.deliverables.map((d) => <li>{d}</li>)}</ul>
+    </div>
+  </section>
+
+  <Process steps={s.process} heading="How the engagement runs" />
+
+  {cases.length > 0 && (
+    <section class="section" aria-labelledby="proof-h">
+      <div class="wrap">
+        <div class="section-head"><span class="eyebrow">Experience</span><h2 id="proof-h">Relevant work</h2></div>
+        <div class="grid grid-3">{cases.map((c) => <CaseCard c={c!} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--sand section--tight" aria-labelledby="rel-h">
+    <div class="wrap rel">
+      <div>
+        <h2 id="rel-h" class="rel-h">Related services</h2>
+        <ul class="link-list">
+          {parent && <li><a href={`/services/${parent.slug}/`}>{parent.navTitle}</a> <span class="muted small">(overview)</span></li>}
+          {related.filter((r) => r.slug !== parent?.slug).map((r) => <li><a href={`/services/${r.slug}/`}>{r.navTitle}</a></li>)}
+        </ul>
+      </div>
+      {reading.length > 0 && (
+        <div>
+          <h2 class="rel-h">Related reading</h2>
+          <ul class="link-list">{reading.map((a) => <li><a href={`/insights/${a.id}/`}>{a.data.title}</a></li>)}</ul>
+        </div>
+      )}
+      <div>
+        <h2 class="rel-h">Industries</h2>
+        <ul class="link-list">{inds.map((i) => <li><a href={`/industries/${i!.slug}/`}>{i!.name}</a></li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <Faq items={s.faqs} />
+
+  <CtaBand heading={`Discuss your ${s.navTitle.toLowerCase()} requirement`} text="Tell us where you are today and what you want to achieve. We will suggest a practical next step — even if that is not working with us." cta="Discuss Your Requirement" />
+</Layout>
+
+<style>
+  .impact { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
+  .impact li { margin: 0; background: var(--paper); border-left: 4px solid var(--burg); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 1rem 1.25rem; }
+  .note { margin-top: 1.75rem; padding: 1rem 1.25rem; background: var(--sand); border-radius: var(--radius-sm); max-width: 80ch; }
+  .deliv li + li { margin-top: 0.8rem; }
+  .rel { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  .rel-h { font-family: var(--sans); font-size: 1.1rem; font-weight: 700; }
+  .link-list { list-style: none; padding: 0; margin: 0; }
+  .link-list a { font-weight: 600; }
+</style>

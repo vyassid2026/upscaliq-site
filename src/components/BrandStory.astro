@@ -1,0 +1,261 @@
+---
+/**
+ * Qai & Scalai brand story — scroll-driven.
+ * Desktop with motion: the stage grows to full width, then pins while six scenes play as you scroll.
+ * Mobile / reduced motion / no JS: the same scenes render as a simple illustrated list.
+ * ASSET NOTE: the stage uses the approved Qai/Scalai artwork. A future cinematic render can replace
+ * `.stage-art` without changing the scroll logic.
+ */
+import { Image } from 'astro:assets';
+import qai from '../assets/qai.jpg';
+import scalai from '../assets/scalai.jpg';
+
+const scenes = [
+  { k: 'The challenge', t: 'A business team hits a wall', d: 'Leads stall, processes creak, or a product idea will not take shape. The team knows something has to change.' },
+  { k: 'We arrive', t: 'Qai and Scalai join the table', d: 'Qai brings intelligence and AI thinking. Scalai brings growth and go-to-market thinking.' },
+  { k: 'We listen', t: 'Map how work really happens', d: 'Together with your team, we map the process, the systems and where value is being lost.' },
+  { k: 'We design', t: 'Design the right approach', d: 'Strategy, requirements and priorities — agreed with the people who will live with the solution.' },
+  { k: 'We implement', t: 'Build it and roll it out', d: 'Processes, products, AI workflows and sales material are built and adopted — not left in a slide deck.' },
+  { k: 'You grow', t: 'Your team moves forward', d: 'The solution is used every day, results are measured, and the team keeps improving.' },
+];
+const problems = ['Leads stalling', 'Manual work', 'Unclear roadmap', 'Weak demos', 'Disconnected tools'];
+const bars = [['Process', 92], ['Product', 78], ['AI workflow', 64], ['Sales kit', 86]] as const;
+---
+<section class="story" aria-labelledby="story-h">
+  <div class="wrap story-intro">
+    <span class="eyebrow">Meet Qai &amp; Scalai</span>
+    <h2 id="story-h" data-split>From business challenges to <em>working solutions.</em></h2>
+    <p class="lede">Every business has a different challenge. We start by understanding the problem, work with your team to design the right approach, and help implement a solution that fits your business.</p>
+  </div>
+
+  <div class="story-frame" data-grow>
+    <div class="story-pin">
+      <div class="wrap story-grid">
+        <!-- Stage -->
+        <div class="stage" aria-hidden="true">
+          <div class="stage-bg"></div>
+
+          <!-- scene 0: problems -->
+          <ul class="chips">{problems.map((p, i) => <li class={`chip chip-${i}`}>{p}</li>)}</ul>
+
+          <!-- scene 2: map -->
+          <svg class="map" viewBox="0 0 400 260" fill="none">
+            <path class="map-path" d="M40 200 C 90 120, 140 230, 200 140 S 300 60, 360 110" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 10" />
+            {[[40,200],[120,170],[200,140],[280,90],[360,110]].map(([x, y]) => <circle class="map-node" cx={x} cy={y} r="9" />)}
+          </svg>
+
+          <!-- scene 3: blueprint -->
+          <div class="blueprint">
+            <span class="bp-h">Plan</span>
+            <span class="bp-row"><i></i>Discover</span>
+            <span class="bp-row"><i></i>Define</span>
+            <span class="bp-row"><i></i>Design</span>
+            <span class="bp-row"><i></i>Implement</span>
+          </div>
+
+          <!-- scene 4: implementation bars -->
+          <div class="bars">
+            {bars.map(([l, v]) => <div class="bar-row"><span>{l}</span><b><i style={`--v:${v}%`}></i></b></div>)}
+          </div>
+
+          <!-- scene 5: growth chart -->
+          <svg class="growth" viewBox="0 0 400 200" fill="none">
+            <path class="growth-line" d="M10 180 L 90 150 L 160 160 L 230 100 L 300 80 L 390 20" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            <path class="growth-head" d="M372 14 L392 18 L386 38" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+
+          <!-- characters -->
+          <div class="stage-art">
+            <div class="ch ch-qai"><Image src={qai} alt="" widths={[240, 360, 480]} sizes="(max-width: 900px) 34vw, 240px" loading="lazy" /><span>Qai</span></div>
+            <div class="ch ch-scalai"><Image src={scalai} alt="" widths={[240, 360, 480]} sizes="(max-width: 900px) 34vw, 240px" loading="lazy" /><span>Scalai</span></div>
+          </div>
+        </div>
+
+        <!-- Copy -->
+        <div class="copy">
+          <div class="counter" aria-hidden="true"><span class="cur">01</span> / 06</div>
+          <ol class="scenes">
+            {scenes.map((s, i) => (
+              <li class="scene" data-i={i}>
+                <span class="scene-k">{String(i + 1).padStart(2, '0')} · {s.k}</span>
+                <h3>{s.t}</h3>
+                <p>{s.d}</p>
+              </li>
+            ))}
+          </ol>
+          <div class="progress" aria-hidden="true"><span></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <p class="endframe" data-split>We don’t just recommend solutions. <em>We help you build and implement them.</em></p>
+  </div>
+</section>
+
+<style>
+  .story { background: var(--ink); color: var(--ivory); padding-block: var(--section) clamp(4rem, 8vw, 6rem); overflow: clip; }
+  .story-intro { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .story-intro h2 { max-width: 16ch; }
+  .story-intro .lede { color: var(--on-dark-2); }
+  .story .eyebrow { color: var(--amber); }
+  .story em { color: var(--amber); }
+
+  .story-frame { background: var(--crimson); }
+  .story-pin { min-height: 100vh; display: flex; align-items: center; padding-block: clamp(3rem, 6vw, 5rem); }
+  .story-grid { display: grid; gap: clamp(2rem, 5vw, 4rem); align-items: center; }
+  @media (min-width: 900px) { .story-grid { grid-template-columns: 1.15fr 1fr; } }
+
+  /* Stage */
+  .stage { position: relative; aspect-ratio: 1 / 0.82; border-radius: 28px; overflow: hidden; color: var(--ink); }
+  .stage-bg { position: absolute; inset: 0; background: var(--ivory); background-image: radial-gradient(rgb(21 18 26 / 0.12) 1.2px, transparent 1.2px); background-size: 22px 22px; }
+  .stage-art { position: absolute; inset: auto 0 0 0; display: flex; justify-content: center; gap: 4%; padding: 0 8% 0; }
+  .ch { position: relative; width: 36%; }
+  .ch img { width: 100%; border-radius: 22px 22px 0 0; display: block; }
+  .ch span { position: absolute; top: 0.75rem; left: 0.75rem; background: var(--ink); color: var(--ivory); font: 700 0.72rem/1 var(--sans); letter-spacing: 0.12em; text-transform: uppercase; padding: 0.4rem 0.7rem; border-radius: 999px; }
+
+  .chips { list-style: none; margin: 0; padding: 0; position: absolute; inset: 0; }
+  .chip { position: absolute; margin: 0; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 999px; padding: 0.45rem 0.9rem; font: 650 0.85rem/1 var(--sans); white-space: nowrap; box-shadow: 4px 4px 0 var(--ink); }
+  .chip::before { content: '!'; display: inline-grid; place-items: center; width: 1.2em; height: 1.2em; border-radius: 50%; background: var(--crimson); color: var(--ivory); font-size: 0.75em; margin-right: 0.45em; }
+  .chip-0 { top: 9%; left: 7%; } .chip-1 { top: 18%; right: 8%; } .chip-2 { top: 33%; left: 4%; } .chip-3 { top: 40%; right: 5%; } .chip-4 { top: 4%; left: 40%; }
+  .chip.solved::before { content: '✓'; background: #2f8f5b; }
+
+  .map { position: absolute; top: 6%; left: 5%; width: 90%; color: var(--crimson); }
+  .map-node { fill: var(--amber); stroke: var(--ink); stroke-width: 3; }
+  .blueprint { position: absolute; top: 7%; right: 6%; width: 42%; background: var(--lilac); border: 1.5px solid var(--ink); border-radius: 16px; padding: 0.9rem 1rem; display: grid; gap: 0.45rem; box-shadow: 6px 6px 0 var(--ink); font: 600 0.85rem/1.2 var(--sans); }
+  .bp-h { font-family: var(--display); font-size: 1.1rem; font-weight: 700; }
+  .bp-row { display: flex; align-items: center; gap: 0.5rem; }
+  .bp-row i { width: 14px; height: 14px; border: 2px solid var(--ink); border-radius: 4px; flex: none; }
+  .bars { position: absolute; top: 7%; left: 6%; width: 50%; background: var(--paper); border: 1.5px solid var(--ink); border-radius: 16px; padding: 0.9rem 1rem; display: grid; gap: 0.6rem; box-shadow: 6px 6px 0 var(--ink); }
+  .bar-row { display: grid; grid-template-columns: 5.5rem 1fr; align-items: center; gap: 0.6rem; font: 600 0.8rem/1 var(--sans); }
+  .bar-row b { height: 10px; background: rgb(21 18 26 / 0.1); border-radius: 99px; overflow: hidden; }
+  .bar-row i { display: block; height: 100%; width: var(--v); background: var(--crimson); border-radius: 99px; transform-origin: left; }
+  .growth { position: absolute; top: 6%; left: 8%; width: 84%; color: #2f8f5b; }
+
+  /* Copy */
+  .copy { position: relative; }
+  .counter { font: 600 0.9rem/1 var(--sans); color: rgb(246 241 232 / 0.7); margin-bottom: 1.5rem; letter-spacing: 0.06em; }
+  .counter .cur { color: var(--amber); font-size: 1.4rem; font-family: var(--display); }
+  .scenes { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; }
+  .scene { margin: 0; }
+  .scene-k { font: 700 0.75rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--amber); }
+  .scene h3 { font-size: clamp(1.8rem, 3.4vw, 3rem); letter-spacing: -0.035em; line-height: 1.05; margin: 0.6rem 0 0.8rem; color: var(--ivory); }
+  .scene p { color: rgb(246 241 232 / 0.85); font-size: 1.1rem; max-width: 40ch; margin: 0; }
+  .progress { display: none; margin-top: 2rem; height: 3px; background: rgb(246 241 232 / 0.2); border-radius: 3px; overflow: hidden; }
+  .progress span { display: block; height: 100%; width: 100%; background: var(--amber); transform-origin: left; transform: scaleX(0); }
+
+  /* Static fallback (no JS / reduced motion / mobile): show the finished scene composition */
+  .map, .blueprint, .bars { display: none; }
+  .growth-line, .growth-head { stroke-dasharray: none; }
+  .story-grid:not(.is-pinned) .chips, .story-grid:not(.is-pinned) .counter { display: none; }
+
+  /* Pinned mode (added by script) */
+  .is-pinned .scenes { display: block; position: relative; min-height: 16rem; }
+  .is-pinned .scene { position: absolute; inset: 0 0 auto 0; }
+  .is-pinned .map, .is-pinned .blueprint, .is-pinned .bars { display: block; }
+  .is-pinned .bars { display: grid; }
+  .is-pinned .blueprint { display: grid; }
+  .is-pinned .progress { display: block; }
+
+  .endframe { margin: clamp(4rem, 8vw, 6rem) 0 0; font-family: var(--display); font-weight: 600; letter-spacing: -0.035em; font-size: clamp(2rem, 5vw, 4.2rem); line-height: 1.05; max-width: 18ch; }
+
+  @media (max-width: 899px) {
+    .story-pin { min-height: 0; }
+    .scenes { counter-reset: none; }
+  }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+  import { ScrollTrigger } from 'gsap/ScrollTrigger';
+  gsap.registerPlugin(ScrollTrigger);
+
+  const section = document.querySelector<HTMLElement>('.story');
+  const motion = document.documentElement.classList.contains('motion');
+  if (section && motion) {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 900px)', () => {
+      const pin = section.querySelector<HTMLElement>('.story-pin')!;
+      const grid = section.querySelector<HTMLElement>('.story-grid')!;
+      grid.classList.add('is-pinned');
+      const q = gsap.utils.selector(section);
+      const scenes = q('.scene') as HTMLElement[];
+      const cur = section.querySelector<HTMLElement>('.counter .cur')!;
+      const chips = q('.chip');
+
+      // initial states
+      gsap.set(scenes, { autoAlpha: 0, y: 40 });
+      gsap.set(scenes[0], { autoAlpha: 1, y: 0 });
+      gsap.set(q('.ch-qai'), { xPercent: -160, rotate: -8 });
+      gsap.set(q('.ch-scalai'), { xPercent: 160, rotate: 8 });
+      gsap.set(chips, { scale: 0, autoAlpha: 0 });
+      gsap.set(q('.map'), { autoAlpha: 0 });
+      gsap.set(q('.map-path'), { strokeDashoffset: 400 });
+      gsap.set(q('.map-node'), { scale: 0, transformOrigin: 'center' });
+      gsap.set(q('.blueprint'), { autoAlpha: 0, y: 30, rotate: 4 });
+      gsap.set(q('.bp-row i'), { backgroundColor: 'transparent' });
+      gsap.set(q('.bars'), { autoAlpha: 0, y: 30, rotate: -3 });
+      gsap.set(q('.bar-row i'), { scaleX: 0 });
+      gsap.set(q('.growth'), { autoAlpha: 0 });
+      const gl = section.querySelector<SVGPathElement>('.growth-line')!;
+      const len = gl.getTotalLength();
+      gsap.set([gl, q('.growth-head')], { strokeDasharray: len, strokeDashoffset: len });
+
+      // chips pop in as soon as the section arrives (before pinning)
+      gsap.to(chips, { scale: 1, autoAlpha: 1, duration: 0.7, ease: 'back.out(2)', stagger: 0.08,
+        scrollTrigger: { trigger: pin, start: 'top 70%', once: true } });
+
+      const showScene = (tl: gsap.core.Timeline, i: number, at: string | number) => {
+        tl.to(scenes[i - 1], { autoAlpha: 0, y: -40, duration: 0.4 }, at)
+          .to(scenes[i], { autoAlpha: 1, y: 0, duration: 0.5 }, '<0.2')
+          .call(() => { cur.textContent = String(i + 1).padStart(2, '0'); }, [], '<')
+          .call(() => { cur.textContent = String(i).padStart(2, '0'); }, [], '<-0.01');
+      };
+
+      const tl = gsap.timeline({
+        defaults: { ease: 'power2.inOut' },
+        scrollTrigger: { trigger: pin, start: 'top top', end: '+=420%', pin: true, scrub: 0.8, anticipatePin: 1,
+          onUpdate: (self) => gsap.set(q('.progress span'), { scaleX: self.progress }) },
+      });
+
+      tl.to({}, { duration: 0.4 });
+      // 1 — arrive
+      showScene(tl, 1, '+=0');
+      tl.to(q('.ch-qai'), { xPercent: 0, rotate: 0, duration: 1, ease: 'back.out(1.2)' }, '<')
+        .to(q('.ch-scalai'), { xPercent: 0, rotate: 0, duration: 1, ease: 'back.out(1.2)' }, '<0.1')
+        .to(chips, { y: -12, scale: 0.9, duration: 0.6 }, '<');
+      // 2 — listen / map
+      showScene(tl, 2, '+=0.4');
+      tl.to(chips, { autoAlpha: 0, scale: 0.6, duration: 0.4, stagger: 0.04 }, '<')
+        .to(q('.map'), { autoAlpha: 1, duration: 0.2 }, '<')
+        .to(q('.map-path'), { strokeDashoffset: 0, duration: 1.2, ease: 'none' }, '<')
+        .to(q('.map-node'), { scale: 1, duration: 0.4, stagger: 0.18, ease: 'back.out(3)' }, '<0.1')
+        .to(q('.ch-qai'), { rotate: -4, y: -10, duration: 0.6 }, '<');
+      // 3 — design
+      showScene(tl, 3, '+=0.4');
+      tl.to(q('.map'), { autoAlpha: 0.15, duration: 0.4 }, '<')
+        .to(q('.blueprint'), { autoAlpha: 1, y: 0, rotate: -2, duration: 0.7, ease: 'back.out(1.6)' }, '<')
+        .to(q('.bp-row i'), { backgroundColor: '#15121a', duration: 0.2, stagger: 0.2 }, '<0.3')
+        .to(q('.ch-scalai'), { rotate: 4, y: -10, duration: 0.6 }, '<')
+        .to(q('.ch-qai'), { rotate: 0, y: 0, duration: 0.6 }, '<');
+      // 4 — implement
+      showScene(tl, 4, '+=0.4');
+      tl.to(q('.blueprint'), { autoAlpha: 0, x: 40, duration: 0.4 }, '<')
+        .to(q('.map'), { autoAlpha: 0, duration: 0.3 }, '<')
+        .to(q('.bars'), { autoAlpha: 1, y: 0, rotate: 0, duration: 0.6, ease: 'back.out(1.6)' }, '<0.1')
+        .to(q('.bar-row i'), { scaleX: 1, duration: 0.9, stagger: 0.15, ease: 'power3.out' }, '<0.2')
+        .to(q('.ch'), { y: -18, duration: 0.5, yoyo: true, repeat: 1, stagger: 0.1 }, '<');
+      // 5 — grow
+      showScene(tl, 5, '+=0.4');
+      tl.to(q('.bars'), { autoAlpha: 0, y: -30, duration: 0.4 }, '<')
+        .to(q('.growth'), { autoAlpha: 1, duration: 0.1 }, '<')
+        .to(gl, { strokeDashoffset: 0, duration: 1.2, ease: 'power2.out' }, '<')
+        .to(q('.growth-head'), { strokeDashoffset: 0, duration: 0.3 }, '>-0.1')
+        .to(q('.ch'), { scale: 1.06, y: -8, duration: 0.6, stagger: 0.1 }, '<-0.6');
+      tl.to({}, { duration: 0.5 });
+
+      return () => grid.classList.remove('is-pinned');
+    });
+  }
+</script>
