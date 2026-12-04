@@ -1,0 +1,363 @@
+---
+/**
+ * Qai story: an animated, code-drawn short film (inline SVG + GSAP). No video file, so nothing to download.
+ *   variant="hero"  4 beats, ~12 s loop, compact caption chip. Sits in the homepage hero.
+ *   variant="full"  6 beats with captions and a step list, plays when scrolled into view.
+ * Qai is one persistent character moved between scenes; backgrounds crossfade underneath.
+ * Accessibility: role="img" with a text description; visible step list (full); pause button
+ * (WCAG 2.2.2); paused while off-screen. Reduced motion or no JS: the final "happy team" frame, still.
+ */
+interface Props { variant?: 'hero' | 'full' }
+const { variant = 'full' } = Astro.props;
+import { person } from './qaiPerson';
+const u = variant; // suffix for SVG ids (two instances can share a page)
+
+const beats = [
+  { t: 'Qai visits your HQ', d: 'We start where your business actually runs.' },
+  { t: 'A card at reception', d: 'A clear reason for the meeting, and the right person to meet.' },
+  { t: 'Discovery with the director', d: 'Goals, constraints and what is really getting in the way.' },
+  { t: 'Workshop with your team', d: 'Mapping the process together in the boardroom.' },
+  { t: 'Heads-down delivery', d: 'Long working sessions side by side until the solution works.' },
+  { t: 'The morning it clicks', d: 'The director sees it working, and the whole team is on board.' },
+];
+const heroBeats = [0, 2, 4, 5];
+const desc =
+  'Animation: Qai, the Upscaliq robot, arrives at a client headquarters, hands a business card to the receptionist, ' +
+  'meets the director in their cabin, then works through the night with the team in the boardroom. ' +
+  'In the morning the director arrives to a working solution and a happy team.';
+
+
+
+const director = { skin: '#c98d6b', hair: '#3a2a22', shirt: '#2a2140', tie: '#a61e34' };
+const team = [
+  { x: 280, skin: '#e0b08f', hair: '#1f1a17', shirt: '#5b4fd6', long: true },
+  { x: 365, skin: '#9c6b4e', hair: '#15121a', shirt: '#f4a93c' },
+  { x: 450, skin: '#f0c8a8', hair: '#7a4b2a', shirt: '#4b4552', long: true },
+  { x: 535, skin: '#b9825f', hair: '#2c211b', shirt: '#c0283f' },
+];
+const windows = Array.from({ length: 30 }, (_, i) => [268 + (i % 6) * 43, 128 + Math.floor(i / 6) * 32]);
+const confetti = Array.from({ length: 16 }, (_, i) => ({
+  x: 180 + ((i * 53) % 420), c: ['#a61e34', '#f4a93c', '#5b4fd6', '#c8c0f4'][i % 4], r: (i * 37) % 90,
+}));
+---
+<figure class:list={['qs', `qs--${variant}`]} data-qai-story={variant} data-beats={JSON.stringify(variant === 'hero' ? heroBeats : [0, 1, 2, 3, 4, 5])} data-titles={JSON.stringify(beats.map((b) => b.t))}>
+  <div class="qs-stage">
+    <svg viewBox="0 0 640 440" role="img" aria-label={desc} class="qs-svg">
+      <defs>
+        <linearGradient id={`sky-${u}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cfdcf3"/><stop offset="1" stop-color="#f7f3ec"/></linearGradient>
+        <clipPath id={`clip-${u}`}><rect width="640" height="440" rx="0"/></clipPath>
+        <clipPath id={`win-${u}`}><rect x="470" y="60" width="140" height="130" rx="6"/></clipPath>
+      </defs>
+
+      <g clip-path={`url(#clip-${u})`}>
+        <g class="sc sc1">
+          <rect width="640" height="440" fill={`url(#sky-${u})`}/>
+          <circle cx="560" cy="70" r="26" fill="#f7be66"/>
+          <g fill="#fff" opacity="0.9"><ellipse cx="120" cy="80" rx="40" ry="14"/><ellipse cx="150" cy="70" rx="26" ry="14"/><ellipse cx="560" cy="130" rx="34" ry="10"/></g>
+          <rect x="250" y="70" width="280" height="290" rx="6" fill="#2a2140"/>
+          <rect x="300" y="86" width="180" height="28" rx="6" fill="#a61e34"/>
+          <text x="390" y="106" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="15" letter-spacing="2" fill="#fff">CLIENT HQ</text>
+          <g fill="#c8c0f4" opacity="0.75">
+            {windows.map(([x, y]) => <rect x={x} y={y} width="30" height="20" rx="3" />)}
+          </g>
+          <rect x="358" y="292" width="64" height="68" rx="4" fill="#f4a93c"/><path d="M390 292v68" stroke="#2a2140" stroke-width="2"/>
+          <rect y="360" width="640" height="80" fill="#e6dfd2"/><rect y="360" width="640" height="6" fill="#d6ccb9"/>
+          <rect x="580" y="290" width="12" height="70" rx="4" fill="#7a4b2a"/><circle cx="586" cy="270" r="36" fill="#5d8f5a"/><circle cx="608" cy="292" r="22" fill="#6fa06a"/>
+        </g>
+
+        <g class="sc sc2">
+          <rect width="640" height="440" fill="#f3ece0"/><rect y="360" width="640" height="80" fill="#e2d8c6"/>
+          <rect x="360" y="70" width="190" height="40" rx="8" fill="#2a2140"/>
+          <text x="455" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="15" letter-spacing="2" fill="#f4a93c">RECEPTION</text>
+          <g set:html={person({ x: 455, y: 330, skin: '#e0b08f', hair: '#2c211b', shirt: '#5b4fd6', cls: 'recep', headset: true, long: true })} />
+          <rect x="340" y="272" width="230" height="16" rx="5" fill="#4b4552"/><rect x="350" y="286" width="210" height="74" rx="4" fill="#2a2140"/>
+          <rect x="420" y="306" width="70" height="8" rx="4" fill="#a61e34"/>
+          <rect x="588" y="320" width="26" height="40" rx="5" fill="#a8640c"/><path d="M601 322c-22-18-16-46 0-58 16 12 22 40 0 58z" fill="#5d8f5a"/>
+          <g class="qs-card" opacity="0"><rect width="30" height="19" rx="3" fill="#fff" stroke="#15121a" stroke-opacity=".2"/><rect width="30" height="5" rx="2" fill="#a61e34"/><rect x="5" y="9" width="14" height="2.5" fill="#4b4552"/><rect x="5" y="13" width="9" height="2" fill="#4b4552"/></g>
+          <g class="bub bub-r" opacity="0"><rect x="476" y="150" width="104" height="34" rx="17" fill="#fff" stroke="#15121a" stroke-opacity=".12"/><text x="528" y="172" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="600" font-size="13" fill="#15121a">Right this way!</text></g>
+        </g>
+
+        <g class="sc sc3">
+          <rect width="640" height="440" fill="#ebe6fb"/><rect y="360" width="640" height="80" fill="#d9d2ef"/>
+          <rect x="70" y="60" width="150" height="120" rx="6" fill="#cfdcf3"/><g fill="#9aa9c8"><rect x="80" y="120" width="22" height="60"/><rect x="108" y="100" width="26" height="80"/><rect x="140" y="130" width="20" height="50"/><rect x="166" y="110" width="30" height="70"/></g><rect x="70" y="60" width="150" height="120" rx="6" fill="none" stroke="#2a2140" stroke-width="6"/>
+          <rect x="560" y="60" width="60" height="180" fill="#7a4b2a"/><g fill="#f4a93c"><rect x="566" y="70" width="10" height="40"/><rect x="580" y="76" width="8" height="34"/></g><g fill="#a61e34"><rect x="594" y="130" width="10" height="40"/><rect x="566" y="136" width="12" height="34"/></g><g fill="#5b4fd6"><rect x="584" y="190" width="10" height="40"/></g>
+          <g set:html={person({ x: 460, y: 330, ...director, cls: 'dir' })} />
+          <rect x="350" y="272" width="210" height="14" rx="5" fill="#7a4b2a"/><rect x="362" y="284" width="186" height="76" rx="4" fill="#5e3a20"/>
+          <rect x="420" y="250" width="70" height="22" rx="3" fill="#15121a"/><text x="455" y="265" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="10" fill="#f4a93c">DIRECTOR</text>
+          <g class="bub bub-d" opacity="0"><rect x="380" y="110" width="140" height="62" rx="14" fill="#fff" stroke="#15121a" stroke-opacity=".12"/><path d="M440 172l10 14 6-14z" fill="#fff"/><path d="M398 128l22 16 18-10 22 22" stroke="#a61e34" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><text x="492" y="156" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="32" fill="#15121a">?</text></g>
+          <g class="bub bub-q" opacity="0"><rect x="160" y="96" width="120" height="62" rx="14" fill="#fff" stroke="#15121a" stroke-opacity=".12"/><path d="M200 158l4 16 12-16z" fill="#fff"/><circle cx="196" cy="122" r="12" fill="#f4a93c"/><rect x="190" y="134" width="12" height="8" rx="2" fill="#4b4552"/><path d="M216 120h48M216 132h36" stroke="#4b4552" stroke-width="4" stroke-linecap="round"/></g>
+        </g>
+
+        <g class="sc sc4">
+          <rect width="640" height="440" fill="#f6f1e8"/><rect y="360" width="640" height="80" fill="#e6dfd2"/>
+          <g clip-path={`url(#win-${u})`}>
+            <rect class="winsky" x="470" y="60" width="140" height="130" fill="#cfdcf3"/>
+            <circle class="sun" cx="560" cy="210" r="22" fill="#f7be66"/>
+            <g class="moon" opacity="0"><circle cx="585" cy="90" r="16" fill="#f6f1e8"/><circle cx="592" cy="84" r="14" fill="#1c1838"/></g>
+            <g class="stars" opacity="0" fill="#fff"><circle cx="490" cy="80" r="1.6"/><circle cx="520" cy="110" r="1.2"/><circle cx="548" cy="74" r="1.4"/><circle cx="505" cy="150" r="1.2"/><circle cx="560" cy="140" r="1.6"/></g>
+          </g>
+          <rect x="470" y="60" width="140" height="130" rx="6" fill="none" stroke="#2a2140" stroke-width="6"/><path d="M540 60v130" stroke="#2a2140" stroke-width="4"/>
+          <g class="clock"><circle cx="400" cy="86" r="22" fill="#fff" stroke="#2a2140" stroke-width="4"/><line class="clk-h" x1="400" y1="86" x2="400" y2="74" stroke="#15121a" stroke-width="3" stroke-linecap="round"/><line class="clk-m" x1="400" y1="86" x2="412" y2="86" stroke="#a61e34" stroke-width="2.4" stroke-linecap="round"/></g>
+          <rect x="40" y="60" width="270" height="170" rx="6" fill="#fff" stroke="#4b4552" stroke-width="6"/>
+          <g class="wb" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <rect class="draw" pathLength="1" x="62" y="88" width="62" height="36" rx="6" stroke="#5b4fd6" stroke-width="3"/>
+            <path class="draw" pathLength="1" d="M124 106h28" stroke="#4b4552" stroke-width="3"/>
+            <rect class="draw" pathLength="1" x="152" y="88" width="62" height="36" rx="6" stroke="#a61e34" stroke-width="3"/>
+            <path class="draw" pathLength="1" d="M214 106h28" stroke="#4b4552" stroke-width="3"/>
+            <rect class="draw" pathLength="1" x="242" y="88" width="52" height="36" rx="6" stroke="#a8640c" stroke-width="3"/>
+            <path class="draw" pathLength="1" d="M183 124v26h-90v26" stroke="#4b4552" stroke-width="3"/>
+            <rect class="draw" pathLength="1" x="62" y="176" width="62" height="34" rx="6" stroke="#5b4fd6" stroke-width="3"/>
+          </g>
+          <g class="notes"><rect class="note" x="140" y="166" width="30" height="30" fill="#f7be66" transform="rotate(-6 155 181)"/><rect class="note" x="180" y="170" width="30" height="30" fill="#c8c0f4" transform="rotate(5 195 185)"/><rect class="note" x="220" y="164" width="30" height="30" fill="#f6dde2" transform="rotate(-3 235 179)"/><rect class="note" x="258" y="172" width="30" height="30" fill="#f7be66" transform="rotate(7 273 187)"/></g>
+          <g class="ticks" fill="none" stroke="#2f8f4e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path class="tick" d="M84 106l8 8 14-16"/><path class="tick" d="M174 106l8 8 14-16"/><path class="tick" d="M258 106l8 8 14-16"/></g>
+          <path class="trend" pathLength="1" d="M66 214 L120 196 L160 204 L210 170 L290 132" fill="none" stroke="#2f8f4e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect class="night" width="640" height="440" fill="#1c1838" opacity="0"/>
+          {team.map((m) => <ellipse class="glow" cx={m.x} cy="282" rx="30" ry="34" fill="#f7be66" opacity="0" />)}
+          {team.map((m, i) => <g set:html={person({ x: m.x, y: 352, skin: m.skin, hair: m.hair, shirt: m.shirt, long: m.long, cls: `tm tm${i}` })} />)}
+          <rect x="230" y="300" width="380" height="20" rx="8" fill="#4b4552"/><rect x="250" y="318" width="340" height="42" rx="4" fill="#2a2140"/>
+          {team.map((m) => <g class="lap"><path d={`M${m.x - 20} 300l5-22h30l5 22z`} fill="#15121a"/><path class="lap-s" d={`M${m.x - 13} 296l3-14h20l3 14z`} fill="#c8c0f4"/></g>)}
+          <g set:html={person({ x: 700, y: 360, ...director, cls: 'dir2' })} />
+          <g class="conf">{confetti.map((c) => <rect class="cf" x={c.x} y="-20" width="8" height="12" rx="2" fill={c.c} transform={`rotate(${c.r} ${c.x + 4} -14)`} />)}</g>
+        </g>
+      </g>
+
+      <g class="qai" transform="translate(150 360) scale(0.9)">
+        <g class="q-body">
+          <ellipse cx="0" cy="2" rx="34" ry="6" fill="#15121a" opacity="0.12"/>
+          <g class="q-legL"><rect x="-19" y="-40" width="13" height="32" rx="5" fill="#7e1426"/><ellipse cx="-13" cy="-6" rx="13" ry="7" fill="#8f1a2c"/></g>
+          <g class="q-legR"><rect x="6" y="-40" width="13" height="32" rx="5" fill="#7e1426"/><ellipse cx="13" cy="-6" rx="13" ry="7" fill="#8f1a2c"/></g>
+          <g class="q-armL"><rect x="-42" y="-84" width="11" height="36" rx="5.5" fill="#8f1a2c"/><circle cx="-36.5" cy="-47" r="7" fill="#a61e34"/></g>
+          <g class="q-armR"><rect x="31" y="-84" width="11" height="36" rx="5.5" fill="#8f1a2c"/><circle cx="36.5" cy="-47" r="7" fill="#a61e34"/></g>
+          <ellipse cx="0" cy="-64" rx="31" ry="32" fill="#a61e34"/>
+          <rect x="-38" y="-88" width="10" height="10" rx="3" fill="#2a2140"/><rect x="28" y="-88" width="10" height="10" rx="3" fill="#2a2140"/>
+          <path d="M-14 -66l10-7 8 4 12-12" stroke="#ffb35c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          <text x="0" y="-44" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="15" fill="#ffb35c">Qai</text>
+          <g class="q-head">
+            <rect x="-41" y="-134" width="9" height="22" rx="4" fill="#f08a24"/><rect x="32" y="-134" width="9" height="22" rx="4" fill="#f08a24"/>
+            <circle cx="0" cy="-122" r="35" fill="#b0233a"/>
+            <ellipse cx="-12" cy="-138" rx="12" ry="7" fill="#fff" opacity="0.12"/>
+            <g class="q-eyes"><ellipse cx="-12" cy="-124" rx="7.5" ry="8.5" fill="#1d4f8a"/><ellipse cx="12" cy="-124" rx="7.5" ry="8.5" fill="#1d4f8a"/><circle cx="-9.5" cy="-127" r="2.2" fill="#fff"/><circle cx="14.5" cy="-127" r="2.2" fill="#fff"/></g>
+            <path d="M-6 -106q6 5 12 0" stroke="#3a0b14" stroke-width="2" fill="none" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+    </svg>
+
+    {variant === 'hero' && (
+      <p class="qs-chip" aria-hidden="true"><span class="qs-dot"></span><span class="qs-chip-t">{beats[5].t}</span></p>
+    )}
+    <button type="button" class="qs-pause" hidden aria-label="Pause animation">
+      <svg class="ip" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg class="iy" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
+  </div>
+
+  {variant === 'full' && (
+    <ol class="qs-steps" role="list">
+      {beats.map((b, i) => (
+        <li class:list={['qs-step', { on: i === 5 }]} data-step={i}>
+          <span class="qs-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <span><strong>{b.t}</strong><span class="qs-d">{b.d}</span></span>
+        </li>
+      ))}
+    </ol>
+  )}
+</figure>
+
+<style>
+  .qs { margin: 0; }
+  .qs-stage { position: relative; border-radius: var(--radius); overflow: hidden; background: #f7f3ec; box-shadow: 0 1px 2px rgb(21 18 26 / 0.06), 0 30px 60px -24px rgb(21 18 26 / 0.35); border: 1px solid rgb(21 18 26 / 0.08); }
+  .qs-svg { display: block; width: 100%; height: auto; aspect-ratio: 640 / 440; }
+
+  /* Static / no-JS / reduced-motion frame = final scene (happy team, morning). Removed once the animation is live. */
+  .qs .sc1, .qs .sc2, .qs .sc3 { opacity: 0; }
+  .qs:not(.is-live) .sun { transform: translateY(-110px); }
+  .qs:not(.is-live) .dir2 { transform: translateX(-105px); }
+  .qs:not(.is-live) .tm .p-armL { transform: rotate(150deg); transform-box: fill-box; transform-origin: 50% 8%; }
+  .qs:not(.is-live) .tm .p-armR { transform: rotate(-150deg); transform-box: fill-box; transform-origin: 50% 8%; }
+  .qs:not(.is-live) .cf { opacity: 0; }
+
+  .qs-chip { position: absolute; left: 14px; bottom: 14px; margin: 0; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.85rem; border-radius: 999px; background: rgb(255 255 255 / 0.92); backdrop-filter: blur(6px); font: 600 0.82rem/1 var(--sans); color: var(--ink); box-shadow: 0 6px 18px -8px rgb(21 18 26 / 0.3); }
+  .qs-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--crimson); }
+  .qs-pause { position: absolute; right: 12px; bottom: 12px; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgb(21 18 26 / 0.1); background: rgb(255 255 255 / 0.92); color: var(--ink-2); display: grid; place-items: center; cursor: pointer; }
+  .qs-pause svg { width: 12px; height: 12px; }
+  .qs-pause .iy, .qs.paused .qs-pause .ip { display: none; }
+  .qs.paused .qs-pause .iy { display: block; }
+  .qs-pause:focus-visible { outline: 2px solid var(--coral); outline-offset: 3px; }
+
+  .qs--hero { width: min(100%, 580px); justify-self: center; }
+
+  .qs--full { display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; }
+  @media (min-width: 960px) { .qs--full { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); } }
+  .qs-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.35rem; }
+  .qs-step { display: grid; grid-template-columns: 2.2rem 1fr; gap: 0.75rem; padding: 0.75rem 0.9rem; margin: 0; border-radius: var(--radius-sm); border: 1px solid transparent; transition: background-color 0.35s, border-color 0.35s; }
+  .qs-step strong { display: block; font-family: var(--display); font-weight: 650; letter-spacing: -0.01em; }
+  .qs-d { display: block; color: var(--ink-2); font-size: 0.93rem; line-height: 1.5; margin-top: 0.15rem; }
+  .qs-n { font: 700 0.8rem/1.9 var(--sans); color: var(--ink-2); }
+  .qs-step.on { background: #fff; border-color: rgb(21 18 26 / 0.08); box-shadow: var(--shadow); }
+  .qs-step.on .qs-n { color: var(--crimson); }
+</style>
+
+<script>
+  import { gsap } from 'gsap';
+
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll<HTMLElement>('[data-qai-story]').forEach((root) => {
+    if (reduce) return; // keep the static final frame
+    const variant = root.dataset.qaiStory as 'hero' | 'full';
+    const beats: number[] = JSON.parse(root.dataset.beats!);
+    const titles: string[] = JSON.parse(root.dataset.titles!);
+    const $ = (s: string) => root.querySelector(s)!;
+    const $$ = (s: string) => root.querySelectorAll(s);
+    root.classList.add('is-live');
+    const chipT = root.querySelector<HTMLElement>('.qs-chip-t');
+    const steps = [...root.querySelectorAll<HTMLElement>('.qs-step')];
+    const fast = variant === 'hero' ? 0.8 : 1; // hero runs a little quicker
+
+    const qai = $('.qai'), legL = $('.q-legL'), legR = $('.q-legR'), armL = $('.q-armL'), armR = $('.q-armR'), body = $('.q-body'), eyes = $('.q-eyes');
+    const limb = { transformOrigin: '50% 6%' };
+    gsap.set([legL, legR, armL, armR], limb);
+    gsap.set($$('.p-armL, .p-armR'), limb);
+    gsap.set(eyes, { transformOrigin: '50% 50%' });
+    gsap.set($('.clk-h'), { svgOrigin: '400 86' });
+    gsap.set($('.clk-m'), { svgOrigin: '400 86' });
+
+    // Blink forever (independent of the story).
+    gsap.timeline({ repeat: -1, repeatDelay: 2.6 }).to(eyes, { scaleY: 0.1, duration: 0.08 }).to(eyes, { scaleY: 1, duration: 0.1 });
+
+    const caption = (i: number) => () => {
+      if (chipT) chipT.textContent = titles[i];
+      steps.forEach((s, j) => s.classList.toggle('on', j === i));
+    };
+    const walk = (tl: gsap.core.Timeline, at: number | string, dur: number) => {
+      const n = Math.max(2, Math.round(dur / 0.36));
+      tl.to(legL, { rotation: 18, duration: 0.18, yoyo: true, repeat: n - 1, ease: 'sine.inOut' }, at)
+        .to(legR, { rotation: -18, duration: 0.18, yoyo: true, repeat: n - 1, ease: 'sine.inOut' }, at)
+        .to(armL, { rotation: -14, duration: 0.18, yoyo: true, repeat: n - 1, ease: 'sine.inOut' }, at)
+        .to(armR, { rotation: 14, duration: 0.18, yoyo: true, repeat: n - 1, ease: 'sine.inOut' }, at)
+        .to(body, { y: -3, duration: 0.18, yoyo: true, repeat: n - 1, ease: 'sine.inOut' }, at)
+        .to([legL, legR, armL, armR], { rotation: 0, duration: 0.15 }, `>`)
+        .to(body, { y: 0, duration: 0.15 }, '<');
+    };
+    const tl = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 1.4, defaults: { ease: 'power2.inOut' } });
+    // gsap selector strings resolve inside this instance only
+    const scoped = gsap.utils.selector(root);
+    const q = (s: string) => scoped(s);
+    const showS = (tl2: gsap.core.Timeline, sc: string, at: string) =>
+      tl2.to(q('.sc'), { opacity: 0, duration: 0.45 }, at).to(q(sc), { opacity: 1, duration: 0.45 }, '<');
+
+    // Reset (runs at the start of every loop)
+    tl.set(q('.sc'), { opacity: 0 })
+      .set(q('.bub, .qs-card, .moon, .stars'), { opacity: 0 })
+      .set(q('.wb .draw, .trend'), { strokeDasharray: 1, strokeDashoffset: 1 })
+      .set(q('.note, .tick'), { opacity: 0, scale: 0.4, transformOrigin: '50% 50%' })
+      .set(q('.night'), { opacity: 0 }).set(q('.glow'), { opacity: 0 })
+      .set(q('.winsky'), { fill: '#cfdcf3' }).set(q('.sun'), { y: 0 })
+      .set(q('.dir2'), { x: 0 }).set(q('.tm .p-armL, .tm .p-armR'), { rotation: 0 })
+      .set(q('.cf'), { opacity: 0, y: 0 })
+      .set(q('.recep .p-armL, .dir .p-armR'), { rotation: 0 });
+
+    const sceneAt: Record<number, (t: gsap.core.Timeline) => void> = {
+      0: (t) => {
+        t.addLabel('s0').call(caption(0), [], 's0');
+        showS(t, '.sc1', 's0');
+        t.set(qai, { x: -70, y: 362, scale: 0.62 }, 's0');
+        t.to(qai, { x: 390, duration: 3.2 * fast, ease: 'none' }, 's0+=0.2');
+        walk(t, 's0+=0.2', 3.2 * fast);
+        t.to(qai, { scale: 0.5, opacity: 0, duration: 0.4 }, '>-0.1').set(qai, { opacity: 1 }, '>');
+      },
+      1: (t) => {
+        t.addLabel('s1').call(caption(1), [], 's1');
+        showS(t, '.sc2', 's1');
+        t.set(qai, { x: -60, y: 362, scale: 0.85 }, 's1');
+        t.to(qai, { x: 280, duration: 2.4, ease: 'none' }, 's1+=0.2');
+        walk(t, 's1+=0.2', 2.4);
+        t.to(armR, { rotation: -82, duration: 0.4 }, '>')
+          .set(q('.qs-card'), { opacity: 1, x: 318, y: 276 }, '>-0.1')
+          .to(q('.qs-card'), { x: 404, y: 236, rotation: -8, duration: 0.8, ease: 'power1.inOut' }, '>')
+          .to(q('.recep .p-armL'), { rotation: 115, duration: 0.45 }, '<0.35')
+          .to(armR, { rotation: 0, duration: 0.4 }, '<')
+          .to(q('.bub-r'), { opacity: 1, duration: 0.3 }, '>0.2')
+          .to({}, { duration: 1.1 });
+      },
+      2: (t) => {
+        t.addLabel('s2').call(caption(2), [], 's2');
+        showS(t, '.sc3', 's2');
+        t.set(qai, { x: 120, y: 362, scale: 0.9 }, 's2');
+        t.to(qai, { x: 250, duration: 1.2 * fast, ease: 'none' }, 's2+=0.2');
+        walk(t, 's2+=0.2', 1.2 * fast);
+        t.to(q('.bub-d'), { opacity: 1, duration: 0.3 }, '>0.1')
+          .to(q('.dir .p-armR'), { rotation: -40, duration: 0.3, yoyo: true, repeat: 1 }, '<')
+          .to(q('.bub-q'), { opacity: 1, duration: 0.3 }, `>${0.8 * fast}`)
+          .to(armL, { rotation: 150, duration: 0.35, yoyo: true, repeat: 1 }, '<')
+          .to({}, { duration: 1.2 * fast });
+      },
+      3: (t) => {
+        t.addLabel('s3').call(caption(3), [], 's3');
+        showS(t, '.sc4', 's3');
+        t.set(qai, { x: 40, y: 362, scale: 0.9 }, 's3');
+        t.to(qai, { x: 120, duration: 0.9, ease: 'none' }, 's3+=0.2');
+        walk(t, 's3+=0.2', 0.9);
+        t.to(armR, { rotation: -150, duration: 0.3 }, '>')
+          .to(q('.wb .draw'), { strokeDashoffset: 0, duration: 0.5, stagger: 0.22, ease: 'none' }, '>')
+          .to(armR, { rotation: -120, duration: 0.22, yoyo: true, repeat: 5 }, '<')
+          .to(armR, { rotation: 0, duration: 0.3 }, '>')
+          .to({}, { duration: 0.6 });
+      },
+      4: (t) => {
+        t.addLabel('s4').call(caption(4), [], 's4');
+        const fromHero = variant === 'hero';
+        if (fromHero) {
+          showS(t, '.sc4', 's4');
+          t.set(qai, { x: 120, y: 362, scale: 0.9 }, 's4').set(q('.wb .draw'), { strokeDashoffset: 0 }, 's4');
+        }
+        t.to(q('.night'), { opacity: 0.6, duration: 0.9 }, 's4+=0.2')
+          .to(q('.winsky'), { fill: '#1c1838', duration: 0.9 }, '<')
+          .to(q('.sun'), { y: 0, duration: 0.1 }, '<')
+          .to(q('.moon, .stars'), { opacity: 1, duration: 0.6 }, '<0.4')
+          .to(q('.glow'), { opacity: 0.45, duration: 0.6 }, '<')
+          .to(q('.clk-m'), { rotation: '+=1440', duration: 2.6 * fast, ease: 'none' }, '<')
+          .to(q('.clk-h'), { rotation: '+=120', duration: 2.6 * fast, ease: 'none' }, '<')
+          .to(q('.note'), { opacity: 1, scale: 1, duration: 0.3, stagger: 0.35 * fast, ease: 'back.out(2)' }, '<0.2')
+          .to(armR, { rotation: -120, duration: 0.25, yoyo: true, repeat: 5 }, '<')
+          .to(q('.tm1 .p-armR, .tm3 .p-armL'), { rotation: (i) => (i ? 25 : -25), duration: 0.2, yoyo: true, repeat: 7 }, '<')
+          .to(q('.tick'), { opacity: 1, scale: 1, duration: 0.3, stagger: 0.25, ease: 'back.out(2)' }, '>-0.3');
+      },
+      5: (t) => {
+        t.addLabel('s5').call(caption(5), [], 's5');
+        t.to(q('.night'), { opacity: 0, duration: 1 }, 's5')
+          .to(q('.moon, .stars'), { opacity: 0, duration: 0.5 }, '<')
+          .to(q('.winsky'), { fill: '#f7d9a8', duration: 0.6 }, '<')
+          .to(q('.sun'), { y: -110, duration: 1.4, ease: 'power1.out' }, '<0.2')
+          .to(q('.winsky'), { fill: '#cfdcf3', duration: 0.8 }, '>-0.4')
+          .to(q('.glow'), { opacity: 0, duration: 0.5 }, '<')
+          .to(q('.dir2'), { x: -105, duration: 1.1, ease: 'power1.out' }, '<-0.6')
+          .to(q('.trend'), { strokeDashoffset: 0, duration: 0.8, ease: 'power1.out' }, '>')
+          .to(q('.dir2 .p-armR'), { rotation: -150, duration: 0.35 }, '<0.3')
+          .to(q('.tm .p-armL'), { rotation: 150, duration: 0.35, stagger: 0.06 }, '<0.1')
+          .to(q('.tm .p-armR'), { rotation: -150, duration: 0.35, stagger: 0.06 }, '<')
+          .to([armL, armR], { rotation: (i) => (i ? -150 : 150), duration: 0.3 }, '<')
+          .to(qai, { y: 340, duration: 0.25, yoyo: true, repeat: 3, ease: 'power1.out' }, '<0.1')
+          .to(q('.cf'), { opacity: 1, duration: 0.1 }, '<')
+          .to(q('.cf'), { y: () => gsap.utils.random(360, 460), rotation: () => gsap.utils.random(-260, 260), duration: () => gsap.utils.random(1.6, 2.4), ease: 'power1.in' }, '<')
+          .to({}, { duration: 1.6 });
+      },
+    };
+    beats.forEach((b) => sceneAt[b](tl));
+
+    // Play only while visible; pause button (WCAG 2.2.2)
+    const btn = root.querySelector<HTMLButtonElement>('.qs-pause')!;
+    btn.hidden = false;
+    let userPaused = false, visible = false;
+    const sync = () => (visible && !userPaused && !document.hidden ? tl.play() : tl.pause());
+    btn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      root.classList.toggle('paused', userPaused);
+      btn.setAttribute('aria-label', userPaused ? 'Play animation' : 'Pause animation');
+      sync();
+    });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; sync(); }, { threshold: 0.25 }).observe(root);
+    document.addEventListener('visibilitychange', sync);
+  });
+</script>

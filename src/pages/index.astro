@@ -7,6 +7,7 @@ import Faq from '../components/Faq.astro';
 import TalkForm from '../components/TalkForm.astro';
 import PillarStack from '../components/PillarStack.astro';
 import Testimonials from '../components/Testimonials.astro';
+import QaiStory from '../components/QaiStory.astro';
 import { industries } from '../data/industries';
 import { caseStudies, typeLabel } from '../data/caseStudies';
 import { site, mailHref, telHref, whatsappHref } from '../config/site';
@@ -47,6 +48,19 @@ const covers = ['crimson', 'lilac', 'amber', 'ink'];
 
   <!-- c2. HOW IT WORKS (added for clarity) -->
   <HowItWorks />
+
+  <section class="section bg-paper" aria-labelledby="story-h">
+    <div class="wrap">
+      <div class="section-head split-head">
+        <div>
+          <span class="eyebrow">Meet Qai</span>
+          <h2 id="story-h" data-split>From first meeting to <em>a working solution.</em></h2>
+        </div>
+        <p class="lede">What working with Upscaliq feels like: we come to you, understand the problem with leadership, then work alongside your team until it is solved.</p>
+      </div>
+      <QaiStory variant="full" />
+    </div>
+  </section>
 
   <!-- d. BUSINESS CONTEXT -->
   <section class="section bg-ivory" aria-labelledby="ind-h">
