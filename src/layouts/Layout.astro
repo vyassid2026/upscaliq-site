@@ -35,6 +35,7 @@ const baseLd: Record<string, unknown>[] = [
     slogan: site.tagline,
     email: site.contact.email,
     telephone: site.contact.phoneE164,
+    ...(site.contact.address ? { address: { '@type': 'PostalAddress', streetAddress: site.contact.address.street, addressLocality: site.contact.address.city, addressRegion: site.contact.address.region, postalCode: site.contact.address.postalCode, addressCountry: site.contact.address.country } } : {}),
     founder: { '@type': 'Person', name: site.founder.name, jobTitle: 'Founder', url: `${site.url}/about/` },
     sameAs: Object.values(site.social).filter(Boolean),
     areaServed: ['IN', 'US', 'AU', 'NZ', 'AE'].map((c) => ({ '@type': 'Country', name: c })),

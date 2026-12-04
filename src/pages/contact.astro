@@ -1,7 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import TalkForm from '../components/TalkForm.astro';
-import { site, telHref, mailHref, whatsappHref } from '../config/site';
+import { site, telHref, mailHref, whatsappHref, addressLine } from '../config/site';
 const contactLd = { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Upscaliq', url: `${site.url}/contact/` };
 ---
 <Layout
@@ -34,6 +34,7 @@ const contactLd = { '@context': 'https://schema.org', '@type': 'ContactPage', na
             <li><span class="lbl">Phone</span><a href={telHref}>{site.contact.phoneDisplay}</a></li>
             <li><span class="lbl">WhatsApp</span><a href={whatsappHref} rel="noopener" target="_blank">Message us on WhatsApp<span class="visually-hidden"> (opens in a new tab)</span></a></li>
             <li><span class="lbl">Hours</span>{site.contact.hours}</li>
+            {addressLine && <li><span class="lbl">Office</span><address style="font-style:normal">{addressLine}</address></li>}
             <li><span class="lbl">Location</span>{site.contact.location}</li>
           </ul>
         </div>

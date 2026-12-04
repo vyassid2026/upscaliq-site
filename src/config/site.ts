@@ -26,16 +26,22 @@ export const site = {
     whatsapp: '919898715528',
     whatsappText: 'Hi Upscaliq, I would like to book a discovery call.',
     hours: 'Monday – Saturday, 9:00 am – 5:00 pm IST',
-    location: 'Headquartered in India · Serving clients in India and internationally',
-    address: null as string | null, // Not published unless the owner supplies one.
+    location: 'Serving clients in India and internationally',
+    address: {
+      street: '1558, Dhanlaxmibhuvan, Shahibaug Road',
+      city: 'Ahmedabad',
+      region: 'Gujarat',
+      postalCode: '380004',
+      country: 'IN',
+    } as { street: string; city: string; region: string; postalCode: string; country: string } | null,
   },
 
   /** Capability brochure. Both brochure journeys (public download and "email me the brochure") stay hidden
    *  until `pdf` points at the approved file in /public. The email journey also needs RESEND_API_KEY and
    *  TURNSTILE_SECRET_KEY in Vercel, and `turnstileSiteKey` here. */
   brochure: {
-    pdf: null as string | null, // e.g. '/upscaliq-capability-brochure.pdf'
-    sizeLabel: null as string | null, // e.g. '2.1 MB'
+    pdf: '/upscaliq-capability-brochure.pdf' as string | null,
+    sizeLabel: '160 KB' as string | null,
     turnstileSiteKey: null as string | null,
   },
 
@@ -59,3 +65,6 @@ export const whatsappHref = `https://wa.me/${site.contact.whatsapp}?text=${encod
 export const telHref = `tel:${site.contact.phoneE164}`;
 export const mailHref = `mailto:${site.contact.email}`;
 export const brochureHref = site.brochure.pdf;
+export const addressLine = site.contact.address
+  ? `${site.contact.address.street}, ${site.contact.address.city} ${site.contact.address.postalCode}, ${site.contact.address.region}, India`
+  : null;

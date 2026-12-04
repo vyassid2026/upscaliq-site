@@ -1,5 +1,5 @@
 ---
-import { site, bookHref, telHref, mailHref, whatsappHref, brochureHref } from '../config/site';
+import { site, bookHref, telHref, mailHref, whatsappHref, brochureHref, addressLine } from '../config/site';
 import { divisions, categoriesOf } from '../data/services';
 const year = new Date().getFullYear();
 ---
@@ -36,6 +36,7 @@ const year = new Date().getFullYear();
           <li><a href={telHref}>{site.contact.phoneDisplay}</a></li>
           <li><a href={whatsappHref} rel="noopener" target="_blank">WhatsApp us<span class="visually-hidden"> (opens in a new tab)</span></a></li>
           <li class="muted-dark">{site.contact.hours}</li>
+          {addressLine && <li class="muted-dark"><address style="font-style:normal">Office: {addressLine}</address></li>}
           <li class="muted-dark">{site.contact.location}</li>
         </ul>
         <ul class="social">
