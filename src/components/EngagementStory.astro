@@ -1,20 +1,20 @@
 ---
 /**
- * Qai story: an animated, code-drawn short film (inline SVG + GSAP). No video file, so nothing to download.
+ * Engagement story: an animated, code-drawn short film (inline SVG + GSAP) in a coloured stick-figure style.
  *   variant="hero"  4 beats, ~12 s loop, compact caption chip. Sits in the homepage hero.
  *   variant="full"  6 beats with captions and a step list, plays when scrolled into view.
- * Qai is one persistent character moved between scenes; backgrounds crossfade underneath.
+ * The crimson figure (with the amber badge) is Upscaliq; it persists across scenes while backgrounds crossfade.
  * Accessibility: role="img" with a text description; visible step list (full); pause button
  * (WCAG 2.2.2); paused while off-screen. Reduced motion or no JS: the final "happy team" frame, still.
  */
 interface Props { variant?: 'hero' | 'full' }
 const { variant = 'full' } = Astro.props;
-import { person } from './qaiPerson';
+import { person } from './storyPerson';
 const u = variant; // suffix for SVG ids (two instances can share a page)
 
 const beats = [
-  { t: 'Qai visits your HQ', d: 'We start where your business actually runs.' },
-  { t: 'A card at reception', d: 'A clear reason for the meeting, and the right person to meet.' },
+  { t: 'We visit your HQ', d: 'We start where your business actually runs.' },
+  { t: 'Our card at reception', d: 'A clear reason for the meeting, and the right person to meet.' },
   { t: 'Discovery with the director', d: 'Goals, constraints and what is really getting in the way.' },
   { t: 'Workshop with your team', d: 'Mapping the process together in the boardroom.' },
   { t: 'Heads-down delivery', d: 'Long working sessions side by side until the solution works.' },
@@ -22,18 +22,18 @@ const beats = [
 ];
 const heroBeats = [0, 2, 4, 5];
 const desc =
-  'Animation: Qai, the Upscaliq robot, arrives at a client headquarters, hands a business card to the receptionist, ' +
+  'Animation: an Upscaliq consultant, drawn as a crimson stick figure, arrives at a client headquarters, hands a business card to the receptionist, ' +
   'meets the director in their cabin, then works through the night with the team in the boardroom. ' +
   'In the morning the director arrives to a working solution and a happy team.';
 
 
 
-const director = { skin: '#c98d6b', hair: '#3a2a22', shirt: '#2a2140', tie: '#a61e34' };
+const director = { color: '#2a2140', eye: '#fff', tie: '#a61e34' };
 const team = [
-  { x: 280, skin: '#e0b08f', hair: '#1f1a17', shirt: '#5b4fd6', long: true },
-  { x: 365, skin: '#9c6b4e', hair: '#15121a', shirt: '#f4a93c' },
-  { x: 450, skin: '#f0c8a8', hair: '#7a4b2a', shirt: '#4b4552', long: true },
-  { x: 535, skin: '#b9825f', hair: '#2c211b', shirt: '#c0283f' },
+  { x: 280, color: '#5b4fd6', eye: '#fff' },
+  { x: 365, color: '#f4a93c', eye: '#15121a' },
+  { x: 450, color: '#4b4552', eye: '#fff' },
+  { x: 535, color: '#2b7a9c', eye: '#fff' },
 ];
 const windows = Array.from({ length: 30 }, (_, i) => [268 + (i % 6) * 43, 128 + Math.floor(i / 6) * 32]);
 const confetti = Array.from({ length: 16 }, (_, i) => ({
@@ -69,7 +69,7 @@ const confetti = Array.from({ length: 16 }, (_, i) => ({
           <rect width="640" height="440" fill="#f3ece0"/><rect y="360" width="640" height="80" fill="#e2d8c6"/>
           <rect x="360" y="70" width="190" height="40" rx="8" fill="#2a2140"/>
           <text x="455" y="96" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="700" font-size="15" letter-spacing="2" fill="#f4a93c">RECEPTION</text>
-          <g set:html={person({ x: 455, y: 330, skin: '#e0b08f', hair: '#2c211b', shirt: '#5b4fd6', cls: 'recep', headset: true, long: true })} />
+          <g set:html={person({ x: 455, y: 330, color: '#2f8f7e', eye: '#fff', cls: 'recep', headset: true })} />
           <rect x="340" y="272" width="230" height="16" rx="5" fill="#4b4552"/><rect x="350" y="286" width="210" height="74" rx="4" fill="#2a2140"/>
           <rect x="420" y="306" width="70" height="8" rx="4" fill="#a61e34"/>
           <rect x="588" y="320" width="26" height="40" rx="5" fill="#a8640c"/><path d="M601 322c-22-18-16-46 0-58 16 12 22 40 0 58z" fill="#5d8f5a"/>
@@ -113,7 +113,7 @@ const confetti = Array.from({ length: 16 }, (_, i) => ({
           <path class="trend" pathLength="1" d="M66 214 L120 196 L160 204 L210 170 L290 132" fill="none" stroke="#2f8f4e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
           <rect class="night" width="640" height="440" fill="#1c1838" opacity="0"/>
           {team.map((m) => <ellipse class="glow" cx={m.x} cy="282" rx="30" ry="34" fill="#f7be66" opacity="0" />)}
-          {team.map((m, i) => <g set:html={person({ x: m.x, y: 352, skin: m.skin, hair: m.hair, shirt: m.shirt, long: m.long, cls: `tm tm${i}` })} />)}
+          {team.map((m, i) => <g set:html={person({ x: m.x, y: 352, color: m.color, eye: m.eye, cls: `tm tm${i}` })} />)}
           <rect x="230" y="300" width="380" height="20" rx="8" fill="#4b4552"/><rect x="250" y="318" width="340" height="42" rx="4" fill="#2a2140"/>
           {team.map((m) => <g class="lap"><path d={`M${m.x - 20} 300l5-22h30l5 22z`} fill="#15121a"/><path class="lap-s" d={`M${m.x - 13} 296l3-14h20l3 14z`} fill="#c8c0f4"/></g>)}
           <g set:html={person({ x: 700, y: 360, ...director, cls: 'dir2' })} />
@@ -122,22 +122,18 @@ const confetti = Array.from({ length: 16 }, (_, i) => ({
       </g>
 
       <g class="qai" transform="translate(150 360) scale(0.9)">
-        <g class="q-body">
-          <ellipse cx="0" cy="2" rx="34" ry="6" fill="#15121a" opacity="0.12"/>
-          <g class="q-legL"><rect x="-19" y="-40" width="13" height="32" rx="5" fill="#7e1426"/><ellipse cx="-13" cy="-6" rx="13" ry="7" fill="#8f1a2c"/></g>
-          <g class="q-legR"><rect x="6" y="-40" width="13" height="32" rx="5" fill="#7e1426"/><ellipse cx="13" cy="-6" rx="13" ry="7" fill="#8f1a2c"/></g>
-          <g class="q-armL"><rect x="-42" y="-84" width="11" height="36" rx="5.5" fill="#8f1a2c"/><circle cx="-36.5" cy="-47" r="7" fill="#a61e34"/></g>
-          <g class="q-armR"><rect x="31" y="-84" width="11" height="36" rx="5.5" fill="#8f1a2c"/><circle cx="36.5" cy="-47" r="7" fill="#a61e34"/></g>
-          <ellipse cx="0" cy="-64" rx="31" ry="32" fill="#a61e34"/>
-          <rect x="-38" y="-88" width="10" height="10" rx="3" fill="#2a2140"/><rect x="28" y="-88" width="10" height="10" rx="3" fill="#2a2140"/>
-          <path d="M-14 -66l10-7 8 4 12-12" stroke="#ffb35c" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-          <text x="0" y="-44" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="15" fill="#ffb35c">Qai</text>
+        <g class="q-body" stroke="#a61e34" stroke-width="8" stroke-linecap="round" fill="none">
+          <ellipse cx="0" cy="2" rx="26" ry="5" fill="#15121a" opacity="0.12" stroke="none"/>
+          <g class="q-legL"><line x1="-3" y1="-56" x2="-16" y2="-2"/></g>
+          <g class="q-legR"><line x1="3" y1="-56" x2="16" y2="-2"/></g>
+          <line x1="0" y1="-104" x2="0" y2="-56"/>
+          <g class="q-armL"><line x1="0" y1="-98" x2="-19" y2="-64"/></g>
+          <g class="q-armR"><line x1="0" y1="-98" x2="19" y2="-64"/></g>
+          <circle cx="7" cy="-86" r="5" fill="#f4a93c" stroke="#fff" stroke-width="1.5"/>
           <g class="q-head">
-            <rect x="-41" y="-134" width="9" height="22" rx="4" fill="#f08a24"/><rect x="32" y="-134" width="9" height="22" rx="4" fill="#f08a24"/>
-            <circle cx="0" cy="-122" r="35" fill="#b0233a"/>
-            <ellipse cx="-12" cy="-138" rx="12" ry="7" fill="#fff" opacity="0.12"/>
-            <g class="q-eyes"><ellipse cx="-12" cy="-124" rx="7.5" ry="8.5" fill="#1d4f8a"/><ellipse cx="12" cy="-124" rx="7.5" ry="8.5" fill="#1d4f8a"/><circle cx="-9.5" cy="-127" r="2.2" fill="#fff"/><circle cx="14.5" cy="-127" r="2.2" fill="#fff"/></g>
-            <path d="M-6 -106q6 5 12 0" stroke="#3a0b14" stroke-width="2" fill="none" stroke-linecap="round"/>
+            <circle cx="0" cy="-124" r="18" fill="#a61e34" stroke="none"/>
+            <g class="q-eyes" stroke="none" fill="#fff"><circle cx="-6" cy="-127" r="2.4"/><circle cx="6" cy="-127" r="2.4"/></g>
+            <path d="M-5.5 -118 q5.5 4 11 0" stroke="#fff" stroke-width="2"/>
           </g>
         </g>
       </g>
@@ -172,9 +168,9 @@ const confetti = Array.from({ length: 16 }, (_, i) => ({
   /* Static / no-JS / reduced-motion frame = final scene (happy team, morning). Removed once the animation is live. */
   .qs .sc1, .qs .sc2, .qs .sc3 { opacity: 0; }
   .qs:not(.is-live) .sun { transform: translateY(-110px); }
-  .qs:not(.is-live) .dir2 { transform: translateX(-105px); }
-  .qs:not(.is-live) .tm .p-armL { transform: rotate(150deg); transform-box: fill-box; transform-origin: 50% 8%; }
-  .qs:not(.is-live) .tm .p-armR { transform: rotate(-150deg); transform-box: fill-box; transform-origin: 50% 8%; }
+  .qs:not(.is-live) :global(.dir2) { transform: translateX(-105px); }
+  .qs:not(.is-live) :global(.tm .p-armL) { transform: rotate(110deg); transform-box: fill-box; transform-origin: 100% 0; }
+  .qs:not(.is-live) :global(.tm .p-armR) { transform: rotate(-110deg); transform-box: fill-box; transform-origin: 0 0; }
   .qs:not(.is-live) .cf { opacity: 0; }
 
   .qs-chip { position: absolute; left: 14px; bottom: 14px; margin: 0; display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.45rem 0.85rem; border-radius: 999px; background: rgb(255 255 255 / 0.92); backdrop-filter: blur(6px); font: 600 0.82rem/1 var(--sans); color: var(--ink); box-shadow: 0 6px 18px -8px rgb(21 18 26 / 0.3); }
@@ -216,9 +212,9 @@ const confetti = Array.from({ length: 16 }, (_, i) => ({
     const fast = variant === 'hero' ? 0.8 : 1; // hero runs a little quicker
 
     const qai = $('.qai'), legL = $('.q-legL'), legR = $('.q-legR'), armL = $('.q-armL'), armR = $('.q-armR'), body = $('.q-body'), eyes = $('.q-eyes');
-    const limb = { transformOrigin: '50% 6%' };
-    gsap.set([legL, legR, armL, armR], limb);
-    gsap.set($$('.p-armL, .p-armR'), limb);
+    // Pivot each limb at the hip / shoulder: left limbs end on their right edge, right limbs on their left.
+    gsap.set([legL, armL, ...$$('.p-armL')], { transformOrigin: '100% 0%' });
+    gsap.set([legR, armR, ...$$('.p-armR')], { transformOrigin: '0% 0%' });
     gsap.set(eyes, { transformOrigin: '50% 50%' });
     gsap.set($('.clk-h'), { svgOrigin: '400 86' });
     gsap.set($('.clk-m'), { svgOrigin: '400 86' });
@@ -290,7 +286,7 @@ const confetti = Array.from({ length: 16 }, (_, i) => ({
         t.to(q('.bub-d'), { opacity: 1, duration: 0.3 }, '>0.1')
           .to(q('.dir .p-armR'), { rotation: -40, duration: 0.3, yoyo: true, repeat: 1 }, '<')
           .to(q('.bub-q'), { opacity: 1, duration: 0.3 }, `>${0.8 * fast}`)
-          .to(armL, { rotation: 150, duration: 0.35, yoyo: true, repeat: 1 }, '<')
+          .to(armL, { rotation: 110, duration: 0.35, yoyo: true, repeat: 1 }, '<')
           .to({}, { duration: 1.2 * fast });
       },
       3: (t) => {
@@ -299,9 +295,9 @@ const confetti = Array.from({ length: 16 }, (_, i) => ({
         t.set(qai, { x: 40, y: 362, scale: 0.9 }, 's3');
         t.to(qai, { x: 120, duration: 0.9, ease: 'none' }, 's3+=0.2');
         walk(t, 's3+=0.2', 0.9);
-        t.to(armR, { rotation: -150, duration: 0.3 }, '>')
+        t.to(armR, { rotation: -115, duration: 0.3 }, '>')
           .to(q('.wb .draw'), { strokeDashoffset: 0, duration: 0.5, stagger: 0.22, ease: 'none' }, '>')
-          .to(armR, { rotation: -120, duration: 0.22, yoyo: true, repeat: 5 }, '<')
+          .to(armR, { rotation: -95, duration: 0.22, yoyo: true, repeat: 5 }, '<')
           .to(armR, { rotation: 0, duration: 0.3 }, '>')
           .to({}, { duration: 0.6 });
       },
@@ -320,7 +316,7 @@ const confetti = Array.from({ length: 16 }, (_, i) => ({
           .to(q('.clk-m'), { rotation: '+=1440', duration: 2.6 * fast, ease: 'none' }, '<')
           .to(q('.clk-h'), { rotation: '+=120', duration: 2.6 * fast, ease: 'none' }, '<')
           .to(q('.note'), { opacity: 1, scale: 1, duration: 0.3, stagger: 0.35 * fast, ease: 'back.out(2)' }, '<0.2')
-          .to(armR, { rotation: -120, duration: 0.25, yoyo: true, repeat: 5 }, '<')
+          .to(armR, { rotation: -95, duration: 0.25, yoyo: true, repeat: 5 }, '<')
           .to(q('.tm1 .p-armR, .tm3 .p-armL'), { rotation: (i) => (i ? 25 : -25), duration: 0.2, yoyo: true, repeat: 7 }, '<')
           .to(q('.tick'), { opacity: 1, scale: 1, duration: 0.3, stagger: 0.25, ease: 'back.out(2)' }, '>-0.3');
       },
@@ -334,10 +330,10 @@ const confetti = Array.from({ length: 16 }, (_, i) => ({
           .to(q('.glow'), { opacity: 0, duration: 0.5 }, '<')
           .to(q('.dir2'), { x: -105, duration: 1.1, ease: 'power1.out' }, '<-0.6')
           .to(q('.trend'), { strokeDashoffset: 0, duration: 0.8, ease: 'power1.out' }, '>')
-          .to(q('.dir2 .p-armR'), { rotation: -150, duration: 0.35 }, '<0.3')
-          .to(q('.tm .p-armL'), { rotation: 150, duration: 0.35, stagger: 0.06 }, '<0.1')
-          .to(q('.tm .p-armR'), { rotation: -150, duration: 0.35, stagger: 0.06 }, '<')
-          .to([armL, armR], { rotation: (i) => (i ? -150 : 150), duration: 0.3 }, '<')
+          .to(q('.dir2 .p-armR'), { rotation: -110, duration: 0.35 }, '<0.3')
+          .to(q('.tm .p-armL'), { rotation: 110, duration: 0.35, stagger: 0.06 }, '<0.1')
+          .to(q('.tm .p-armR'), { rotation: -110, duration: 0.35, stagger: 0.06 }, '<')
+          .to([armL, armR], { rotation: (i) => (i ? -110 : 110), duration: 0.3 }, '<')
           .to(qai, { y: 340, duration: 0.25, yoyo: true, repeat: 3, ease: 'power1.out' }, '<0.1')
           .to(q('.cf'), { opacity: 1, duration: 0.1 }, '<')
           .to(q('.cf'), { y: () => gsap.utils.random(360, 460), rotation: () => gsap.utils.random(-260, 260), duration: () => gsap.utils.random(1.6, 2.4), ease: 'power1.in' }, '<')
