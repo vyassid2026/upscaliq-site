@@ -1,37 +1,25 @@
 ---
 /**
- * Homepage hero — clean "service map".
- * Bold headline with one rotating pillar word (same typeface, crimson), short copy, two CTAs, three ticks.
+ * Homepage hero (brief v2, option A).
+ * Positioning H1, one-line promise, two CTAs plus an optional brochure text link, founder trust line.
  * Right: the engagement story animation (EngagementStory, hero variant).
- * No-JS / reduced motion: first pillar word shown, the story shows its final frame.
  */
 import EngagementStory from './EngagementStory.astro';
-import { bookHref } from '../config/site';
+import { bookHref, brochureHref } from '../config/site';
 
-const words = ['Revenue Growth', 'Digital Presence', 'Process Transformation', 'Product & Technology', 'AI Automation'];
 ---
 <section class="hero" aria-labelledby="hero-h">
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="kicker hi" style="--d:0ms"><span class="k-dot"></span>Business growth &amp; technology partner</span>
-      <h1 id="hero-h" class="hi" style="--d:40ms">
-        Looking for
-        <span class="visually-hidden">{words.join(', ')}?</span>
-        <span class="rot" aria-hidden="true">
-          {words.map((w, i) => <span class:list={['w', { on: i === 0 }]}>{w}?</span>)}
-        </span>
-        <span class="right">You’re at the right place.</span>
-      </h1>
-      <p class="sub hi" style="--d:100ms">We help startups and growing businesses win more customers, fix how work gets done, build digital products and put AI to work — and we stay to implement it with you.</p>
+      <span class="kicker hi" style="--d:0ms"><span class="k-dot"></span>Business consulting &amp; technology partner</span>
+      <h1 id="hero-h" class="hi" style="--d:40ms">Business consulting that doesn’t stop at <em>the slide deck.</em></h1>
+      <p class="sub hi" style="--d:100ms">We fix how your business runs, then build the software, AI and growth systems to run it — with one team accountable for both.</p>
       <div class="ctas hi" style="--d:150ms">
         <a href={bookHref} class="btn btn--primary btn--arrow" data-event="book_discovery_click">Book a discovery call</a>
-        <a href="/services/" class="btn btn--ghost">Explore our services</a>
+        <a href="/work/" class="btn btn--ghost">See our work</a>
       </div>
-      <ul class="ticks hi" style="--d:200ms" role="list">
-        <li>Founder-led engagements</li>
-        <li>Strategy to implementation</li>
-        <li>India &amp; international</li>
-      </ul>
+      {brochureHref && <a class="brochure hi" style="--d:180ms" href={brochureHref} data-event="brochure_download" download>Download the brochure (PDF)</a>}
+      <p class="trust hi" style="--d:200ms"><strong>Founder-led.</strong> 11+ years across enterprise SaaS implementation, consulting, pre-sales, product management and business analysis.</p>
     </div>
 
     <EngagementStory variant="hero" />
@@ -48,39 +36,21 @@ const words = ['Revenue Growth', 'Digital Presence', 'Process Transformation', '
   .kicker { display: inline-flex; align-items: center; gap: 0.55rem; padding: 0.45rem 0.85rem; border-radius: 999px; background: #fff; border: 1px solid rgb(21 18 26 / 0.08); box-shadow: 0 1px 2px rgb(21 18 26 / 0.05); font: 600 0.8rem/1 var(--sans); color: var(--ink-2); }
   .k-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--crimson); }
 
-  h1 { margin: 1.4rem 0 1.25rem; font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 5.4vw, 4.6rem); line-height: 1.02; letter-spacing: -0.045em; color: var(--ink); }
-  .rot { display: grid; overflow: hidden; padding-bottom: 0.12em; margin-bottom: -0.06em; color: var(--crimson); font-size: min(1em, 8.6cqw); }
-  .w { grid-area: 1 / 1; white-space: nowrap; opacity: 0; transform: translateY(0.18em); transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
-  .w.on { opacity: 1; transform: none; }
-  .right { display: block; margin-top: 0.35em; font-size: 0.42em; font-weight: 600; letter-spacing: -0.025em; color: var(--ink); }
-  @media (max-width: 600px) { .rot { font-size: min(1em, 9.2cqw); } .right { font-size: 0.5em; } }
+  h1 { margin: 1.4rem 0 1.25rem; font-family: var(--display); font-weight: 700; font-size: clamp(2.4rem, 4.8vw, 4.1rem); line-height: 1.04; text-wrap: balance; letter-spacing: -0.045em; color: var(--ink); }
+  h1 em { font-style: normal; color: var(--crimson); }
 
   .sub { font-size: clamp(1.02rem, 1.3vw, 1.15rem); line-height: 1.6; color: var(--ink-2); max-width: 46ch; margin: 0 0 1.9rem; }
   .ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
   .hero .btn--primary { background: var(--crimson); color: #fff; box-shadow: 0 8px 20px -6px rgb(166 30 52 / 0.5); }
   .hero .btn--ghost { background: #fff; color: var(--ink); border: 1px solid rgb(21 18 26 / 0.14); }
   .hero .btn--ghost:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
-  .ticks { list-style: none; padding: 0; margin: 1.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.6rem 1.4rem; font-size: 0.9rem; font-weight: 600; color: var(--ink); }
-  .ticks li { margin: 0; display: inline-flex; align-items: center; gap: 0.45rem; }
-  .ticks li::before { content: ''; width: 18px; height: 18px; border-radius: 50%; background: #fbe3c3 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23a8640c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5'/%3E%3C/svg%3E") center/70% no-repeat; }
+  .brochure { display: inline-block; margin-top: 1rem; font-weight: 600; font-size: 0.92rem; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .trust { margin: 1.6rem 0 0; padding-left: 0.9rem; border-left: 3px solid var(--amber, #f4a93c); max-width: 50ch; font-size: 0.92rem; line-height: 1.55; color: var(--ink-2); }
+  .trust strong { color: var(--ink); }
 
   /* entrance on first paint (no JS wait) */
   .motion .hi { animation: hin 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; animation-delay: var(--d, 0ms); }
   .motion .hero :global(.qs) { animation: hin 0.9s cubic-bezier(0.16, 1, 0.3, 1) 120ms both; }
   @keyframes hin { from { opacity: 0; transform: translateY(14px); } }
 
-  @media (prefers-reduced-motion: reduce) { .w { transition: none; } }
 </style>
-
-<script>
-  const hero = document.querySelector<HTMLElement>('.hero');
-  if (hero && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    const words = [...hero.querySelectorAll<HTMLElement>('.w')];
-    let cur = 0;
-    setInterval(() => {
-      if (document.hidden) return;
-      cur = (cur + 1) % words.length;
-      words.forEach((w, j) => w.classList.toggle('on', j === cur));
-    }, 2200);
-  }
-</script>

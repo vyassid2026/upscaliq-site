@@ -1,44 +1,37 @@
 ---
-/** Five service pillars as full-width colour panels that stack as you scroll (CSS sticky + GSAP scale). */
-import { pillars, childrenOf } from '../data/services';
+/** The two service divisions as full-width colour panels that stack as you scroll (CSS sticky + GSAP scale).
+ *  Each panel lists its service categories as links. */
+import { divisions, categoriesOf } from '../data/services';
 
-const themes = ['bg-crimson', 'bg-amber', 'bg-lilac', 'bg-ink', 'bg-paper'];
-// Simple line glyphs, one per pillar
+const themes = ['bg-crimson', 'bg-ink'];
 const glyphs = [
-  // growth: rising bars + arrow
-  '<path d="M20 150V110M60 150V90M100 150V70M140 150V45" stroke-width="16" stroke-linecap="round"/><path d="M18 70 L70 40 L100 55 L160 15" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M135 12 L162 13 L160 40" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>',
-  // digital presence: browser + signal
-  '<rect x="10" y="25" width="150" height="110" rx="16" stroke-width="8" fill="none"/><path d="M10 55h150" stroke-width="8"/><circle cx="30" cy="40" r="5"/><circle cx="46" cy="40" r="5"/><path d="M50 110 a35 35 0 0 1 70 0M65 110 a20 20 0 0 1 40 0" stroke-width="8" fill="none" stroke-linecap="round"/>',
-  // process: connected nodes
+  // consulting: connected process nodes
   '<circle cx="30" cy="40" r="18" stroke-width="8" fill="none"/><circle cx="140" cy="40" r="18" stroke-width="8" fill="none"/><circle cx="85" cy="125" r="18" stroke-width="8" fill="none"/><path d="M48 40h74M130 56 L95 108M40 56 L75 108" stroke-width="8" stroke-linecap="round"/>',
-  // product: layered cards
-  '<rect x="40" y="10" width="110" height="80" rx="14" stroke-width="8" fill="none"/><rect x="25" y="40" width="110" height="80" rx="14" stroke-width="8" fill="none" opacity=".7"/><rect x="10" y="70" width="110" height="80" rx="14" stroke-width="8"/>',
-  // AI: spark + chip
-  '<rect x="40" y="40" width="90" height="90" rx="18" stroke-width="8" fill="none"/><path d="M60 40V20M85 40V20M110 40V20M60 150v-20M85 150v-20M110 150v-20M40 65H20M40 105H20M150 65h-20M150 105h-20" stroke-width="8" stroke-linecap="round"/><path d="M85 60 L92 78 L110 85 L92 92 L85 110 L78 92 L60 85 L78 78Z" stroke-width="5" stroke-linejoin="round"/>',
+  // product & AI: layered cards + spark
+  '<rect x="40" y="10" width="110" height="80" rx="14" stroke-width="8" fill="none"/><rect x="25" y="40" width="110" height="80" rx="14" stroke-width="8" fill="none" opacity=".7"/><rect x="10" y="70" width="110" height="80" rx="14" stroke-width="8"/><path d="M65 100 L70 112 L82 117 L70 122 L65 134 L60 122 L48 117 L60 112Z" stroke-width="4" stroke-linejoin="round" fill="none" stroke="var(--ink)"/>',
 ];
 ---
 <section class="stack-section" aria-labelledby="pillars-h">
   <div class="wrap stack-head">
     <span class="eyebrow">Services</span>
-    <h2 id="pillars-h" data-split>Five ways we help your <em>business grow.</em></h2>
-    <p class="lede">Business understanding, strategy, technology and implementation — organised around the outcomes you care about.</p>
+    <h2 id="pillars-h" data-split>Two divisions. <em>One accountable partner.</em></h2>
+    <p class="lede">Consulting that understands the business, and product and AI delivery that builds what it recommends — eleven service categories in all.</p>
   </div>
 
   <div class="stack">
-    {pillars.map((p, i) => (
-      <article class={`panel ${themes[i]}`} aria-labelledby={`pl-${p.slug}`}>
+    {divisions.map((d, i) => (
+      <article class={`panel ${themes[i]}`} id={d.slug} aria-labelledby={`pl-${d.slug}`}>
         <div class="wrap panel-in">
           <div class="panel-main">
-            <span class="panel-num">{p.number} / 05</span>
-            <h3 id={`pl-${p.slug}`} class="panel-title">{p.navTitle}</h3>
-            <p class="panel-sum">{p.summary}</p>
-            <a href={`/services/${p.slug}/`} class:list={['btn btn--arrow', i === 3 || i === 0 ? 'btn--ivory' : 'btn--ink']} data-magnetic>Explore service<span class="visually-hidden">: {p.navTitle}</span></a>
+            <span class="panel-num">Division {String(i + 1).padStart(2, '0')} / 02</span>
+            <h3 id={`pl-${d.slug}`} class="panel-title">{d.name}</h3>
+            <p class="panel-sum">{d.intro}</p>
+            <a href={`/services/#${d.slug}`} class="btn btn--arrow btn--ivory" data-magnetic>Explore {d.short.toLowerCase()} services</a>
           </div>
           <div class="panel-side">
             <svg class="glyph" viewBox="0 0 170 160" stroke="currentColor" fill="currentColor" aria-hidden="true" set:html={glyphs[i]} />
             <ul class="panel-list">
-              {p.tags?.map((t) => <li>{t}</li>)}
-              {childrenOf(p.slug).map((c) => <li><a href={`/services/${c.slug}/`}>{c.navTitle} →</a></li>)}
+              {categoriesOf(d.slug).map((c) => <li><a href={`/services/${c.slug}/`}><span class="pl-n">{c.number}</span>{c.navTitle} →</a></li>)}
             </ul>
           </div>
         </div>
@@ -48,6 +41,7 @@ const glyphs = [
 </section>
 
 <style>
+  .pl-n { font: 700 0.75rem/1 var(--sans); opacity: 0.6; margin-right: 0.6rem; font-variant-numeric: tabular-nums; }
   .stack-section { padding-top: var(--section); }
   .stack-head { margin-bottom: clamp(2.5rem, 5vw, 4rem); }
   .stack-head h2 { max-width: 15ch; }

@@ -6,7 +6,7 @@ category: "AI & Automation"
 date: 2026-12-02
 readMinutes: 8
 answer: "Start with workflows, not tools. List the repetitive, high-volume tasks each team does every week, score each one on time spent, error cost, data availability and risk, then pilot the highest-scoring task with a human approval step before scaling."
-services: ["ai-intelligent-automation", "ai-workflow-automation", "business-process-transformation"]
+services: ["ai-integration-product-enhancement", "ai-workflow-automation", "business-process-transformation"]
 faqs:
   - q: "What is the easiest place to start with AI in a business?"
     a: "Drafting and summarising tasks — first drafts of proposals, emails, reports and meeting notes — are usually the safest first step because a person already reviews the output before it is used."

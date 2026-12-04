@@ -61,7 +61,7 @@ export const caseStudies: CaseStudy[] = [
       { value: '30%', label: 'time saved — presales team' },
       { value: '12+ → 6', label: 'AI tools after rationalisation' },
     ],
-    services: ['ai-intelligent-automation', 'sales-enablement-presales', 'business-growth-revenue-strategy'],
+    services: ['ai-integration-product-enhancement', 'sales-enablement-presales', 'marketing-growth-consulting'],
     industries: ['saas-technology', 'startups-smes'],
   },
   {
@@ -93,7 +93,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome:
       'The platform moved lead assignment from manual judgement to documented, auditable rules, giving managers clearer visibility of ownership and pipeline status.',
-    services: ['business-analysis-documentation', 'business-growth-revenue-strategy'],
+    services: ['business-analysis-documentation', 'marketing-growth-consulting'],
     industries: ['startups-smes', 'pharmaceutical'],
   },
   {
@@ -156,7 +156,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome:
       'The product gained AI-assisted capabilities designed around real sales workflows, with human review built in rather than added afterwards.',
-    services: ['ai-intelligent-automation', 'mvp-product-development', 'ai-workflow-automation'],
+    services: ['ai-integration-product-enhancement', 'mvp-product-development', 'ai-workflow-automation'],
     industries: ['saas-technology'],
   },
   {
@@ -187,7 +187,7 @@ export const caseStudies: CaseStudy[] = [
     ],
     outcome:
       'The enhancements gave users a structured, RFID-supported way to track and audit assets, reducing reliance on manual reconciliation.',
-    services: ['product-technology-solutions', 'business-analysis-documentation', 'implementation-consulting'],
+    services: ['saas-custom-product-development', 'business-analysis-documentation', 'implementation-consulting'],
     industries: ['manufacturing-industrial'],
   },
   {

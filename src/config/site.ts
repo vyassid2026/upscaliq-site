@@ -7,7 +7,7 @@ export const site = {
   name: 'Upscaliq',
   legalName: 'Upscaliq', // [OWNER: confirm exact legal/trading name]
   url: 'https://www.upscaliq.com',
-  positioning: 'Your Business Growth & Technology Partner',
+  positioning: 'Business Consulting & Technology Solutions Partner',
   tagline: 'Think Growth. Build Smarter. Scale Better.',
   promise: 'From identifying the business problem to designing and implementing the solution.',
   description:
@@ -30,6 +30,15 @@ export const site = {
     address: null as string | null, // Not published unless the owner supplies one.
   },
 
+  /** Capability brochure. Both brochure journeys (public download and "email me the brochure") stay hidden
+   *  until `pdf` points at the approved file in /public. The email journey also needs RESEND_API_KEY and
+   *  TURNSTILE_SECRET_KEY in Vercel, and `turnstileSiteKey` here. */
+  brochure: {
+    pdf: null as string | null, // e.g. '/upscaliq-capability-brochure.pdf'
+    sizeLabel: null as string | null, // e.g. '2.1 MB'
+    turnstileSiteKey: null as string | null,
+  },
+
   /** Real calendar booking link (Calendly / Google Appointment Schedule).
    *  While null, every "Book a Discovery Call" CTA goes to the contact form. */
   bookingUrl: null as string | null,
@@ -49,3 +58,4 @@ export const bookHref = site.bookingUrl ?? '/contact/#talk';
 export const whatsappHref = `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(site.contact.whatsappText)}`;
 export const telHref = `tel:${site.contact.phoneE164}`;
 export const mailHref = `mailto:${site.contact.email}`;
+export const brochureHref = site.brochure.pdf;

@@ -6,6 +6,26 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/services/business-growth-revenue-strategy/",
+      "destination": "/services/marketing-growth-consulting/",
+      "permanent": true
+    },
+    {
+      "source": "/services/digital-presence-demand-generation/",
+      "destination": "/services/marketing-growth-consulting/",
+      "permanent": true
+    },
+    {
+      "source": "/services/product-technology-solutions/",
+      "destination": "/services/saas-custom-product-development/",
+      "permanent": true
+    },
+    {
+      "source": "/services/ai-intelligent-automation/",
+      "destination": "/services/ai-integration-product-enhancement/",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

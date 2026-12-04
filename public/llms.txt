@@ -1,22 +1,24 @@
 # Upscaliq
 
-> Upscaliq is a founder-led business growth and technology partner based in India, serving startups, SaaS/technology companies, growing SMEs, pharmaceutical and selected manufacturing businesses in India and internationally (USA, Australia, New Zealand, Middle East). Tagline: Think Growth. Build Smarter. Scale Better.
+> Upscaliq is a founder-led business consulting and technology partner based in India, serving startups, SaaS/technology companies, growing SMEs, pharmaceutical and selected manufacturing businesses in India and internationally (USA, Australia, New Zealand, Middle East). Tagline: Think Growth. Build Smarter. Scale Better.
 
 Upscaliq helps businesses from identifying the problem to designing and implementing the solution. Engagements start with a free 30-minute discovery call, followed by a written proposal with fixed scope before work begins. Led by founder Siddharth Vyas (11+ years in enterprise SaaS implementation, business analysis, product delivery and presales). Engineering, paid media and specialist design are delivered with vetted partners under Upscaliq's leadership.
 
-## Service pillars
-- [Business Growth & Revenue Strategy](https://www.upscaliq.com/services/business-growth-revenue-strategy/): go-to-market, sales process, CRM design, sales enablement
-- [Sales Enablement & Presales](https://www.upscaliq.com/services/sales-enablement-presales/): pitch decks, demo strategy, RFP/RFI responses
-- [Digital Presence & Demand Generation](https://www.upscaliq.com/services/digital-presence-demand-generation/): website strategy, SEO, GEO/AEO, campaigns, analytics
-- [SEO, GEO & AEO](https://www.upscaliq.com/services/seo-geo-aeo/)
-- [Business & Process Transformation](https://www.upscaliq.com/services/business-process-transformation/): process assessment, BRD/FRD, implementation, UAT, SOPs
-- [Business Analysis & Documentation](https://www.upscaliq.com/services/business-analysis-documentation/)
-- [Implementation Consulting & UAT](https://www.upscaliq.com/services/implementation-consulting/)
-- [Product & Technology Solutions](https://www.upscaliq.com/services/product-technology-solutions/): product discovery, MVP, web/mobile apps, SaaS enhancement, integrations, BI dashboards
-- [MVP & Product Development](https://www.upscaliq.com/services/mvp-product-development/)
-- [Website Development](https://www.upscaliq.com/services/website-development/)
-- [AI & Intelligent Automation](https://www.upscaliq.com/services/ai-intelligent-automation/): AI readiness, workflow automation, AI agents with human approval, team AI training
-- [AI Workflow Automation](https://www.upscaliq.com/services/ai-workflow-automation/)
+## Consulting Services
+- [Business Process & Operational Consulting](https://www.upscaliq.com/services/business-process-transformation/): process assessment, operating model, SOPs
+- [Business Analysis & Product Consulting](https://www.upscaliq.com/services/business-analysis-documentation/): BRD/FRD, user stories, requirements
+- [Software Implementation Consulting](https://www.upscaliq.com/services/implementation-consulting/): implementation planning, configuration, UAT, go-live
+- [Pre-sales & Sales Consulting](https://www.upscaliq.com/services/sales-enablement-presales/): sales process, CRM design, demos, RFP/RFI responses
+- [Industry-Specific Business Solutions](https://www.upscaliq.com/services/industry-solutions/): pharmaceutical, SaaS, manufacturing, SMEs
+- [Marketing Strategy & Growth Consulting](https://www.upscaliq.com/services/marketing-growth-consulting/): go-to-market, positioning, content, campaigns, analytics
+  - [SEO, GEO & AEO](https://www.upscaliq.com/services/seo-geo-aeo/)
+
+## Product Development & AI
+- [SaaS & Custom Product Development](https://www.upscaliq.com/services/saas-custom-product-development/): product strategy, SaaS and custom software, integrations, BI dashboards
+- [MVP Development & Prototyping](https://www.upscaliq.com/services/mvp-product-development/)
+- [AI Integration & Product Enhancement](https://www.upscaliq.com/services/ai-integration-product-enhancement/): AI readiness, AI features, team AI training, fixed-scope 10-day AI transformation programme
+- [Business Workflow Automation](https://www.upscaliq.com/services/ai-workflow-automation/): workflow automation, AI agents with human approval
+- [Website & Digital Product Development](https://www.upscaliq.com/services/website-development/)
 
 ## Industries
 - [Pharmaceutical](https://www.upscaliq.com/industries/pharmaceutical/)
@@ -25,7 +27,7 @@ Upscaliq helps businesses from identifying the problem to designing and implemen
 - [Manufacturing & Industrial](https://www.upscaliq.com/industries/manufacturing-industrial/)
 
 ## Key pages
-- [About](https://www.upscaliq.com/about/)
+- [Why Upscaliq](https://www.upscaliq.com/about/)
 - [Case studies](https://www.upscaliq.com/work/)
 - [Insights](https://www.upscaliq.com/insights/)
 - [Contact](https://www.upscaliq.com/contact/): support@upscaliq.com · +91 98987 15528 (WhatsApp) · Mon–Sat 9:00–17:00 IST

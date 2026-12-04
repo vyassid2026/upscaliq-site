@@ -1,7 +1,6 @@
 ---
-import { site, bookHref, telHref, mailHref, whatsappHref } from '../config/site';
-import { pillars } from '../data/services';
-import { industries } from '../data/industries';
+import { site, bookHref, telHref, mailHref, whatsappHref, brochureHref } from '../config/site';
+import { divisions, categoriesOf } from '../data/services';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -13,19 +12,21 @@ const year = new Date().getFullYear();
         <p class="desc">{site.positioning}. {site.promise}</p>
         <a href={bookHref} class="btn btn--primary" data-event="book_discovery_click">Book a Discovery Call</a>
       </div>
-      <nav aria-label="Services">
-        <h2 class="col-h">Services</h2>
-        <ul>{pillars.map((p) => <li><a href={`/services/${p.slug}/`}>{p.navTitle}</a></li>)}</ul>
-      </nav>
-      <nav aria-label="Industries">
-        <h2 class="col-h">Industries</h2>
-        <ul>{industries.map((i) => <li><a href={`/industries/${i.slug}/`}>{i.name}</a></li>)}</ul>
-        <h2 class="col-h col-h--gap">Company</h2>
+      {divisions.map((d) => (
+        <nav aria-label={d.name}>
+          <h2 class="col-h">{d.name}</h2>
+          <ul>{categoriesOf(d.slug).map((c) => <li><a href={`/services/${c.slug}/`}>{c.navTitle}</a></li>)}</ul>
+        </nav>
+      ))}
+      <nav aria-label="Company">
+        <h2 class="col-h">Company</h2>
         <ul>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/work/">Our Work</a></li>
+          <li><a href="/about/">Why Upscaliq</a></li>
+          <li><a href="/work/">Case Studies</a></li>
+          <li><a href="/industries/">Industries</a></li>
           <li><a href="/insights/">Insights</a></li>
           <li><a href="/contact/">Contact</a></li>
+          {brochureHref && <li><a href={brochureHref} download data-event="brochure_download">Download brochure (PDF)</a></li>}
         </ul>
       </nav>
       <div>
@@ -65,7 +66,8 @@ const year = new Date().getFullYear();
   .giant { font-family: var(--display); font-weight: 650; font-size: clamp(4.5rem, 19vw, 17rem); line-height: 0.8; letter-spacing: -0.07em; color: var(--ivory); margin: clamp(3rem, 6vw, 5rem) 0 0; text-align: center; }
   .giant span { color: var(--crimson); }
   .top { display: grid; gap: 2.5rem; grid-template-columns: 1fr; }
-  @media (min-width: 760px) { .top { grid-template-columns: 1.4fr 1fr 1fr 1.2fr; } }
+  @media (min-width: 760px) { .top { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) { .top { grid-template-columns: 1.3fr 1fr 1fr 0.8fr 1.1fr; } }
   .brand-name { font-family: var(--display); font-weight: 650; letter-spacing: -0.04em; font-size: 1.9rem; color: var(--on-dark); margin: 0 0 0.25rem; }
   .tag { color: var(--champ); font-weight: 600; margin-bottom: 0.75rem; }
   .desc { max-width: 34ch; margin-bottom: 1.5rem; }

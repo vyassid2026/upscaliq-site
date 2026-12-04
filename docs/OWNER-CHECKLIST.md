@@ -30,6 +30,15 @@ Everything here needs confirming before the site goes live. Values marked **In u
 - [ ] **Qai and Scalai.** The existing artwork from upscaliq.com is used as-is. The brand-story section is a storyboard; supply the final cinematic animation when it's ready (see README).
 - [ ] **Privacy Policy and Terms.** Written for this site with reference to India's DPDP Act 2023, but they are **not legal advice**. Have them reviewed.
 
+## Brief v2 inputs (site works without them; each feature stays hidden until supplied)
+- [ ] **Brochure PDF**: put the approved file in `/public`, then set `site.brochure.pdf` and `sizeLabel`. This turns on the hero text link, the footer/menu links and the homepage download.
+- [ ] **Email-the-brochure**: create a Cloudflare Turnstile widget. Set `site.brochure.turnstileSiteKey`, and add `TURNSTILE_SECRET_KEY` in Vercel (plus `RESEND_API_KEY`, already used by the contact form).
+- [ ] **Booking URL**: set `site.bookingUrl` (Calendly / Google). Until then "Book a discovery call" goes to the contact form.
+- [ ] **Testimonial permissions**: written OK from Parth Solanki, Vishal Rana and Harsh Patel to show name and role (already live; confirm or tell us to anonymise).
+- [ ] **Portfolio details**: approve which case studies can name the client or show numbers.
+- [ ] **Office address**: only if you want it shown (footer and LocalBusiness schema).
+- [ ] **Duplicate Vercel project** `project-7wsy6`: confirm and delete it if unused.
+
 ## Not built yet (future phases, deliberately left out of navigation)
 
 - **Insights / blog.** The current site lists six article titles, but their full text isn't available. Publish 3–5 complete cornerstone articles, then add the Insights section (homepage section 10) and the `/insights/` hub.

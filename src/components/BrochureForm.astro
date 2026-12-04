@@ -1,0 +1,79 @@
+---
+/**
+ * Brochure journey: direct download + "email me the brochure" (Turnstile-protected).
+ * Renders nothing until site.brochure.pdf is set; the email form also needs site.brochure.turnstileSiteKey.
+ * Analytics: brochure_download, brochure_email_submit, brochure_email_success, brochure_email_error.
+ */
+import { site } from '../config/site';
+
+interface Props { tone?: 'light' | 'dark' }
+const { tone = 'light' } = Astro.props;
+const { pdf, sizeLabel, turnstileSiteKey } = site.brochure;
+---
+{pdf && (
+  <div class:list={['bro', `bro--${tone}`]}>
+    <p class="bro-h">Prefer to read first?</p>
+    <a class="bro-dl" href={pdf} download data-event="brochure_download">Download the brochure (PDF{sizeLabel ? `, ${sizeLabel}` : ''})</a>
+    {turnstileSiteKey && (
+      <form class="bro-form" novalidate>
+        <p class="hp" aria-hidden="true"><label>Leave empty <input name="company_website" tabindex="-1" autocomplete="off" /></label></p>
+        <label class="bro-l" for="bro-email">Or email it to me</label>
+        <div class="bro-row">
+          <input id="bro-email" name="email" type="email" autocomplete="email" required maxlength="150" placeholder="you@company.com" />
+          <button type="submit" class="btn btn--primary">Send</button>
+        </div>
+        <label class="bro-opt"><input type="checkbox" name="opt_in" /> Send me occasional practical insights (optional)</label>
+        <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-size="flexible"></div>
+        <p class="bro-msg" role="status" aria-live="polite"></p>
+        <p class="bro-note">We use your email only to send the brochure and, only if you tick the box, occasional insights. See our <a href="/privacy/">privacy policy</a>.</p>
+      </form>
+    )}
+  </div>
+)}
+{pdf && turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+
+<style>
+  .bro { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid currentColor; border-color: rgb(127 127 127 / 0.3); }
+  .bro-h { margin: 0 0 0.4rem; font-weight: 700; }
+  .bro-dl { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; color: inherit; }
+  .bro-form { margin-top: 1rem; display: grid; gap: 0.6rem; }
+  .bro-l { font-size: 0.9rem; font-weight: 600; }
+  .bro-row { display: flex; gap: 0.5rem; }
+  .bro-row input { flex: 1; min-width: 0; padding: 0.7rem 0.9rem; border-radius: 10px; border: 1px solid rgb(127 127 127 / 0.4); font: inherit; }
+  .bro-opt { font-size: 0.85rem; display: flex; gap: 0.5rem; align-items: center; }
+  .bro-msg { margin: 0; font-size: 0.9rem; min-height: 1.2em; }
+  .bro-note { margin: 0; font-size: 0.8rem; opacity: 0.8; }
+  .bro-note a { color: inherit; }
+  .hp { position: absolute; left: -9999px; }
+</style>
+
+<script>
+  const track = (n: string) => (window as unknown as { upscaliqTrack?: (n: string, p?: Record<string, string>) => void }).upscaliqTrack?.(n, { page: location.pathname });
+  document.querySelectorAll<HTMLFormElement>('.bro-form').forEach((form) => {
+    const msg = form.querySelector<HTMLElement>('.bro-msg')!;
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(form);
+      const email = String(fd.get('email') || '').trim();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Please enter a valid email address.'; return; }
+      const btn = form.querySelector('button')!;
+      btn.disabled = true;
+      msg.textContent = 'Sending…';
+      track('brochure_email_submit');
+      try {
+        const res = await fetch('/api/brochure/', {
+          method: 'POST', headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ email, opt_in: fd.get('opt_in') === 'on', company_website: fd.get('company_website'), turnstile: fd.get('cf-turnstile-response'), source_page: location.pathname }),
+        });
+        const r = await res.json().catch(() => ({}));
+        if (res.ok && r.ok) { msg.textContent = 'Sent. Check your inbox in a minute.'; form.reset(); track('brochure_email_success'); }
+        else { msg.textContent = r.error === 'captcha' ? 'Please complete the check and try again.' : 'That didn’t send. Please use the download link above.'; track('brochure_email_error'); }
+      } catch {
+        msg.textContent = 'That didn’t send. Please use the download link above.'; track('brochure_email_error');
+      } finally {
+        btn.disabled = false;
+        (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
+      }
+    });
+  });
+</script>

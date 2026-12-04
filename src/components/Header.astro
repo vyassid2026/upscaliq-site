@@ -1,17 +1,16 @@
 ---
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.jpg';
-import { pillars } from '../data/services';
-import { site, mailHref, telHref, whatsappHref } from '../config/site';
+import { divisions, categoriesOf } from '../data/services';
+import { site, mailHref, telHref, whatsappHref, brochureHref } from '../config/site';
 import TalkForm from './TalkForm.astro';
 
 const path = Astro.url.pathname;
 const links = [
   { name: 'Services', href: '/services/' },
-  { name: 'Industries', href: '/industries/' },
-  { name: 'Our Work', href: '/work/' },
+  { name: 'Why Upscaliq', href: '/about/' },
+  { name: 'Case Studies', href: '/work/' },
   { name: 'Insights', href: '/insights/' },
-  { name: 'About', href: '/about/' },
   { name: 'Contact', href: '/contact/' },
 ];
 const isActive = (href: string) => path.startsWith(href);
@@ -39,8 +38,13 @@ const isActive = (href: string) => path.startsWith(href);
           ))}
         </ul>
         <div class="menu-extra">
-          <p class="menu-h">Service pillars</p>
-          <ul role="list">{pillars.map((p) => <li><a href={`/services/${p.slug}/`}>{p.navTitle}</a></li>)}</ul>
+          {divisions.map((d) => (
+            <Fragment>
+              <p class="menu-h">{d.name}</p>
+              <ul role="list">{categoriesOf(d.slug).map((c) => <li><a href={`/services/${c.slug}/`}>{c.navTitle}</a></li>)}</ul>
+            </Fragment>
+          ))}
+          {brochureHref && <p class="menu-h"><a href={brochureHref} download data-event="brochure_download">Download brochure (PDF)</a></p>}
           <p class="menu-h">Contact</p>
           <ul role="list">
             <li><a href={mailHref}>{site.contact.email}</a></li>

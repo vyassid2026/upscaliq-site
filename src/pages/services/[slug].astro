@@ -4,23 +4,25 @@ import Process from '../../components/Process.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import CaseCard from '../../components/CaseCard.astro';
-import { services, getService, childrenOf, type ServicePage } from '../../data/services';
+import { services, getService, childrenOf, getDivision, type ServicePage } from '../../data/services';
 import { getIndustry } from '../../data/industries';
 import { getCaseStudy } from '../../data/caseStudies';
-import { bookHref, site } from '../../config/site';
+import { bookHref, site, brochureHref } from '../../config/site';
 import { getCollection } from 'astro:content';
 
 export function getStaticPaths() {
   return services.map((s) => ({ params: { slug: s.slug }, props: { s } }));
 }
 const { s } = Astro.props as { s: ServicePage };
-const parent = s.pillar ? getService(s.pillar) : undefined;
-const children = s.kind === 'pillar' ? childrenOf(s.slug) : [];
+const parent = s.parent ? getService(s.parent) : undefined;
+const children = childrenOf(s.slug);
+const division = getDivision(s.division);
+const offerCase = s.offer?.caseStudy ? getCaseStudy(s.offer.caseStudy) : undefined;
 const related = s.related.map(getService).filter((x): x is ServicePage => !!x && x.slug !== s.slug);
 const inds = s.industries.map(getIndustry).filter((x) => !!x);
 const cases = s.caseStudies.map(getCaseStudy).filter((x) => !!x);
-const reading = (await getCollection('insights')).filter((a) => a.data.services.includes(s.slug) || (s.pillar && a.data.services.includes(s.pillar)));
-const crumbs = [{ name: 'Services', href: '/services/' }, ...(parent ? [{ name: parent.navTitle, href: `/services/${parent.slug}/` }] : []), { name: s.navTitle, href: `/services/${s.slug}/` }];
+const reading = (await getCollection('insights')).filter((a) => a.data.services.includes(s.slug) || (s.parent && a.data.services.includes(s.parent)));
+const crumbs = [{ name: 'Services', href: '/services/' }, { name: division.name, href: `/services/#${division.slug}` }, ...(parent ? [{ name: parent.navTitle, href: `/services/${parent.slug}/` }] : []), { name: s.navTitle, href: `/services/${s.slug}/` }];
 const serviceLd = {
   '@context': 'https://schema.org',
   '@type': 'Service',
@@ -39,12 +41,14 @@ const faqLd = {
 <Layout title={s.seoTitle} description={s.description} breadcrumbs={crumbs} jsonLd={[serviceLd, faqLd]}>
   <header class="page-hero">
     <div class="wrap">
-      <span class="eyebrow">{s.kind === 'pillar' ? `Service pillar ${s.number}` : parent?.navTitle}</span>
+      <span class="eyebrow">{s.kind === 'category' ? `${division.name} · ${s.number}` : parent?.navTitle}</span>
       <h1>{s.h1}</h1>
       <p class="lede">{s.summary}</p>
       <div class="btn-row" style="margin-top:2rem">
         <a href={bookHref} class="btn btn--primary" data-event="book_discovery_click">Discuss Your Requirement</a>
-        {children.length > 0 && <a href="#services-list" class="btn btn--ghost">See specific services</a>}
+        {s.offer && <a href={`#${s.offer.id}`} class="btn btn--ghost">{s.offer.title}</a>}
+        {!s.offer && children.length > 0 && <a href="#services-list" class="btn btn--ghost">Go deeper</a>}
+        {!s.offer && !children.length && brochureHref && <a href={brochureHref} class="btn btn--ghost" download data-event="brochure_download">Download brochure (PDF)</a>}
       </div>
     </div>
   </header>
@@ -115,7 +119,40 @@ const faqLd = {
     </div>
   </section>
 
+  {s.scope && (
+    <section class="section section--tight" aria-labelledby="scope-h">
+      <div class="wrap">
+        <div class="section-head">
+          <span class="eyebrow">Scope</span>
+          <h2 id="scope-h">How we agree scope</h2>
+          <p class="lede">Every engagement starts with a short scoping conversation. The timeline, phases and fee are set after that — never before we understand the work.</p>
+        </div>
+        <div class="grid grid-2 scope">
+          <div class="card"><h3>What we need from you</h3><ul class="checklist">{s.scope.client.map((c) => <li>{c}</li>)}</ul></div>
+          <div class="card"><h3>Not included unless agreed</h3><ul class="excl">{s.scope.excluded.map((c) => <li>{c}</li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+  )}
+
   <Process steps={s.process} heading="How the engagement runs" />
+
+  {s.offer && (
+    <section class="section section--sand" id={s.offer.id} aria-labelledby="offer-h">
+      <div class="wrap split">
+        <div>
+          <span class="eyebrow">Fixed-scope offer</span>
+          <h2 id="offer-h">{s.offer.title}</h2>
+          <p class="lede">{s.offer.intro}</p>
+          <div class="btn-row" style="margin-top:1.5rem">
+            <a href={bookHref} class="btn btn--primary" data-event="book_discovery_click">Ask about the programme</a>
+            {offerCase && <a href={`/work/${offerCase.slug}/`} class="btn btn--ghost">Read the case study</a>}
+          </div>
+        </div>
+        <ul class="checklist deliv">{s.offer.points.map((p) => <li>{p}</li>)}</ul>
+      </div>
+    </section>
+  )}
 
   {cases.length > 0 && (
     <section class="section" aria-labelledby="proof-h">
@@ -162,4 +199,8 @@ const faqLd = {
   .rel-h { font-family: var(--sans); font-size: 1.1rem; font-weight: 700; }
   .link-list { list-style: none; padding: 0; margin: 0; }
   .link-list a { font-weight: 600; }
+  .scope .card h3 { font-size: 1.15rem; margin-bottom: 1rem; }
+  .excl { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.6rem; }
+  .excl li { margin: 0; padding-left: 1.4rem; position: relative; color: var(--ink-2); }
+  .excl li::before { content: '–'; position: absolute; left: 0.2rem; color: var(--burg); font-weight: 700; }
 </style>

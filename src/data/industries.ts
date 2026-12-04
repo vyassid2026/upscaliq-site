@@ -43,7 +43,7 @@ export const industries: Industry[] = [
       { title: 'Practical automation', text: 'Automate routine reporting and order-handling steps, with review where accuracy matters.' },
     ],
     vocabulary: ['Medical representatives (MRs)', 'Daily call reports (DCR)', 'Doctor coverage and call frequency', 'Primary and secondary sales', 'Stockists, CFAs and chemists', 'Schemes, returns and expiry'],
-    services: ['business-process-transformation', 'business-analysis-documentation', 'implementation-consulting', 'product-technology-solutions'],
+    services: ['business-process-transformation', 'business-analysis-documentation', 'implementation-consulting', 'saas-custom-product-development'],
     caseStudies: ['pharma-sales-distribution-workflows', 'lead-management-distribution-platform'],
     faqs: [
       { q: 'Do you sell a pharma software product?', a: 'No. We are independent. We help you define requirements, choose, implement and improve the platform that fits your business.' },
@@ -76,7 +76,7 @@ export const industries: Industry[] = [
       { title: 'AI adoption across the team', text: 'Role-specific AI workflows for product, QA, design, marketing, presales and sales teams.' },
     ],
     vocabulary: ['Product-market fit', 'Customer onboarding and time-to-value', 'Implementation playbooks', 'Product demos and POCs', 'RFP / RFI responses', 'Integrations and APIs'],
-    services: ['mvp-product-development', 'sales-enablement-presales', 'implementation-consulting', 'ai-intelligent-automation'],
+    services: ['mvp-product-development', 'sales-enablement-presales', 'implementation-consulting', 'ai-integration-product-enhancement'],
     caseStudies: ['saas-10-day-transformation', 'ai-sales-product-enhancement', 'enterprise-elearning-platform'],
     faqs: [
       { q: 'Can you act as an interim product or presales lead?', a: 'Yes, on a defined part-time basis while you hire or while a specific initiative is under way.' },
@@ -109,7 +109,7 @@ export const industries: Industry[] = [
       { title: 'Automation that saves founder time', text: 'Automate repetitive admin, reporting and follow-ups, with sensible review steps.' },
     ],
     vocabulary: ['MVP and product roadmap', 'Founder-led sales', 'CRM setup and pipeline', 'Lead generation', 'Process foundations and SOPs', 'Workflow automation'],
-    services: ['business-growth-revenue-strategy', 'mvp-product-development', 'website-development', 'ai-workflow-automation'],
+    services: ['marketing-growth-consulting', 'mvp-product-development', 'website-development', 'ai-workflow-automation'],
     caseStudies: ['saas-10-day-transformation', 'lead-management-distribution-platform'],
     faqs: [
       { q: 'We have a limited budget. Where should we start?', a: 'Usually with a short discovery engagement. It produces a prioritised plan so you spend on what matters most first.' },
@@ -142,7 +142,7 @@ export const industries: Industry[] = [
       { title: 'Management dashboards', text: 'KPI definitions and dashboards for production, assets, sales and departmental performance.' },
     ],
     vocabulary: ['Asset lifecycle and audits', 'RFID tagging and tracking', 'Buyer / supplier workflows and RFQs', 'ERP integration', 'Shop-floor reporting', 'Departmental KPIs'],
-    services: ['business-process-transformation', 'business-analysis-documentation', 'product-technology-solutions', 'implementation-consulting'],
+    services: ['business-process-transformation', 'business-analysis-documentation', 'saas-custom-product-development', 'implementation-consulting'],
     caseStudies: ['asset-management-rfid-platform'],
     faqs: [
       { q: 'Do you install RFID hardware?', a: 'No. We help define requirements, processes and software workflows and coordinate with hardware and integration specialists.' },

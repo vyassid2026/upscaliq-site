@@ -5,15 +5,18 @@ import Challenges from '../components/Challenges.astro';
 import HowItWorks from '../components/HowItWorks.astro';
 import Faq from '../components/Faq.astro';
 import TalkForm from '../components/TalkForm.astro';
+import BrochureForm from '../components/BrochureForm.astro';
 import PillarStack from '../components/PillarStack.astro';
 import Testimonials from '../components/Testimonials.astro';
 import EngagementStory from '../components/EngagementStory.astro';
 import { industries } from '../data/industries';
 import { caseStudies, typeLabel } from '../data/caseStudies';
 import { site, mailHref, telHref, whatsappHref } from '../config/site';
+import { getService } from '../data/services';
+import { getCollection } from 'astro:content';
 
 const homeFaqs = [
-  { q: 'What does Upscaliq actually do?', a: 'We are a business growth and technology partner. We help startups and growing businesses with five things: growth and sales strategy, digital presence and lead generation, business process improvement, digital products and websites, and practical AI automation — from planning through to implementation.' },
+  { q: 'What does Upscaliq actually do?', a: 'We are a business consulting and technology partner with two divisions. Consulting Services covers process transformation, business analysis, implementation, sales enablement and pre-sales, industry solutions and marketing growth. Product Development & AI covers SaaS and custom products, MVPs, AI integration, workflow automation and websites — from planning through to implementation.' },
   { q: 'Who do you work with?', a: 'Startup founders, SaaS and technology companies, growing SMEs, pharmaceutical businesses and selected manufacturing companies — in India and internationally, including the USA, Australia, New Zealand and the Middle East.' },
   { q: 'How does an engagement start, and how is it priced?', a: 'It starts with a free 30-minute discovery call. If there is a fit, we send a written proposal with a fixed scope, deliverables and price before any work begins, so there are no surprises. Work can be a one-off project, monthly advisory or team training.' },
   { q: 'Do you build the software yourselves?', a: 'Strategy, requirements, product direction and delivery management are led by Upscaliq’s founder. Engineering, paid media and specialist design are delivered with vetted partners under that leadership — and we always tell you who is doing what.' },
@@ -31,10 +34,13 @@ const why = [
 const featured = ['saas-10-day-transformation', 'pharma-sales-distribution-workflows', 'ai-sales-product-enhancement', 'asset-management-rfid-platform']
   .map((s) => caseStudies.find((c) => c.slug === s)!);
 const covers = ['crimson', 'lilac', 'amber', 'ink'];
+const aiPage = getService('ai-integration-product-enhancement')!;
+const offer = aiPage.offer!;
+const latest = (await getCollection('insights')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 ---
 <Layout
-  title="Business Growth & Technology Partner | Upscaliq"
-  description="Upscaliq helps startups and growing businesses grow revenue, fix processes, build digital products and use practical AI — from strategy to implementation."
+  title="Business Consulting & Technology Partner | Upscaliq"
+  description="Upscaliq fixes how your business runs, then builds the software, AI and growth systems to run it — business consulting and product development with one accountable team."
   jsonLd={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}
 >
   <!-- a. HERO -->
@@ -113,6 +119,21 @@ const covers = ['crimson', 'lilac', 'amber', 'ink'];
     </div>
   </section>
 
+  <!-- OFFER: 10-day programme -->
+  <section class="section bg-ivory" aria-labelledby="offer-h">
+    <div class="wrap">
+      <div class="offer-card" data-reveal>
+        <div>
+          <span class="eyebrow">Fixed-scope offer</span>
+          <h2 id="offer-h">{offer.title}</h2>
+          <p>{offer.intro}</p>
+        </div>
+        <ul class="offer-pts" role="list">{offer.points.slice(0, 4).map((pt) => <li>{pt}</li>)}</ul>
+        <a href={`/services/${aiPage.slug}/#${offer.id}`} class="btn btn--ink btn--arrow" data-event="offer_click">See how the 10 days work</a>
+      </div>
+    </div>
+  </section>
+
   <!-- f. WHY UPSCALIQ (with "We bring business strategy…" statement) -->
   <section class="section bg-ink why" aria-labelledby="why-h">
     <div class="wrap">
@@ -122,8 +143,8 @@ const covers = ['crimson', 'lilac', 'amber', 'ink'];
       <div class="why-grid">
         <ul class="facts" role="list">
           <li><span class="fact-n" data-count="11" data-suffix="+">11+</span><span class="fact-l">years of founder experience in SaaS, implementation, product and presales</span></li>
-          <li><span class="fact-n" data-count="5">5</span><span class="fact-l">service pillars, from growth strategy to AI automation</span></li>
-          <li><span class="fact-n" data-count="4">4</span><span class="fact-l">focus industries with real domain context</span></li>
+          <li><span class="fact-n" data-count="2">2</span><span class="fact-l">divisions — Consulting Services and Product Development &amp; AI</span></li>
+          <li><span class="fact-n" data-count="11">11</span><span class="fact-l">service categories, from process transformation to AI integration</span></li>
           <li><span class="fact-n" data-count="1">1</span><span class="fact-l">accountable lead — every engagement is founder-led</span></li>
         </ul>
         <ol class="why-list" role="list">
@@ -137,6 +158,28 @@ const covers = ['crimson', 'lilac', 'amber', 'ink'];
 
   <!-- g. TESTIMONIALS -->
   <Testimonials heading="What clients value" />
+
+  <!-- INSIGHTS: 3 latest -->
+  <section class="section bg-paper" aria-labelledby="ins-h">
+    <div class="wrap">
+      <div class="section-head split-head">
+        <div>
+          <span class="eyebrow">Insights</span>
+          <h2 id="ins-h">Practical guides from <em>the field.</em></h2>
+        </div>
+        <div><a href="/insights/" class="btn btn--ghost btn--arrow">All insights</a></div>
+      </div>
+      <ul class="ins-grid" role="list">
+        {latest.map((a) => (
+          <li data-reveal><a href={`/insights/${a.id}/`} class="ins-card">
+            <span class="ins-cat">{a.data.category} · {a.data.readMinutes} min read</span>
+            <h3>{a.data.title}</h3>
+            <p>{a.data.description}</p>
+          </a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
   <!-- g2. FAQ (added for clarity) -->
   <Faq items={homeFaqs} heading="Questions people ask first" openFirst />
@@ -153,6 +196,7 @@ const covers = ['crimson', 'lilac', 'amber', 'ink'];
           <li><a href={mailHref}>{site.contact.email}</a></li>
           <li><a href={telHref}>{site.contact.phoneDisplay}</a></li>
         </ul>
+        <BrochureForm tone="dark" />
       </div>
       <div class="talk-card">
         <TalkForm id="home-form" tone="dark" />
@@ -274,5 +318,20 @@ const covers = ['crimson', 'lilac', 'amber', 'ink'];
   .btn--xl { min-height: 64px; font-size: 1.1rem; padding-left: 1.75rem; }
   .btn--ghost-light { color: var(--ivory); border-color: rgb(246 241 232 / 0.6); background: transparent; }
   .btn--ghost-light:hover { background: var(--ivory); color: var(--ink); }
+  .offer-card { display: grid; gap: 1.5rem 3rem; padding: clamp(1.6rem, 4vw, 3rem); border-radius: 24px; background: #fff; border: 1px solid rgb(21 18 26 / 0.08); box-shadow: 0 20px 40px -28px rgb(21 18 26 / 0.35); }
+  @media (min-width: 900px) { .offer-card { grid-template-columns: 1.1fr 1fr; align-items: start; } .offer-card .btn { grid-column: 1; justify-self: start; } }
+  .offer-card h2 { font-size: clamp(1.6rem, 3vw, 2.3rem); margin: 0.6rem 0 0.8rem; }
+  .offer-card p { color: var(--ink-2); margin: 0; }
+  .offer-pts { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.7rem; }
+  .offer-pts li { margin: 0; padding-left: 1.6rem; position: relative; line-height: 1.5; }
+  .offer-pts li::before { content: ''; position: absolute; left: 0; top: 0.45em; width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--crimson); }
+  .ins-grid { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.25rem; }
+  @media (min-width: 860px) { .ins-grid { grid-template-columns: repeat(3, 1fr); } }
+  .ins-grid li { margin: 0; }
+  .ins-card { display: flex; flex-direction: column; gap: 0.6rem; height: 100%; padding: 1.5rem; border-radius: 18px; background: #fff; border: 1px solid rgb(21 18 26 / 0.08); color: var(--ink); text-decoration: none; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .ins-card:hover { transform: translateY(-3px); box-shadow: 0 16px 30px -22px rgb(21 18 26 / 0.45); }
+  .ins-cat { font-size: 0.8rem; font-weight: 600; color: var(--crimson); }
+  .ins-card h3 { font-size: 1.2rem; line-height: 1.3; margin: 0; }
+  .ins-card p { margin: 0; color: var(--ink-2); font-size: 0.95rem; }
 </style>
 
