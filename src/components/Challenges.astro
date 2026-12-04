@@ -124,7 +124,7 @@ const items = [
   /* list */
   .chal-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
   .row { position: relative; margin: 0; border-bottom: 1px solid var(--line); }
-  .row-link { display: grid; grid-template-columns: 3rem 1fr 44px; gap: 1rem; align-items: center; padding: clamp(1.3rem, 2.6vw, 1.9rem) 0.25rem; color: var(--ink); text-decoration: none; }
+  .row-link { display: grid; grid-template-columns: 3rem 1fr 44px; gap: 1rem; align-items: center; padding: clamp(1.1rem, 2vw, 1.5rem) 0.25rem; color: var(--ink); text-decoration: none; }
   .row-n { font: 600 0.85rem/1 var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; transition: color 0.4s; }
   .row-t { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 2.6vw, 2.1rem); letter-spacing: -0.035em; line-height: 1.1; color: rgb(21 18 26 / 0.38); transition: color 0.5s var(--ease-out), transform 0.6s var(--ease-out); }
   .row-d { display: block; margin-top: 0.4rem; font-size: 0.95rem; color: var(--ink-2); max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.6s var(--ease-out), opacity 0.4s; }
@@ -141,6 +141,13 @@ const items = [
   .row.is-active .row-bar i { transform: scaleX(1); }
   .row-link:hover .row-t { color: var(--ink); }
   .row-link:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; border-radius: 8px; }
+
+  /* Desktop: the panel shows the details, so rows stay one line and don't change height (no layout shift
+     while scrolling). The description stays available to screen readers. */
+  @media (min-width: 1000px) {
+    .row-t { font-size: clamp(1.25rem, 1.75vw, 1.7rem); }
+    .row-d, .row.is-active .row-d { position: absolute; width: 1px; height: 1px; max-height: none; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  }
 
   /* panel */
   .chal-panel { display: none; }
@@ -209,22 +216,54 @@ const items = [
       gsap.fromTo(inn.querySelector('.pc-link'), { opacity: 0 }, { opacity: 1, duration: 0.5, delay: 0.55 });
     };
 
-    // Hover / focus activates on any screen
+    // Hover / focus activate on any screen. Hover is ignored while the page is scrolling, so rows
+    // sliding under a resting pointer don't hijack the scroll-driven sequence.
+    let lastScroll = 0;
+    addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
     rows.forEach((r, i) => {
-      r.addEventListener('pointerenter', () => set(i));
+      r.addEventListener('pointerenter', () => { if (performance.now() - lastScroll > 250) set(i); });
       r.addEventListener('focusin', () => set(i));
     });
 
-    // Scroll activates on desktop
     if (motion) {
-      gsap.matchMedia().add('(min-width: 1000px)', () => {
-        rows.forEach((r, i) => ScrollTrigger.create({ trigger: r, start: 'top 55%', end: 'bottom 55%', onToggle: (s) => s.isActive && set(i) }));
+      const n = rows.length;
+      const pick = (p: number) => Math.min(n - 1, Math.floor(p * n));
+      const mm = gsap.matchMedia();
+
+      const TOP = 84; // clears the fixed header
+
+      // One activation line at mid-screen, so exactly one row is active at a time. Activation waits until a
+      // row has sat on the line briefly: a fast flick lands on one row instead of rippling through every row
+      // it passes (which also shifts the layout under the finger on mobile).
+      const lineMode = () => {
+        let t = 0;
+        const sts = rows.map((r, i) => ScrollTrigger.create({ trigger: r, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => {
+          if (!s.isActive) return;
+          clearTimeout(t);
+          t = window.setTimeout(() => set(i), 160);
+        } }));
+        return () => { clearTimeout(t); sts.forEach((st) => st.kill()); };
+      };
+
+      // Desktop: if the whole list fits on screen, hold the section in place and give every challenge the
+      // same slice of scroll, snapping to the middle of a slice so one flick moves one step. Otherwise use
+      // the activation line.
+      mm.add('(min-width: 1000px)', () => {
         gsap.from(rows, { opacity: 0, y: 30, duration: 0.9, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: root, start: 'top 80%', once: true } });
         gsap.from(root.querySelector('.panel-card'), { opacity: 0, y: 40, scale: 0.97, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: root, start: 'top 75%', once: true } });
+        if (root.offsetHeight + TOP + 16 > innerHeight) return lineMode();
+        ScrollTrigger.create({
+          trigger: root,
+          start: `top ${TOP}px`,
+          end: () => `+=${n * innerHeight * 0.5}`,
+          pin: true,
+          anticipatePin: 1,
+          onUpdate: (s) => set(pick(s.progress)),
+          snap: { snapTo: (v) => (Math.min(n - 1, Math.floor(v * n)) + 0.5) / n, duration: { min: 0.25, max: 0.6 }, delay: 0.12, ease: 'power2.inOut' },
+        });
       });
-      gsap.matchMedia().add('(max-width: 999px)', () => {
-        rows.forEach((r, i) => ScrollTrigger.create({ trigger: r, start: 'top 60%', end: 'bottom 40%', onToggle: (s) => s.isActive && set(i) }));
-      });
+
+      mm.add('(max-width: 999px)', lineMode);
     }
   }
 </script>
