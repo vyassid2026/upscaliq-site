@@ -1,0 +1,98 @@
+---
+/** What an engagement looks like: four steps, each with the piece of paper the client ends up holding.
+ *  The papers show how we work in general; they are not client records. */
+import { bookHref } from '../config/site';
+const steps = [
+  { t: 'Free discovery call', time: '30 minutes', d: 'Tell us what’s holding the business back. We ask questions and tell you honestly whether we can help, and how.',
+    doc: { h: 'What we’ll ask', k: 'ask', rows: ['What is holding the business back?', 'What have you already tried?', 'What would “fixed” look like?'] } },
+  { t: 'Assessment and roadmap', time: 'Fixed scope', d: 'We map the problem with your leadership and team, in person where practical, and agree how success will be measured.',
+    doc: { h: 'Your proposal', k: 'deal', rows: ['Scope|Agreed in writing', 'Deliverables|Listed one by one', 'Price|Fixed before we start', 'Success|How we’ll measure it'] } },
+  { t: 'Build and implement', time: 'Short stages', d: 'We work alongside your team, with vetted specialist partners where needed, and show progress as we go.',
+    doc: { h: 'Progress, as you’d see it', k: 'todo', rows: ['x|Process map agreed', 'x|First version shown to your team', 'x|Feedback built in', '|Team training'] } },
+  { t: 'Measure and improve', time: 'Ongoing, if you want', d: 'We review what changed, train your people and refine it, or hand over cleanly.',
+    doc: { h: 'The review', k: 'ask', rows: ['What actually changed?', 'Is the team using it?', 'Keep improving, or hand over?'] } },
+];
+const formats = [
+  { t: 'Project', d: 'A defined outcome with agreed scope, deliverables and timeline: a sales toolkit, MVP or process redesign.' },
+  { t: 'Monthly advisory', d: 'Part-time, founder-led support for growth, product or operations while you build your own team.' },
+  { t: 'Team AI training', d: 'Hands-on, role-specific sessions that put AI to work in your team’s daily workflows.' },
+];
+---
+<section class="eng section--sand" aria-labelledby="eng-h">
+  <div class="wrap eng-grid">
+    <div class="eng-head">
+      <h2 id="eng-h" data-split>From first meeting to <em>a working solution.</em></h2>
+      <p class="lede">No long sales process. You always know what happens next and what you’ll have in your hands at the end of it.</p>
+      <a href={bookHref} class="btn btn--primary" data-event="book_discovery_click">Book a free discovery call</a>
+    </div>
+    <ol class="eng-steps" role="list">
+      {steps.map((s) => (
+        <li class="es" data-es>
+          <div class="es-copy">
+            <h3>{s.t}</h3>
+            <p class="es-time">{s.time}</p>
+            <p>{s.d}</p>
+          </div>
+          <div class={`doc doc-${s.doc.k}`}>
+            <p class="doc-h">{s.doc.h}</p>
+            <ul role="list">
+              {s.doc.rows.map((r, i) => {
+                const [a, b] = r.split('|');
+                return s.doc.k === 'deal' ? <li style={`--i:${i}`}><span>{a}</span><strong>{b}</strong></li>
+                  : s.doc.k === 'todo' ? <li style={`--i:${i}`} class:list={{ done: a === 'x' }}><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="17"/>{a === 'x' && <path d="M5 10.5l3.5 3.5L15.5 6" pathLength="1"/>}</svg><span>{b}<span class="visually-hidden">{a === 'x' ? ' (done)' : ' (next)'}</span></span></li>
+                  : <li style={`--i:${i}`}>{a}</li>;
+              })}
+            </ul>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="wrap">
+    <h3 class="fm-h">Three ways to engage</h3>
+    <ul class="fm" role="list">{formats.map((f) => <li><h4>{f.t}</h4><p>{f.d}</p></li>)}</ul>
+  </div>
+</section>
+
+<style>
+  .eng { padding-block: var(--section); }
+  .eng-grid { display: grid; gap: 3rem clamp(2rem, 6vw, 6rem); }
+  .eng-head h2 { margin-bottom: 1.5rem; }
+  .eng-head em { color: var(--crimson); }
+  .eng-head .btn { margin-top: 1rem; }
+  .eng-steps { list-style: none; margin: 0; padding: 0; }
+  .es { margin: 0; border-top: 1px solid var(--line); padding-block: 2rem; display: grid; gap: 1.5rem 2.5rem; }
+  .es h3 { font: 400 clamp(1.6rem, 2.2vw, 2.1rem)/1.1 var(--display); margin: 0 0 0.4rem; }
+  .es p { margin: 0; color: var(--ink-2); }
+  .es .es-time { color: var(--crimson); font-weight: 600; margin-bottom: 0.8rem; }
+  .doc { background: var(--paper); border: 1px solid var(--line); padding: 1.4rem 1.5rem 1.2rem; align-self: start; }
+  .doc .doc-h { font: 400 1.2rem/1.2 var(--display); color: var(--ink); padding-bottom: 0.7rem; border-bottom: 2px solid var(--ink); }
+  .doc ul { list-style: none; margin: 0; padding: 0; font-size: 0.98rem; line-height: 1.35; }
+  .doc li { margin: 0; padding-block: 0.6rem; border-bottom: 1px solid var(--line); display: flex; gap: 0.75rem; align-items: center; }
+  .doc li:last-child { border-bottom: 0; }
+  .doc-deal li { justify-content: space-between; }
+  .doc-deal li span { color: var(--ink-2); }
+  .doc-deal strong { font-weight: 600; text-align: right; }
+  .doc svg { flex: none; width: 18px; fill: none; stroke: var(--ink); stroke-width: 1.5; overflow: visible; }
+  .doc svg path { stroke: var(--crimson); stroke-width: 3; stroke-dasharray: 1; }
+  .done > span { color: var(--ink-2); }
+  @media (min-width: 640px) { .es { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1100px) {
+    .eng-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); }
+    .eng-head { position: sticky; top: 7rem; align-self: start; }
+  }
+  .fm-h { margin: clamp(3rem, 6vw, 5rem) 0 1.25rem; font: 400 clamp(1.6rem, 2.2vw, 2.1rem)/1.1 var(--display); }
+  .fm { list-style: none; margin: 0; padding: 0; display: grid; }
+  .fm li { margin: 0; padding: 1.4rem 0; border-top: 1px solid var(--ink); }
+  .fm h4 { font: 650 1.15rem/1.3 var(--sans); margin: 0 0 0.35rem; }
+  .fm p { margin: 0; color: var(--ink-2); max-width: 46ch; }
+  @media (min-width: 800px) { .fm { grid-template-columns: repeat(3, 1fr); column-gap: 2.5rem; } }
+  :global(.motion) .es:not(.in) .doc { opacity: 0; transform: translateY(30px) rotate(1.5deg); }
+  :global(.motion) .es:not(.in) .doc svg path { stroke-dashoffset: 1; }
+  :global(.motion) .doc { transition: opacity 0.7s, transform 0.9s var(--ease-out); }
+  :global(.motion) .doc svg path { transition: stroke-dashoffset 0.5s calc(var(--i) * 220ms + 0.5s); }
+</style>
+<script>
+  const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -18% 0px' });
+  document.querySelectorAll('[data-es]').forEach((el) => io.observe(el));
+</script>

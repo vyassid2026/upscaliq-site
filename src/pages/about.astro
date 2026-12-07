@@ -1,28 +1,30 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
 import Process from '../components/Process.astro';
 import Testimonials from '../components/Testimonials.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { Image } from 'astro:assets';
 import qai from '../assets/qai.jpg';
 import scalai from '../assets/scalai.jpg';
+import { founderPhoto } from '../config/founderPhoto';
 import { site } from '../config/site';
 const personLd = { '@context': 'https://schema.org', '@type': 'Person', name: site.founder.name, jobTitle: 'Founder', worksFor: { '@id': `${site.url}/#organization` }, url: `${site.url}/about/`, knowsAbout: ['Enterprise SaaS implementation', 'Business analysis', 'Product management', 'Presales', 'AI adoption'] };
 const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About Upscaliq', url: `${site.url}/about/`, about: { '@id': `${site.url}/#organization` } };
 ---
 <Layout
-  title="About Upscaliq — Founder-Led Growth & Technology Partner"
-  description="Founder-led business consulting and technology partner, led by Siddharth Vyas — 11+ years in enterprise SaaS, implementation, product and presales."
+  title="About Upscaliq — Founder-Led Consultants in Ahmedabad"
+  description="Meet Upscaliq, an Ahmedabad business consulting and technology firm led by Siddharth Vyas, with 11+ years in SaaS, implementation, product and presales."
   breadcrumbs={[{ name: 'About', href: '/about/' }]}
   jsonLd={[aboutLd, personLd]}
 >
-  <header class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">About Upscaliq</span>
-      <h1>{site.positioning}</h1>
-      <p class="lede">{site.description}</p>
-    </div>
-  </header>
+  <PageHero eyebrow="About Upscaliq" title={site.positioning} lede={site.description}>
+    <Fragment slot="aside">
+      <p class="ph-big">11+</p>
+      <p class="ph-t">years of founder experience</p>
+      <p class="ph-note"><a href="#founder-h">{site.founder.name}</a> leads every engagement personally.</p>
+    </Fragment>
+  </PageHero>
 
   <section class="section" aria-labelledby="why-h">
     <div class="wrap split">
@@ -39,8 +41,9 @@ const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 
     <div class="wrap split">
       <div>
         <span class="eyebrow">Founder</span>
-        <h2 id="founder-h">{site.founder.name}</h2>
+        <h2 id="founder-h" tabindex="-1">{site.founder.name}</h2>
         <p class="muted">{site.founder.role}, Upscaliq</p>
+        {founderPhoto && <Image src={founderPhoto} alt={`Portrait of ${site.founder.name}`} width={880} height={1100} fit="cover" widths={[440, 880]} sizes="(max-width: 900px) 90vw, 440px" class="founder-photo" style="max-width:440px;width:100%" loading="lazy" />}
       </div>
       <div class="prose">
         <p class="lede" style="color:var(--ink)">Upscaliq is led by a SaaS and business technology professional with more than 11 years of experience across enterprise software implementation, business analysis, product management and delivery, presales and cross-functional business operations.</p>
@@ -89,6 +92,6 @@ const aboutLd = { '@context': 'https://schema.org', '@type': 'AboutPage', name: 
   .chars .lede { margin-bottom: 1.25rem; }
   .chars p:not(.lede) { color: var(--on-dark-2); }
   .char-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 500px; justify-self: center; }
-  .char-pair img { border-radius: 18px; }
+  .char-pair img { border-radius: 0; }
   .char-pair img:last-child { transform: translateY(1.5rem); }
 </style>

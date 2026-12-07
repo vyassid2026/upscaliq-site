@@ -26,6 +26,8 @@ export const site = {
     whatsapp: '919898715528',
     whatsappText: 'Hi Upscaliq, I would like to book a discovery call.',
     hours: 'Monday – Saturday, 9:00 am – 5:00 pm IST',
+    /** Same hours, for search engines. Keep in step with `hours`. */
+    openingHours: { days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], opens: '09:00', closes: '17:00' },
     location: 'Serving clients in India and internationally',
     address: {
       street: '1558, Dhanlaxmibhuvan, Shahibaug Road',
@@ -41,7 +43,7 @@ export const site = {
    *  TURNSTILE_SECRET_KEY in Vercel, and `turnstileSiteKey` here. */
   brochure: {
     pdf: '/upscaliq-capability-brochure.pdf' as string | null,
-    sizeLabel: '160 KB' as string | null,
+    sizeLabel: '348 KB' as string | null,
     turnstileSiteKey: null as string | null,
   },
 

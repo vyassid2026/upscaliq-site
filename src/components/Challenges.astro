@@ -1,59 +1,67 @@
 ---
 /**
- * "What challenge are you trying to solve?" — scroll-driven feature list.
- * Desktop: numbered challenges on the left; a sticky detail panel on the right cross-fades to the active one
- * (activated by scrolling, hovering or keyboard focus). Mobile / no JS: each challenge shows its own details inline.
+ * "What challenge are you trying to solve?" — pick a problem, see how we help.
+ * Desktop: all six challenges on the left pick the front card of an illustrated stack on the right
+ * (hover, click or keyboard focus). Mobile / no JS: the same cards are a swipeable row.
  */
 import { getService } from '../data/services';
+import { bookHref } from '../config/site';
+import { scenes } from './challengeScenes';
 
 const items = [
   {
     t: 'Need a website or app?',
-    d: 'Build a credible digital presence or a business application.',
+    o: 'A website built to win enquiries',
+    d: 'We plan what customers need to see first, then design and build the site or app around it.',
     href: '/services/website-development/',
-    pillar: 'saas-custom-product-development',
-    help: ['Sitemap, messaging and conversion paths planned first', 'Fast, accessible, search-ready build', 'Working forms, tracking and handover'],
-    icon: '<rect x="3" y="4" width="18" height="14" rx="3"/><path d="M3 9h18M8 21h8"/>',
+    pillar: 'website-development',
+    help: ['Pages and messages planned before design', 'Fast, easy to find and simple to use on a phone', 'Enquiry forms and tracking set up and tested'],
+    scene: scenes.website,
   },
   {
     t: 'Want to build or improve a product?',
-    d: 'Move from idea and requirements to prototype, development and product improvement.',
+    o: 'From idea to a working product',
+    d: 'Decide what to build first, test it with real users, then launch without wasting budget.',
     href: '/services/mvp-product-development/',
-    pillar: 'saas-custom-product-development',
-    help: ['Product discovery and a sharp MVP scope', 'Clickable prototype tested with users', 'Coordinated build in short iterations'],
-    icon: '<rect x="7" y="3" width="13" height="10" rx="2"/><rect x="4" y="10" width="13" height="10" rx="2"/>',
+    pillar: 'mvp-product-development',
+    help: ['A clear first version, with a fixed feature list', 'A clickable prototype before any code', 'Built in short stages you can see and test'],
+    scene: scenes.product,
   },
   {
     t: 'Business processes not working?',
-    d: 'Improve workflows, documentation, implementation and adoption.',
+    o: 'Processes your team will follow',
+    d: 'We find where work gets stuck, agree a better way, and help your team switch to it.',
     href: '/services/business-process-transformation/',
     pillar: 'business-process-transformation',
-    help: ['Current- and target-state process maps', 'BRD / FRD and user stories your vendors can build from', 'UAT, SOPs and adoption support'],
-    icon: '<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.5 6h7M7.2 8.2l3.6 7.6M16.8 8.2l-3.6 7.6"/>',
+    help: ['See where time and orders get lost', 'Clear steps, owners and requirements', 'Testing, training and go-live support'],
+    scene: scenes.process,
   },
   {
     t: 'Want to use AI in your business?',
-    d: 'Find practical automation opportunities and implement AI-enabled workflows.',
+    o: 'AI that does useful daily work',
+    d: 'Start with the tasks that eat your team’s time, and keep people in control of the result.',
     href: '/services/ai-integration-product-enhancement/',
     pillar: 'ai-integration-product-enhancement',
-    help: ['AI opportunity map scored by value and risk', 'Workflow automations with human approval', 'Role-specific team training'],
-    icon: '<path d="M12 3l2 5.5L19.5 10 14 12l-2 6-2-6-5.5-2L10 8.5z"/>',
+    help: ['The best AI opportunities for you, ranked', 'Automations that ask before they act', 'Hands-on training for each role'],
+    scene: scenes.ai,
   },
   {
     t: 'Need better sales presentations?',
-    d: 'Strengthen pitches, product demos, proposals and presales communication.',
+    o: 'A pitch built around your buyer',
+    d: 'Show buyers why it matters to them, with a deck, demo and proposal that tell one story.',
     href: '/services/sales-enablement-presales/',
-    pillar: 'marketing-growth-consulting',
-    help: ['Pitch deck restructured around buyer outcomes', 'Demo storyline and talk track per buyer role', 'Proposal template and RFP answer library'],
-    icon: '<path d="M4 18l5-5 4 3 7-8"/><path d="M15 8h5v5"/>',
+    pillar: 'sales-enablement-presales',
+    help: ['A pitch deck focused on buyer outcomes', 'A demo script for each type of buyer', 'Reusable proposals and RFP answers'],
+    scene: scenes.pitch,
   },
   {
     t: 'Need more leads or visibility?',
-    d: 'Improve digital presence, search visibility and demand generation.',
+    o: 'Get found by the right customers',
+    d: 'Make it easy for people to find you on Google and AI search, and to get in touch.',
     href: '/services/marketing-growth-consulting/',
     pillar: 'marketing-growth-consulting',
-    help: ['Digital presence and SEO audit', 'SEO, GEO and AEO fixes prioritised by value', 'Content plan and conversion tracking'],
-    icon: '<circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>',
+    help: ['A check of your website and search visibility', 'Fixes ranked by what matters most', 'A content plan, with lead tracking'],
+    scene: scenes.leads,
   },
 ].map((it) => ({ ...it, pillarName: getService(it.pillar)?.navTitle ?? '' }));
 ---
@@ -70,200 +78,173 @@ const items = [
     <div class="chal-grid" data-chal>
       <ol class="chal-list" role="list">
         {items.map((it, i) => (
-          <li class:list={['row', { 'is-active': i === 0 }]} data-i={i}>
-            <a href={it.href} class="row-link">
+          <li class="row">
+            <button type="button" class="row-btn" aria-controls={`chal-${i}`} aria-pressed={i === 0 ? 'true' : 'false'}>
               <span class="row-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <span class="row-main">
-                <span class="row-t">{it.t}</span>
-                <span class="row-d">{it.d}</span>
-              </span>
+              <span class="row-t">{it.t}</span>
               <span class="row-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-            </a>
-            <span class="row-bar" aria-hidden="true"><i></i></span>
-            <!-- inline details (mobile / no-JS) -->
-            <ul class="row-help" role="list">{it.help.map((h) => <li>{h}</li>)}</ul>
+            </button>
           </li>
         ))}
       </ol>
 
-      <div class="chal-panel" aria-hidden="true">
-        <div class="panel-card">
-          <div class="pc-glow"></div>
-          {items.map((it, i) => (
-            <div class:list={['pc', { 'is-on': i === 0 }]} data-i={i}>
-              <div class="pc-top">
-                <span class="pc-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" set:html={it.icon} /></span>
-                <span class="pc-pillar">{it.pillarName}</span>
-              </div>
-              <p class="pc-k">How we help</p>
-              <p class="pc-t">{it.t}</p>
-              <ul class="pc-help">
-                {it.help.map((h, j) => <li><span class="pc-num">{j + 1}</span>{h}</li>)}
+      <div class="chal-cards">
+        {items.map((it, i) => (
+          <article class="cc" id={`chal-${i}`} data-pos={i} aria-labelledby={`chal-${i}-t`}>
+            <svg class="cc-art" viewBox="0 0 560 280" preserveAspectRatio="xMidYMid slice" aria-hidden="true" set:html={it.scene} />
+            <div class="cc-body">
+              <p class="cc-k">{it.pillarName}</p>
+              <h3 class="cc-t" id={`chal-${i}-t`}>{it.o}</h3>
+              <p class="cc-d">{it.d}</p>
+              <ul class="cc-help" role="list">
+                {it.help.map((h) => <li><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path d="M5.8 10.3l2.8 2.8 5.6-6"/></svg>{h}</li>)}
               </ul>
-              <a href={it.href} class="pc-link" tabindex="-1">See how we approach it <span>→</span></a>
+              <div class="cc-cta">
+                <a href={it.href} class="cc-btn" aria-describedby={`chal-${i}-t`}>See how we do it <span aria-hidden="true">→</span></a>
+                <a href={bookHref} class="cc-call" data-event="book_discovery_click">Book a free call</a>
+              </div>
             </div>
-          ))}
-          <div class="pc-progress"><span></span></div>
-        </div>
+          </article>
+        ))}
+      </div>
+
+      <div class="chal-nav">
+        <button type="button" data-step="-1" aria-label="Previous challenge">←</button>
+        <button type="button" data-step="1" aria-label="Next challenge">→</button>
+        <p aria-live="polite"><span class="visually-hidden">Challenge </span><b data-at>1</b> / {items.length}</p>
       </div>
     </div>
   </div>
 </section>
 
 <style>
-  .chal { padding-block: var(--section); background: var(--paper); border-top: 1px solid var(--line); }
-  .chal-head { display: grid; gap: 1.5rem; align-items: end; margin-bottom: clamp(2.5rem, 5vw, 4rem); }
+  .chal { padding-block: var(--section); background: var(--paper); border-top: 1px solid var(--line); overflow-x: clip; }
+  .chal-head { display: grid; gap: 1.5rem; align-items: end; margin-bottom: clamp(2rem, 4vw, 3.25rem); }
   @media (min-width: 900px) { .chal-head { grid-template-columns: 1.4fr 1fr; } }
   .chal-head h2 { margin: 0; max-width: 15ch; }
   .chal-head em { color: var(--crimson); }
   .chal-head .lede { margin: 0; }
 
-  .chal-grid { display: grid; gap: clamp(2rem, 4vw, 4rem); }
-  @media (min-width: 1000px) { .chal-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: start; } }
+  /* Card */
+  .cc { display: flex; flex-direction: column; overflow: hidden; border-radius: 0; background: var(--ink); color: var(--ivory); }
+  .cc-art { flex: none; width: 100%; height: auto; aspect-ratio: 3 / 2; }
+  .cc-body { flex: 1; display: flex; flex-direction: column; padding: clamp(1.4rem, 2.2vw, 2rem); }
+  .cc-k { margin: 0 0 0.7rem; font: 600 0.95rem/1.3 var(--sans); color: var(--amber); }
+  .cc-t { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 2.2vw, 2rem); letter-spacing: -0.018em; line-height: 1.1; }
+  .cc-d { margin: 0 0 1.1rem; font-size: 0.98rem; line-height: 1.5; color: var(--on-dark-2); }
+  .cc-help { list-style: none; margin: 0 0 1.5rem; padding: 0; display: grid; gap: 0.6rem; }
+  .cc-help li { margin: 0; display: flex; gap: 0.7rem; font-size: 0.98rem; line-height: 1.4; }
+  .cc-help svg { flex: none; width: 20px; height: 20px; margin-top: 0.1rem; fill: var(--amber); }
+  .cc-help path { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .cc-cta { margin-top: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.4rem; }
+  .cc-call { color: var(--ivory); font-weight: 600; font-size: 0.98rem; text-decoration-color: var(--amber); padding-block: 0.4rem; }
+  .cc-call:hover { color: var(--amber); }
+  .cc-btn { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 46px; padding: 0.6rem 1.3rem; border-radius: 0; background: var(--ivory); color: var(--ink); font-weight: 600; font-size: 0.98rem; line-height: 1.2; white-space: nowrap; text-decoration: none; transition: background-color 0.25s; }
+  .cc-btn:hover { background: var(--amber); color: var(--ink); }
+  .cc :focus-visible { outline-color: var(--amber); }
 
-  /* list */
-  .chal-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-  .row { position: relative; margin: 0; border-bottom: 1px solid var(--line); }
-  .row-link { display: grid; grid-template-columns: 3rem 1fr 44px; gap: 1rem; align-items: center; padding: clamp(1.1rem, 2vw, 1.5rem) 0.25rem; color: var(--ink); text-decoration: none; }
-  .row-n { font: 600 0.85rem/1 var(--sans); color: var(--ink-2); font-variant-numeric: tabular-nums; transition: color 0.4s; }
-  .row-t { display: block; font-family: var(--display); font-weight: 600; font-size: clamp(1.35rem, 2.6vw, 2.1rem); letter-spacing: -0.035em; line-height: 1.1; color: rgb(21 18 26 / 0.38); transition: color 0.5s var(--ease-out), transform 0.6s var(--ease-out); }
-  .row-d { display: block; margin-top: 0.4rem; font-size: 0.95rem; color: var(--ink-2); max-height: 0; opacity: 0; overflow: hidden; transition: max-height 0.6s var(--ease-out), opacity 0.4s; }
-  .row-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink-2); transition: background-color 0.4s, color 0.4s, transform 0.6s var(--ease-out), border-color 0.4s; }
-  .row-arrow svg { width: 18px; }
-  .row-bar { position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; overflow: hidden; }
-  .row-bar i { display: block; height: 100%; background: var(--crimson); transform: scaleX(0); transform-origin: left; transition: transform 0.8s var(--ease-out); }
-  .row-help { display: none; }
+  /* Base (mobile / no JS): swipeable row, next card peeking */
+  .chal-list, .chal-nav { display: none; }
+  .chal-cards { display: flex; gap: 0.9rem; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .chal-cards::-webkit-scrollbar { display: none; }
+  .cc { flex: 0 0 min(84%, 400px); scroll-snap-align: start; }
+  .is-ready .chal-nav { display: flex; align-items: center; gap: 0.6rem; margin-top: 1.25rem; }
+  .chal-nav button { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--ink); font: 600 1.1rem/1 var(--sans); cursor: pointer; }
+  .chal-nav button:disabled { opacity: 0.35; cursor: default; }
+  .chal-nav p { margin: 0 0 0 0.5rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .chal-nav b { color: var(--crimson); }
 
-  .row.is-active .row-t { color: var(--ink); transform: translateX(0.35rem); }
-  .row.is-active .row-n { color: var(--crimson); }
-  .row.is-active .row-d { max-height: 8rem; opacity: 1; }
-  .row.is-active .row-arrow { background: var(--ink); border-color: var(--ink); color: var(--ivory); transform: rotate(-45deg); }
-  .row.is-active .row-bar i { transform: scaleX(1); }
-  .row-link:hover .row-t { color: var(--ink); }
-  .row-link:focus-visible { outline: 2px solid var(--coral); outline-offset: 4px; border-radius: 8px; }
-
-  /* Desktop: the panel shows the details, so rows stay one line and don't change height (no layout shift
-     while scrolling). The description stays available to screen readers. */
+  /* Desktop: list + card stack */
   @media (min-width: 1000px) {
-    .row-t { font-size: clamp(1.25rem, 1.75vw, 1.7rem); }
-    .row-d, .row.is-active .row-d { position: absolute; width: 1px; height: 1px; max-height: none; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  }
+    .is-ready.chal-grid { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1fr); gap: clamp(2rem, 4vw, 4rem); }
+    .is-ready .chal-nav { display: none; }
+    .is-ready .chal-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); display: grid; grid-auto-rows: 1fr; }
+    .row { margin: 0; border-bottom: 1px solid var(--line); }
+    .row-btn { position: relative; width: 100%; height: 100%; display: grid; grid-template-columns: 2.5rem 1fr 44px; gap: 1rem; align-items: center; padding: 0.75rem 0.25rem; border: 0; background: none; color: var(--ink-2); text-align: left; cursor: pointer; }
+    .row-btn::after { content: ''; position: absolute; inset: auto 0 -1px; height: 2px; background: var(--crimson); transform: scaleX(0); transform-origin: left; transition: transform 0.6s var(--ease-out); }
+    .row-n { font: 600 0.85rem/1 var(--sans); font-variant-numeric: tabular-nums; }
+    .row-t { font: 600 clamp(1.15rem, 1.6vw, 1.45rem)/1.15 var(--display); letter-spacing: -0.018em; transition: transform 0.5s var(--ease-out); }
+    .row-arrow { width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); display: grid; place-items: center; transition: background-color 0.3s, color 0.3s; }
+    .row-arrow svg { width: 18px; }
+    .row-btn:hover, .row-btn[aria-pressed='true'] { color: var(--ink); }
+    .row-btn[aria-pressed='true']::after { transform: scaleX(1); }
+    .row-btn[aria-pressed='true'] .row-n { color: var(--crimson); }
+    .row-btn[aria-pressed='true'] .row-t { transform: translateX(0.35rem); }
+    .row-btn[aria-pressed='true'] .row-arrow { background: var(--crimson); border-color: var(--crimson); color: var(--ivory); }
 
-  /* panel */
-  .chal-panel { display: none; }
-  @media (min-width: 1000px) { .chal-panel { display: block; position: sticky; top: 110px; } }
-  .panel-card { position: relative; overflow: hidden; min-height: 420px; border-radius: 28px; background: var(--ink); color: var(--ivory); padding: 2rem 2rem 3.25rem; box-shadow: 0 30px 70px -20px rgb(21 18 26 / 0.45); isolation: isolate; }
-  .pc-glow { position: absolute; z-index: -1; width: 70%; aspect-ratio: 1; right: -20%; top: -30%; border-radius: 50%; background: radial-gradient(closest-side, rgb(166 30 52 / 0.75), transparent); transition: transform 1.2s var(--ease-out); }
-  .pc { position: absolute; inset: 2rem; opacity: 0; visibility: hidden; }
-  .pc.is-on { position: relative; inset: auto; opacity: 1; visibility: visible; }
-  .pc-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2.5rem; }
-  .pc-ico { width: 56px; height: 56px; border-radius: 16px; background: rgb(246 241 232 / 0.08); border: 1px solid rgb(246 241 232 / 0.14); display: grid; place-items: center; color: var(--amber); }
-  .pc-ico svg { width: 26px; }
-  .pc-pillar { font: 600 0.75rem/1 var(--sans); letter-spacing: 0.08em; text-transform: uppercase; color: var(--on-dark-2); border: 1px solid rgb(246 241 232 / 0.2); border-radius: 999px; padding: 0.5rem 0.8rem; }
-  .pc-k { font: 700 0.72rem/1 var(--sans); letter-spacing: 0.16em; text-transform: uppercase; color: var(--amber); margin: 0 0 0.75rem; }
-  .pc-t { font-family: var(--display); font-weight: 600; font-size: clamp(1.6rem, 2.4vw, 2.1rem); letter-spacing: -0.035em; line-height: 1.1; margin: 0 0 1.5rem; }
-  .pc-help { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0.6rem; }
-  .pc-help li { margin: 0; display: flex; align-items: center; gap: 0.85rem; padding: 0.85rem 1rem; border-radius: 14px; background: rgb(246 241 232 / 0.06); border: 1px solid rgb(246 241 232 / 0.1); color: rgb(246 241 232 / 0.92); }
-  .pc-num { flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--ivory); color: var(--ink); font: 700 0.75rem/26px var(--sans); text-align: center; }
-  .pc-link { color: var(--ivory); font-weight: 650; text-decoration: none; border-bottom: 1.5px solid var(--amber); padding-bottom: 2px; }
-  .pc-progress { position: absolute; left: 2rem; right: 2rem; bottom: 1.25rem; height: 2px; background: rgb(246 241 232 / 0.12); border-radius: 2px; }
-  .pc-progress span { display: block; height: 100%; width: calc(100% / 6); background: var(--amber); border-radius: 2px; transition: transform 0.7s var(--ease-out); }
-
-  /* Mobile: inline details for the active row */
-  @media (max-width: 999px) {
-    .row-help { display: grid; gap: 0.4rem; list-style: none; margin: 0; padding: 0 0.25rem 0 4rem; max-height: 0; overflow: hidden; opacity: 0; transition: max-height 0.6s var(--ease-out), opacity 0.4s, padding 0.6s var(--ease-out); }
-    .row-help li { margin: 0; font-size: 0.92rem; color: var(--ink-2); padding-left: 1.1rem; position: relative; }
-    .row-help li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; border-radius: 50%; background: var(--crimson); }
-    .row.is-active .row-help { max-height: 12rem; opacity: 1; padding-bottom: 1.4rem; }
-    .row-link { grid-template-columns: 2.2rem 1fr 40px; }
-    .row-help { padding-left: 3.2rem; }
+    .is-ready .chal-cards { display: grid; margin: 0; padding: 0 36px 0 0; overflow: visible; }
+    .is-ready .cc { grid-area: 1 / 1; transform-origin: right center; box-shadow: 0 24px 60px -24px rgb(42 16 38 / 0.5); transition: transform 0.65s var(--ease-out), opacity 0.4s, visibility 0.4s, background-color 0.4s; }
+    .cc-art { aspect-ratio: 560 / 280; }
+    /* cards behind the front one are plain coloured edges */
+    .is-ready .cc > * { transition: opacity 0.35s; }
+    .is-ready .cc:not([data-pos='0'], .is-leaving) > * { opacity: 0; }
+    .is-ready .cc[data-pos='0'] { z-index: 3; }
+    .is-ready .cc[data-pos='1'] { z-index: 2; transform: translateX(18px) scale(0.95); background: var(--crimson); }
+    .is-ready .cc[data-pos='2'] { z-index: 1; transform: translateX(36px) scale(0.9); background: var(--lilac); }
+    .is-ready .cc:not([data-pos='0'], [data-pos='1'], [data-pos='2']) { z-index: 0; transform: translateX(36px) scale(0.86); opacity: 0; visibility: hidden; }
+    /* the card that was just in front leaves to the left */
+    .is-ready .cc.is-leaving[data-pos='5'] { z-index: 4; transform: translateX(-40px) rotate(-2deg); }
   }
   @media (prefers-reduced-motion: reduce) {
-    .row-t, .row-d, .row-arrow, .row-bar i, .row-help, .pc-progress span, .pc-glow { transition: none; }
+    .chal *, .chal *::after { transition: none !important; }
   }
 </style>
 
 <script>
-  import { gsap } from 'gsap';
-  import { ScrollTrigger } from 'gsap/ScrollTrigger';
-  gsap.registerPlugin(ScrollTrigger);
-
   const root = document.querySelector<HTMLElement>('[data-chal]');
   if (root) {
-    const rows = [...root.querySelectorAll<HTMLElement>('.row')];
-    const pcs = [...root.querySelectorAll<HTMLElement>('.pc')];
-    const prog = root.querySelector<HTMLElement>('.pc-progress span');
-    const glow = root.querySelector<HTMLElement>('.pc-glow');
-    const motion = document.documentElement.classList.contains('motion');
+    const btns = [...root.querySelectorAll<HTMLButtonElement>('.row-btn')];
+    const cards = [...root.querySelectorAll<HTMLElement>('.cc')];
+    const track = root.querySelector<HTMLElement>('.chal-cards')!;
+    const steps = [...root.querySelectorAll<HTMLButtonElement>('[data-step]')];
+    const count = root.querySelector<HTMLElement>('[data-at]')!;
+    const desktop = matchMedia('(min-width: 1000px)');
+    const calm = matchMedia('(prefers-reduced-motion: reduce)');
+    const n = cards.length;
     let cur = 0;
 
-    const set = (i: number) => {
-      if (i === cur) return;
-      const prev = cur;
-      cur = i;
-      rows.forEach((r, j) => r.classList.toggle('is-active', j === i));
-      if (prog) prog.style.transform = `translateX(${i * 100}%)`;
-      if (glow) glow.style.transform = `translate(${(i % 2) * -30}%, ${i * 12}%)`;
-      if (!pcs.length) return;
-      if (!motion) { pcs.forEach((p, j) => p.classList.toggle('is-on', j === i)); return; }
-      const out = pcs[prev], inn = pcs[i];
-      gsap.killTweensOf([out, inn, ...inn.querySelectorAll('li, .pc-t, .pc-k, .pc-top, .pc-link')]);
-      gsap.to(out, { opacity: 0, y: -16, filter: 'blur(6px)', duration: 0.35, ease: 'power2.in', onComplete: () => { out.classList.remove('is-on'); gsap.set(out, { clearProps: 'all' }); } });
-      inn.classList.add('is-on');
-      gsap.set(inn, { opacity: 1, visibility: 'visible' });
-      gsap.fromTo(inn.querySelectorAll('.pc-top, .pc-k, .pc-t'), { opacity: 0, y: 18, filter: 'blur(6px)' }, { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.7, stagger: 0.06, delay: 0.2, ease: 'expo.out' });
-      gsap.fromTo(inn.querySelectorAll('.pc-help li'), { opacity: 0, x: 24 }, { opacity: 1, x: 0, duration: 0.7, stagger: 0.08, delay: 0.32, ease: 'expo.out' });
-      gsap.fromTo(inn.querySelector('.pc-link'), { opacity: 0 }, { opacity: 1, duration: 0.5, delay: 0.55 });
+    const render = (prev = -1) => {
+      btns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === cur)));
+      cards.forEach((c, i) => {
+        c.dataset.pos = String((i - cur + n) % n);
+        c.classList.toggle('is-leaving', i === prev);
+        c.inert = desktop.matches && i !== cur; // stacked cards behind the front one aren't reachable
+      });
+      count.textContent = String(cur + 1);
+      steps.forEach((s) => { s.disabled = s.dataset.step === '-1' ? cur === 0 : cur === n - 1; });
     };
+    const set = (i: number) => { if (i !== cur) { const prev = cur; cur = i; render(prev); } };
 
-    // Hover / focus activate on any screen. Hover is ignored while the page is scrolling, so rows
-    // sliding under a resting pointer don't hijack the scroll-driven sequence.
-    let lastScroll = 0;
-    addEventListener('scroll', () => { lastScroll = performance.now(); }, { passive: true });
-    rows.forEach((r, i) => {
-      r.addEventListener('pointerenter', () => { if (performance.now() - lastScroll > 250) set(i); });
-      r.addEventListener('focusin', () => set(i));
+    // Desktop list. Hover waits a moment so crossing other rows on the way to the card doesn't switch it.
+    let t = 0;
+    btns.forEach((b, i) => {
+      b.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { clearTimeout(t); t = window.setTimeout(() => set(i), 130); } });
+      b.addEventListener('pointerleave', () => clearTimeout(t));
+      b.addEventListener('focus', () => set(i));
+      b.addEventListener('click', () => { clearTimeout(t); set(i); });
     });
 
-    if (motion) {
-      const n = rows.length;
-      const pick = (p: number) => Math.min(n - 1, Math.floor(p * n));
-      const mm = gsap.matchMedia();
-
-      const TOP = 84; // clears the fixed header
-
-      // One activation line at mid-screen, so exactly one row is active at a time. Activation waits until a
-      // row has sat on the line briefly: a fast flick lands on one row instead of rippling through every row
-      // it passes (which also shifts the layout under the finger on mobile).
-      const lineMode = () => {
-        let t = 0;
-        const sts = rows.map((r, i) => ScrollTrigger.create({ trigger: r, start: 'top 50%', end: 'bottom 50%', onToggle: (s) => {
-          if (!s.isActive) return;
-          clearTimeout(t);
-          t = window.setTimeout(() => set(i), 160);
-        } }));
-        return () => { clearTimeout(t); sts.forEach((st) => st.kill()); };
-      };
-
-      // Desktop: if the whole list fits on screen, hold the section in place and give every challenge the
-      // same slice of scroll, snapping to the middle of a slice so one flick moves one step. Otherwise use
-      // the activation line.
-      mm.add('(min-width: 1000px)', () => {
-        gsap.from(rows, { opacity: 0, y: 30, duration: 0.9, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: root, start: 'top 80%', once: true } });
-        gsap.from(root.querySelector('.panel-card'), { opacity: 0, y: 40, scale: 0.97, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: root, start: 'top 75%', once: true } });
-        if (root.offsetHeight + TOP + 16 > innerHeight) return lineMode();
-        ScrollTrigger.create({
-          trigger: root,
-          start: `top ${TOP}px`,
-          end: () => `+=${n * innerHeight * 0.5}`,
-          pin: true,
-          anticipatePin: 1,
-          onUpdate: (s) => set(pick(s.progress)),
-          snap: { snapTo: (v) => (Math.min(n - 1, Math.floor(v * n)) + 0.5) / n, duration: { min: 0.25, max: 0.6 }, delay: 0.12, ease: 'power2.inOut' },
-        });
+    // Mobile swipe row
+    const left = (i: number) => cards[i].offsetLeft - cards[0].offsetLeft;
+    let target = 0; // where the row is heading, so quick taps each move one card
+    const go = (i: number) => { target = i; track.scrollTo({ left: left(i), behavior: calm.matches ? 'auto' : 'smooth' }); };
+    steps.forEach((s) => s.addEventListener('click', () => go(Math.max(0, Math.min(n - 1, target + Number(s.dataset.step))))));
+    let queued = false, settle = 0;
+    track.addEventListener('scroll', () => {
+      clearTimeout(settle);
+      settle = window.setTimeout(() => { target = cur; }, 150);
+      if (queued || desktop.matches) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        if (desktop.matches) return;
+        const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
+        set(atEnd ? n - 1 : cards.reduce((best, _, i) => (Math.abs(left(i) - track.scrollLeft) < Math.abs(left(best) - track.scrollLeft) ? i : best), 0));
       });
+    }, { passive: true });
 
-      mm.add('(max-width: 999px)', lineMode);
-    }
+    desktop.addEventListener('change', () => { render(); if (!desktop.matches) target = cur, track.scrollLeft = left(cur); });
+    root.classList.add('is-ready');
+    render();
   }
 </script>

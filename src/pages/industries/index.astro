@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { industries } from '../../data/industries';
 ---
@@ -8,13 +9,12 @@ import { industries } from '../../data/industries';
   description="Industry-aware growth, process and technology consulting for pharmaceutical, SaaS and technology, startups and SMEs, and manufacturing and industrial businesses."
   breadcrumbs={[{ name: 'Industries', href: '/industries/' }]}
 >
-  <header class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">Industries</span>
-      <h1>Business Context Matters</h1>
-      <p class="lede">The right solution starts with understanding the way your industry works — its workflows, its vocabulary and the constraints your team lives with.</p>
-    </div>
-  </header>
+  <PageHero title="Business Context Matters" lede="The right solution starts with understanding the way your industry works: its workflows, its vocabulary and the constraints your team lives with.">
+    <Fragment slot="aside">
+      <p class="ph-k">Choose your industry</p>
+      <ul class="ph-list" role="list">{industries.map((i) => <li><a href={`/industries/${i.slug}/`}>{i.name}</a></li>)}</ul>
+    </Fragment>
+  </PageHero>
   <section class="section">
     <div class="wrap grid grid-2">
       {industries.map((i) => (
@@ -30,6 +30,6 @@ import { industries } from '../../data/industries';
   <CtaBand />
 </Layout>
 <style>
-  .ih { font-size: clamp(1.5rem, 2.4vw, 1.9rem); }
+  .ih { font-size: clamp(1.8rem, 3.2vw, 2.9rem); }
   .ih a { color: var(--ink); text-decoration: none; }
 </style>

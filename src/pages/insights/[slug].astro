@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
@@ -28,13 +29,9 @@ const articleLd = {
 const faqLd = d.faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: d.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [];
 ---
 <Layout title={d.seoTitle} description={d.description} ogType="article" breadcrumbs={[{ name: 'Insights', href: '/insights/' }, { name: d.title, href: `/insights/${p.id}/` }]} jsonLd={[articleLd, ...faqLd]}>
-  <header class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">{d.category}</span>
-      <h1>{d.title}</h1>
-      <p class="byline">By <a href="/about/">{site.founder.name}</a>, Founder · <time datetime={d.date.toISOString()}>{fmt(d.date)}</time> · {d.readMinutes} min read</p>
-    </div>
-  </header>
+  <PageHero eyebrow={d.category} title={d.title}>
+    <p class="byline">By <a href="/about/">{site.founder.name}</a>, Founder · <time datetime={d.date.toISOString()}>{fmt(d.date)}</time> · {d.readMinutes} min read</p>
+  </PageHero>
 
   <section class="section">
     <div class="wrap art">
@@ -74,19 +71,19 @@ const faqLd = d.faqs.length ? [{ '@context': 'https://schema.org', '@type': 'FAQ
 </Layout>
 
 <style>
-  .byline { color: var(--on-dark-2); margin: 0; }
-  .byline a { color: var(--ivory); }
+  .byline { color: var(--ink-2); margin: 0; }
+  .byline a { color: var(--ink); }
   .art { display: grid; gap: 3rem; }
   @media (min-width: 1000px) { .art { grid-template-columns: 260px minmax(0, 1fr); } .side-in { position: sticky; top: 110px; } }
   .side { font-size: 0.92rem; }
-  .side-h { font: 700 0.72rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); margin: 0 0 0.6rem; }
+  .side-h { font: 600 0.95rem/1.3 var(--sans); color: var(--crimson); margin: 0 0 0.6rem; }
   .side ol, .side ul { list-style: none; padding: 0; margin: 0 0 2rem; display: grid; gap: 0.5rem; }
   .side li { margin: 0; }
   .side a { color: var(--ink-2); text-decoration: none; }
   .side a:hover { color: var(--ink); text-decoration: underline; }
   .body { max-width: 760px; }
-  .answer { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--crimson); border-radius: 14px; padding: 1.25rem 1.4rem; margin-bottom: 2.5rem; }
-  .answer-k { font: 700 0.72rem/1 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--crimson); margin: 0 0 0.5rem; }
+  .answer { background: var(--paper); border: 1px solid var(--line); border-left: 4px solid var(--crimson); border-radius: 0; padding: 1.25rem 1.4rem; margin-bottom: 2.5rem; }
+  .answer-k { font: 600 0.95rem/1.3 var(--sans); color: var(--crimson); margin: 0 0 0.5rem; }
   .answer p:last-child { margin: 0; font-size: 1.08rem; color: var(--ink); }
   .md :global(h2) { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-top: 2.2em; scroll-margin-top: 100px; }
   .md :global(h2:first-child) { margin-top: 0; }

@@ -1,0 +1,17 @@
+/* Tailwind for the redesigned sections only. No preflight, and only the files listed below are scanned,
+   so pages that have not been redesigned yet keep their existing styles. */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' source(none);
+@source '../components/HeroEditorial.astro';
+@source '../components/PillarBento.astro';
+
+@theme {
+  --color-char: #2a1026;       /* aubergine: text, dark fields */
+  --color-cream: #edf2e2;      /* page */
+  --color-sand: #d6e2bd;       /* second surface */
+  --color-burg: #98174f;       /* mulberry: actions and emphasis */
+  --color-champ: #c6df86;      /* bright pistachio: accent on aubergine */
+  --color-stone: #574453;      /* secondary text on cream */
+  --font-editorial: 'Gloock', 'Playfair Display', Georgia, serif;
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+}

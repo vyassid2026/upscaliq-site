@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
 import Process from '../../components/Process.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
@@ -39,19 +40,18 @@ const faqLd = {
 };
 ---
 <Layout title={s.seoTitle} description={s.description} breadcrumbs={crumbs} jsonLd={[serviceLd, faqLd]}>
-  <header class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">{s.kind === 'category' ? `${division.name} · ${s.number}` : parent?.navTitle}</span>
-      <h1>{s.h1}</h1>
-      <p class="lede">{s.summary}</p>
-      <div class="btn-row" style="margin-top:2rem">
-        <a href={bookHref} class="btn btn--primary" data-event="book_discovery_click">Discuss Your Requirement</a>
-        {s.offer && <a href={`#${s.offer.id}`} class="btn btn--ghost">{s.offer.title}</a>}
-        {!s.offer && children.length > 0 && <a href="#services-list" class="btn btn--ghost">Go deeper</a>}
-        {!s.offer && !children.length && brochureHref && <a href={brochureHref} class="btn btn--ghost" download data-event="brochure_download">Download brochure (PDF)</a>}
-      </div>
+  <PageHero eyebrow={s.kind === 'category' ? division.name : parent?.navTitle} title={s.h1} lede={s.summary}>
+    <div class="btn-row">
+      <a href={bookHref} class="btn btn--primary" data-event="book_discovery_click">Discuss your requirement</a>
+      {s.offer && <a href={`#${s.offer.id}`} class="btn btn--ghost">{s.offer.title}</a>}
+      {!s.offer && children.length > 0 && <a href="#services-list" class="btn btn--ghost">Go deeper</a>}
+      {!s.offer && !children.length && brochureHref && <a href={brochureHref} class="btn btn--ghost" download data-event="brochure_download">Download brochure (PDF)</a>}
     </div>
-  </header>
+    <Fragment slot="aside">
+      <p class="ph-k">What you can expect to receive</p>
+      <ul class="ph-list" role="list">{s.deliverables.slice(0, 5).map((d) => <li>{d}</li>)}</ul>
+    </Fragment>
+  </PageHero>
 
   <section class="section" aria-labelledby="for-h">
     <div class="wrap split">
@@ -192,7 +192,7 @@ const faqLd = {
 
 <style>
   .impact { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.75rem; }
-  .impact li { margin: 0; background: var(--paper); border-left: 4px solid var(--burg); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 1rem 1.25rem; }
+  .impact li { margin: 0; border-bottom: 1px solid var(--line); padding: 0.4rem 0 1rem; font: 400 clamp(1.25rem, 1.8vw, 1.6rem)/1.25 var(--display); }
   .note { margin-top: 1.75rem; padding: 1rem 1.25rem; background: var(--sand); border-radius: var(--radius-sm); max-width: 80ch; }
   .deliv li + li { margin-top: 0.8rem; }
   .rel { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }

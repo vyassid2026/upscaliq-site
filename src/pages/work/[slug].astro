@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { caseStudies, typeLabel, type CaseStudy } from '../../data/caseStudies';
 import { getService } from '../../data/services';
@@ -14,19 +15,29 @@ const inds = c.industries.map(getIndustry).filter((x) => !!x);
 const more = caseStudies.filter((x) => x.slug !== c.slug).slice(0, 3);
 ---
 <Layout title={c.seoTitle} description={c.description} breadcrumbs={[{ name: 'Our Work', href: '/work/' }, { name: c.title, href: `/work/${c.slug}/` }]}>
-  <header class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">Case study · {typeLabel[c.type]}</span>
-      <h1>{c.title}</h1>
-      <p class="lede">{c.description}</p>
-    </div>
-  </header>
+  <PageHero eyebrow={typeLabel[c.type]} title={c.title} lede={c.description}>
+    <Fragment slot="aside">
+      {c.metrics ? (
+        <>
+          <p class="ph-big">{c.metrics[0].value}</p>
+          <p class="ph-t">{c.metrics[0].label}</p>
+          <p class="ph-note">Reported by the client’s teams at the end of the engagement.</p>
+        </>
+      ) : (
+        <>
+          <p class="ph-k">{c.businessType}</p>
+          <p class="ph-t">{c.capability}</p>
+        </>
+      )}
+    </Fragment>
+  </PageHero>
 
   <section class="section">
     <div class="wrap cs">
       <aside class="facts" aria-label="Case study summary">
         <dl>
           <dt>Type</dt><dd>{typeLabel[c.type]}</dd>
+          {c.client && <><dt>Client</dt><dd>{c.client}</dd></>}
           <dt>Business</dt><dd>{c.businessType}</dd>
           <dt>Capability</dt><dd>{c.capability}</dd>
           <dt>Services</dt><dd>{svc.map((s, n) => <>{n > 0 && ', '}<a href={`/services/${s!.slug}/`}>{s!.navTitle}</a></>)}</dd>
@@ -74,7 +85,7 @@ const more = caseStudies.filter((x) => x.slug !== c.slug).slice(0, 3);
   @media (min-width: 960px) { .cs { grid-template-columns: 320px 1fr; } .facts { position: sticky; top: 100px; align-self: start; } }
   .facts { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; }
   dl { margin: 0; }
-  dt { font-weight: 700; font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--burg); margin-top: 1rem; }
+  dt { font-weight: 700; font-size: 0.75rem; color: var(--burg); margin-top: 1rem; }
   dt:first-child { margin-top: 0; }
   dd { margin: 0.2rem 0 0; }
   .disclaimer { margin: 1.25rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); }

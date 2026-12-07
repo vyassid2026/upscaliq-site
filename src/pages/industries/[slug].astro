@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
 import Faq from '../../components/Faq.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import CaseCard from '../../components/CaseCard.astro';
@@ -18,14 +19,13 @@ const others = industries.filter((x) => x.slug !== i.slug);
 const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: i.faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
 ---
 <Layout title={i.seoTitle} description={i.description} breadcrumbs={[{ name: 'Industries', href: '/industries/' }, { name: i.name, href: `/industries/${i.slug}/` }]} jsonLd={[faqLd]}>
-  <header class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">Industry · {i.name}</span>
-      <h1>{i.h1}</h1>
-      <p class="lede">{i.intro}</p>
-      <div class="btn-row" style="margin-top:2rem"><a href={bookHref} class="btn btn--primary" data-event="book_discovery_click">Discuss Your Requirement</a></div>
-    </div>
-  </header>
+  <PageHero eyebrow={i.name} title={i.h1} lede={i.intro}>
+    <div class="btn-row"><a href={bookHref} class="btn btn--primary" data-event="book_discovery_click">Discuss your requirement</a></div>
+    <Fragment slot="aside">
+      <p class="ph-k">What we usually find</p>
+      <ul class="ph-list" role="list">{i.challenges.slice(0, 5).map((c) => <li>{c.title}</li>)}</ul>
+    </Fragment>
+  </PageHero>
 
   <section class="section" aria-labelledby="ctx-h">
     <div class="wrap split">
@@ -48,7 +48,7 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
   <section class="section section--dark" aria-labelledby="hw-h">
     <div class="wrap">
       <div class="section-head"><span class="eyebrow">How we help</span><h2 id="hw-h">Where Upscaliq fits</h2></div>
-      <ol class="hw">{i.howWeHelp.map((h, n) => <li><span class="n" aria-hidden="true">{String(n + 1).padStart(2, '0')}</span><div><h3>{h.title}</h3><p>{h.text}</p></div></li>)}</ol>
+      <ol class="hw">{i.howWeHelp.map((h) => <li><div><h3>{h.title}</h3><p>{h.text}</p></div></li>)}</ol>
     </div>
   </section>
 
@@ -88,9 +88,9 @@ const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity
 </Layout>
 
 <style>
-  .voc-h { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--burg); margin: 1.5rem 0 0.5rem; }
+  .voc-h { font-weight: 700; font-size: 0.78rem; color: var(--burg); margin: 1.5rem 0 0.5rem; }
   .hw { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
-  .hw li { margin: 0; display: flex; gap: 1.25rem; }
+  .hw li { margin: 0; border-top: 1px solid rgb(237 242 226 / 0.3); padding-top: 1.1rem; }
   .hw .n { font-family: var(--serif); font-size: 1.8rem; color: var(--champ); line-height: 1; }
   .hw h3 { color: var(--on-dark); }
   .hw p { color: var(--on-dark-2); margin: 0; }

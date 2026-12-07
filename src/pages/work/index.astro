@@ -1,5 +1,6 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
 import CaseCard from '../../components/CaseCard.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { caseStudies } from '../../data/caseStudies';
@@ -11,13 +12,14 @@ const experience = caseStudies.filter((c) => c.type === 'experience');
   description="Anonymised case studies covering AI adoption, sales enablement, business analysis, implementation and product work across SaaS, pharma and industrial businesses."
   breadcrumbs={[{ name: 'Our Work', href: '/work/' }]}
 >
-  <header class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">Our work</span>
-      <h1>Practical Experience. Real Business Challenges.</h1>
-      <p class="lede">Client names are withheld to respect confidentiality. Each example is labelled clearly: <strong>Upscaliq engagements</strong> are work delivered by Upscaliq; <strong>founder experience</strong> describes work from the founder’s professional career.</p>
-    </div>
-  </header>
+  <PageHero title="Practical Experience. Real Business Challenges.">
+    <p class="lede">Client names are withheld to respect confidentiality. Each example is labelled clearly: <strong>Upscaliq engagements</strong> are work delivered by Upscaliq; <strong>founder experience</strong> describes work from the founder’s professional career.</p>
+    <Fragment slot="aside">
+      <p class="ph-big">{engagements[0].metrics![0].value}</p>
+      <p class="ph-t">{engagements[0].metrics![0].label}</p>
+      <p class="ph-note">As reported by a SaaS client’s team. <a href={`/work/${engagements[0].slug}/`}>Read the case</a></p>
+    </Fragment>
+  </PageHero>
   <section class="section" aria-labelledby="eng-h">
     <div class="wrap">
       <div class="section-head"><span class="eyebrow">Upscaliq engagements</span><h2 id="eng-h">Client work</h2></div>

@@ -4,7 +4,7 @@
 
 ## Done in the build
 - **Technical:** static HTML (fast, fully crawlable); one H1 per page; unique titles (≤ ~65 chars) and descriptions (≤ ~160); canonical URLs; https + www host policy with apex 301; trailing-slash consistency; XML sitemap with priorities and lastmod; HTML sitemap; robots.txt; 404; noindex on thank-you and API; security headers; immutable caching of assets; WebP images with dimensions; mobile-first; reduced-motion support.
-- **Structured data:** Organization (areas served, expertise, contact point), WebSite, BreadcrumbList, Service, FAQPage (only for visible FAQs), AboutPage, Person (founder), ContactPage, Blog and BlogPosting with author.
+- **Structured data:** Organization + ProfessionalService (address, opening hours, areas served, expertise, contact point), WebSite, BreadcrumbList, Service, FAQPage (only for visible FAQs), AboutPage, Person (founder), ContactPage, Blog and BlogPosting with author.
 - **Content:** 5 pillar pages and 7 service pages with distinct copy; 4 industry pages; 6 case studies; homepage How it works and FAQ; **3 cornerstone articles** with direct answers, question headings, checklists and FAQs.
 - **Internal linking:** problem cards → services; services ↔ related services, industries, case studies and articles; articles → services; breadcrumbs everywhere.
 - **AI answer engines (GEO/AEO):** `/llms.txt` summary; consistent company description; direct-answer blocks; FAQ markup.

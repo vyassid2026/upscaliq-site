@@ -173,7 +173,7 @@ document.querySelectorAll<HTMLElement>('[data-count]').forEach((el) => {
   const suffix = el.dataset.suffix || '';
   if (!motion) { el.textContent = `${end}${suffix}`; return; }
   const obj = { v: 0 };
-  el.textContent = `0${suffix}`;
+  // The real number stays in the page until it scrolls into view, so crawlers and previews never read "0".
   ScrollTrigger.create({
     trigger: el, start: 'top 90%', once: true,
     onEnter: () => gsap.to(obj, { v: end, duration: 1.8, ease: 'expo.out', onUpdate: () => { el.textContent = `${Math.round(obj.v)}${suffix}`; } }),

@@ -1,22 +1,27 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import PageHero from '../components/PageHero.astro';
 import TalkForm from '../components/TalkForm.astro';
 import { site, telHref, mailHref, whatsappHref, addressLine } from '../config/site';
 const contactLd = { '@context': 'https://schema.org', '@type': 'ContactPage', name: 'Contact Upscaliq', url: `${site.url}/contact/` };
 ---
 <Layout
-  title="Contact Upscaliq — Book a Discovery Call"
-  description="Book a 20–30 minute discovery call with Upscaliq. Tell us about your business challenge by form, email, phone or WhatsApp."
+  title="Contact Upscaliq, Ahmedabad — Book a Discovery Call"
+  description="Book a 30-minute discovery call with Upscaliq. Tell us about your business challenge by form, email, phone or WhatsApp."
   breadcrumbs={[{ name: 'Contact', href: '/contact/' }]}
   jsonLd={[contactLd]}
 >
-  <header class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">Contact</span>
-      <h1>Book a Discovery Call</h1>
-      <p class="lede">A 20–30 minute conversation about where your business is today, what you want to achieve and what practical next step makes sense. No obligation and no hard sell.</p>
-    </div>
-  </header>
+  <PageHero title="Book a Discovery Call" lede="A 30-minute conversation about where your business is today, what you want to achieve and what practical next step makes sense. No obligation and no hard sell.">
+    <Fragment slot="aside">
+      <p class="ph-k">Prefer to talk now?</p>
+      <ul class="ph-list" role="list">
+        <li><a href={telHref}>{site.contact.phoneDisplay}</a></li>
+        <li><a href={whatsappHref} rel="noopener" target="_blank">WhatsApp us<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+        <li><a href={mailHref}>{site.contact.email}</a></li>
+      </ul>
+      <p class="ph-note">{site.contact.hours}</p>
+    </Fragment>
+  </PageHero>
 
   <section class="section">
     <div class="wrap contact-grid">
@@ -42,7 +47,7 @@ const contactLd = { '@context': 'https://schema.org', '@type': 'ContactPage', na
           <h2 class="sh">What happens next</h2>
           <ol class="next">
             <li>We read your message and reply within one business day.</li>
-            <li>We hold a 20–30 minute discovery call to understand the challenge.</li>
+            <li>We hold a 30-minute discovery call to understand the challenge.</li>
             <li>If there is a fit, we send a short proposal with scope, deliverables and assumptions.</li>
           </ol>
         </div>
@@ -59,7 +64,7 @@ const contactLd = { '@context': 'https://schema.org', '@type': 'ContactPage', na
   .ways { list-style: none; padding: 0; margin: 0; }
   .ways li { display: grid; gap: 0.1rem; }
   .ways li + li { margin-top: 0.9rem; }
-  .lbl { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--burg); }
+  .lbl { font-size: 0.75rem; font-weight: 700; color: var(--burg); }
   .ways a { font-weight: 600; word-break: break-word; }
   .next { margin: 0; padding-left: 1.2rem; color: var(--ink-2); }
 </style>

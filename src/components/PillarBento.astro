@@ -1,0 +1,117 @@
+---
+/**
+ * The five pillars as a bento. Each tile has a small working diagram of what the pillar does, which plays on
+ * hover or keyboard focus (touch screens: when scrolled into view). Between them the tiles link to all eleven services.
+ */
+import '../styles/tailwind.css';
+import { getService } from '../data/services';
+
+const pillars = [
+  { id: 'process', t: 'Process transformation', d: 'We untangle how work gets done, agree a simpler way, and stay until your team is using it.', s: ['business-process-transformation', 'business-analysis-documentation', 'implementation-consulting', 'industry-solutions'], tile: 'md:col-span-12 lg:col-span-7 lg:row-span-2 bg-char text-cream border-char', dark: true },
+  { id: 'growth', t: 'Business growth', d: 'A sales story, a pipeline and marketing that pull in the same direction.', s: ['sales-enablement-presales', 'marketing-growth-consulting'], tile: 'md:col-span-6 lg:col-span-5 bg-cream border-char/20', dark: false },
+  { id: 'ai', t: 'AI & automation', d: 'Routine work handled by AI, with your people approving what matters.', s: ['ai-integration-product-enhancement', 'ai-workflow-automation'], tile: 'md:col-span-6 lg:col-span-5 bg-burg text-cream border-burg', dark: true },
+  { id: 'digital', t: 'Digital presence', d: 'A website people can find, understand and act on.', s: ['website-development', 'seo-geo-aeo'], tile: 'md:col-span-5 lg:col-span-4 bg-sand border-sand', dark: false },
+  { id: 'product', t: 'Product & technology', d: 'From a sketch on paper to software people use, built in short stages you can see.', s: ['saas-custom-product-development', 'mvp-product-development'], tile: 'md:col-span-7 lg:col-span-8 bg-cream border-char/20', dark: false },
+].map((p) => ({ ...p, links: p.s.map(getService).filter((x) => !!x) }));
+
+const art: Record<string, string> = {
+  process: `<svg viewBox="0 0 560 170" fill="none" stroke-width="3" stroke-linecap="round"><path class="tangle" d="M10 85C70 10 130 165 180 70S90 20 150 130s150-150 110-60S190 150 270 120s40-130 100-60-90 90-20 70 60-110 110-50 30 10 90 5" stroke="currentColor" opacity=".55"/><g class="tidy" stroke="#c6df86"><path class="run" d="M10 85H550" pathLength="1"/><g fill="#2a1026"><circle cx="90" cy="85" r="11"/><circle cx="280" cy="85" r="11"/><circle cx="470" cy="85" r="11"/></g></g></svg>`,
+  growth: `<svg viewBox="0 0 240 90" fill="none">${[18, 26, 34, 48, 62, 84].map((h, i) => `<rect class="bar" style="--i:${i}" x="${i * 41}" y="${88 - h}" width="28" height="${h}" fill="${i === 5 ? '#98174f' : '#2a1026'}"/>`).join('')}</svg>`,
+  ai: `<svg viewBox="0 0 240 90" fill="none"><g stroke="currentColor" stroke-width="2"><path class="run" d="M2 20H120" pathLength="1"/><path class="run r2" d="M2 42H150" pathLength="1"/><path class="run r3" d="M2 64H92" pathLength="1"/></g><rect x="176" y="27" width="60" height="32" rx="16" stroke="currentColor" stroke-width="2"/><circle class="knob" cx="192" cy="43" r="10" fill="currentColor"/></svg>`,
+  digital: `<svg viewBox="0 0 240 90" fill="none"><rect x="1" y="1" width="238" height="88" stroke="#2a1026" stroke-width="2"/><path d="M1 20H239" stroke="#2a1026" stroke-width="2"/><path class="run" d="M18 40H128" pathLength="1" stroke="#2a1026" stroke-width="7"/><path class="run r2" d="M18 56H100" pathLength="1" stroke="#2a1026" stroke-width="2"/><g class="press"><rect x="150" y="52" width="70" height="24" fill="#98174f"/><path d="M206 66l5 19 5-7 8-2z" fill="#2a1026" stroke="#d6e2bd" stroke-width="1.5"/></g></svg>`,
+  product: `<svg viewBox="0 0 320 180" fill="none" stroke="#2a1026" stroke-width="2"><rect x="1" y="1" width="318" height="178"/><path d="M1 30H319M86 30V179"/><g stroke-dasharray="5 5"><rect x="106" y="50" width="92" height="50"/><rect x="214" y="50" width="86" height="50"/><rect x="106" y="116" width="194" height="46"/><path d="M18 56H68M18 78H58M18 100H64"/></g><g class="fills" stroke="none"><rect style="--i:0" x="106" y="50" width="92" height="50" fill="#98174f"/><rect style="--i:1" x="214" y="50" width="86" height="50" fill="#2a1026"/><rect style="--i:2" x="106" y="116" width="194" height="46" fill="#d6e2bd"/></g></svg>`,
+};
+---
+<section class="bento bg-cream text-char" id="pillars" aria-labelledby="pillars-h">
+  <div class="mx-auto max-w-[1440px] px-5 py-20 sm:px-10 lg:py-32 xl:px-14">
+    <div class="mb-12 lg:mb-16 lg:ml-[26%]">
+      <h2 id="pillars-h" class="m-0 max-w-[16ch] font-editorial text-[clamp(2.4rem,5.2vw,5rem)] leading-[1.02] font-normal tracking-[-0.02em] text-balance">Five ways in. One team that sees it through.</h2>
+      <p class="mt-5 mb-0 max-w-[52ch] text-[1.12rem] leading-relaxed text-stone">Start with the one that hurts most. Most projects end up touching two or three.</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-3 md:grid-cols-12 lg:gap-4">
+      {pillars.map((p) => (
+        <article data-tile class:list={['tile relative flex flex-col overflow-hidden border border-solid p-6 sm:p-8', p.tile, `t-${p.id}`]} aria-labelledby={`pl-${p.id}`}>
+          <div class="art" aria-hidden="true" set:html={art[p.id]} />
+          <div class="copy mt-auto">
+            <h3 id={`pl-${p.id}`} class:list={['m-0 font-editorial font-normal leading-[1.05] tracking-[-0.015em]', p.id === 'process' ? 'text-[clamp(2.2rem,4.4vw,4.2rem)]' : 'text-[clamp(1.7rem,2.4vw,2.35rem)]']}>{p.t}</h3>
+            <p class:list={['mt-3 mb-0 max-w-[44ch] leading-relaxed', p.id === 'process' && 'text-[1.12rem]']}>{p.d}</p>
+            <ul class:list={['links mt-5 mb-0 list-none border-t border-solid border-x-0 border-b-0 p-0', p.dark ? 'border-cream/35' : 'border-char/25', p.id === 'process' && 'sm:grid sm:grid-cols-2 sm:gap-x-8']} role="list">
+              {p.links.map((s) => (
+                <li class:list={['m-0 border-b border-solid border-x-0 border-t-0', p.dark ? 'border-cream/35' : 'border-char/25']}>
+                  <a href={`/services/${s!.slug}/`} class="svc flex min-h-11 items-center justify-between gap-x-4 py-2 text-[0.98rem] leading-snug font-medium text-inherit no-underline"><span>{s!.navTitle}</span><span class="arr" aria-hidden="true">→</span></a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .tile { transition: border-color 0.4s; }
+  .tile:hover { border-color: var(--color-char); }
+  .art { margin-bottom: 2.25rem; }
+  .art :global(svg) { width: min(100%, 220px); height: auto; overflow: visible; }
+  .t-process .art :global(svg) { width: 100%; }
+  .svc { transition: padding 0.4s var(--ease-out); }
+  .svc:hover, .svc:focus-visible { color: inherit; padding-left: 0.5rem; }
+  .arr { transition: transform 0.4s var(--ease-out); }
+  .svc:hover .arr { transform: translateX(4px); }
+  .tile :focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+  @media (min-width: 1024px) {
+    .t-process .art { margin-block: 1.5rem 3rem; }
+    .t-product { flex-direction: row; align-items: flex-end; gap: 3rem; }
+    .t-product .art { flex: 1 1 46%; margin: 0; align-self: center; }
+    .t-product .art :global(svg) { width: 100%; }
+    .t-product .copy { flex: 1 1 50%; }
+  }
+
+  /* Diagrams rest in their "before" state and play when the tile is on. Without motion they show the result. */
+  .art :global(.run) { stroke-dasharray: 1; }
+  .art :global(.tangle) { opacity: 0.18; }
+  .art :global(.knob) { transform: translateX(28px); }
+  :global(.motion) .tile:not(.on) .art :global(.run) { stroke-dashoffset: 1; }
+  :global(.motion) .tile:not(.on) :global(.tangle) { opacity: 0.6; }
+  :global(.motion) .tile:not(.on) :global(.tidy circle) { transform: scale(0); }
+  :global(.motion) .tile:not(.on) :global(.bar) { transform: scaleY(0.3); }
+  :global(.motion) .tile:not(.on) :global(.knob) { transform: none; }
+  :global(.motion) .tile:not(.on) :global(.fills rect) { opacity: 0; transform: translateY(10px); }
+  :global(.motion) .t-digital:not(.on) :global(.run) { stroke-dashoffset: 0.65; }
+  :global(.motion) .t-ai:not(.on) :global(.run) { stroke-dashoffset: 0.8; }
+  :global(.motion) .t-digital:not(.on) :global(.press) { transform: translate(6px, 8px); }
+  .art :global(:is(.run, .tangle, .tidy circle, .bar, .knob, .fills rect, .press)) { transition: all 0.9s var(--ease-out); }
+  .art :global(.run.r2) { transition-delay: 0.12s; }
+  .art :global(.run.r3) { transition-delay: 0.24s; }
+  .art :global(.knob) { transition-delay: 0.45s; }
+  .art :global(.bar) { transform-origin: bottom; transform-box: fill-box; transition-delay: calc(var(--i) * 60ms); }
+  .art :global(.fills rect) { transition-delay: calc(var(--i) * 120ms); }
+  .art :global(.tidy circle) { transform-box: fill-box; transform-origin: center; transition-delay: 0.35s; }
+  @media (prefers-reduced-motion: reduce) { .tile, .tile * { transition: none !important; } }
+</style>
+
+<script>
+  const tiles = document.querySelectorAll<HTMLElement>('[data-tile]');
+  if (matchMedia('(hover: hover)').matches) {
+    tiles.forEach((t) => {
+      const sync = () => t.classList.toggle('on', t.matches(':hover, :focus-within'));
+      (['pointerenter', 'pointerleave', 'focusin'] as const).forEach((e) => t.addEventListener(e, sync));
+      t.addEventListener('focusout', () => setTimeout(sync));
+    });
+  } else {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: 0.35 });
+    tiles.forEach((t) => io.observe(t));
+  }
+
+  // Tiles rise in once, as the grid arrives
+  if (document.documentElement.classList.contains('motion')) {
+    const seen = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      seen.unobserve(e.target);
+      e.target.animate([{ opacity: 0, transform: 'translateY(40px)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' });
+    }), { threshold: 0.08 });
+    tiles.forEach((t) => seen.observe(t));
+  }
+</script>

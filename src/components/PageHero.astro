@@ -1,0 +1,20 @@
+---
+/** Inner-page header. Wide headline on cream; an optional charcoal column (slot "aside") on the right.
+ *  The default slot sits under the intro, e.g. buttons or a byline. */
+interface Props { eyebrow?: string; title: string; lede?: string }
+const { eyebrow, title, lede } = Astro.props;
+const aside = Astro.slots.has('aside');
+---
+<header class:list={['page-hero', { 'has-aside': aside }]}>
+  <div class="ph-main">
+    <div>
+      {eyebrow && <span class="eyebrow">{eyebrow}</span>}
+      <h1>{title}</h1>
+    </div>
+    <div class="ph-body">
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+    </div>
+  </div>
+  {aside && <aside class="ph-aside" aria-label="At a glance"><div><slot name="aside" /></div></aside>}
+</header>

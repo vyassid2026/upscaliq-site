@@ -1,27 +1,26 @@
 ---
 import Layout from '../../layouts/Layout.astro';
+import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import Process from '../../components/Process.astro';
 import { divisions, categoriesOf, childrenOf } from '../../data/services';
 ---
 <Layout
-  title="Services — Business Consulting, Product Development & AI | Upscaliq"
-  description="Two divisions, eleven service categories: process, business analysis, implementation, pre-sales, industry and marketing consulting, plus SaaS, MVP, AI, automation and website development."
+  title="Business & AI Automation Consulting Services | Upscaliq"
+  description="Business process, sales and marketing consulting, plus AI automation, SaaS, MVP and website development. Eleven services, one accountable team."
   breadcrumbs={[{ name: 'Services', href: '/services/' }]}
 >
-  <header class="page-hero">
-    <div class="wrap">
-      <span class="eyebrow">Services</span>
-      <h1>Business Consulting and Technology Delivery</h1>
-      <p class="lede">We understand the business, design the solution and deliver the technology. Our work is organised in two divisions and eleven service categories — most engagements draw on both.</p>
-    </div>
-  </header>
+  <PageHero title="Business Consulting and Technology Delivery" lede="We understand the business, design the solution and deliver the technology. Our work is organised in two divisions and eleven service categories, and most engagements draw on both.">
+    <Fragment slot="aside">
+      <p class="ph-k">Jump to a service</p>
+      <ul class="ph-list" role="list">{divisions.flatMap((d) => categoriesOf(d.slug)).map((c) => <li><a href={`/services/${c.slug}/`}>{c.navTitle}</a></li>)}</ul>
+    </Fragment>
+  </PageHero>
 
   {divisions.map((d, di) => (
     <section class:list={['section', { 'section--paper': di === 1 }]} id={d.slug} aria-labelledby={`d-${d.slug}`}>
       <div class="wrap">
         <div class="section-head">
-          <span class="eyebrow">Division {String(di + 1).padStart(2, '0')}</span>
           <h2 id={`d-${d.slug}`}>{d.name}</h2>
           <p class="lede">{d.intro}</p>
         </div>
@@ -30,7 +29,6 @@ import { divisions, categoriesOf, childrenOf } from '../../data/services';
             const kids = childrenOf(p.slug);
             return (
               <article class="pillar-row" aria-labelledby={`p-${p.slug}`}>
-                <span class="num" aria-hidden="true">{p.number}</span>
                 <div>
                   <h3 id={`p-${p.slug}`}><a href={`/services/${p.slug}/`}>{p.navTitle}</a></h3>
                   <p class="lede">{p.summary}</p>
@@ -61,13 +59,13 @@ import { divisions, categoriesOf, childrenOf } from '../../data/services';
   .pillars { display: grid; gap: 0; }
   .pillar-row { display: grid; gap: 1.5rem; padding-block: 2.5rem; border-top: 1px solid var(--line); grid-template-columns: 1fr; }
   .pillar-row:last-child { border-bottom: 1px solid var(--line); }
-  @media (min-width: 900px) { .pillar-row { grid-template-columns: 70px 1.6fr 1fr; } }
+  @media (min-width: 900px) { .pillar-row { grid-template-columns: 1.8fr 1fr; column-gap: 5rem; } }
   .num { font-family: var(--serif); font-size: 2.2rem; color: var(--burg); line-height: 1; }
-  .pillar-row h3 { font-size: clamp(1.45rem, 2.4vw, 1.95rem); margin: 0 0 0.5rem; }
+  .pillar-row h3 { font-family: var(--display); font-weight: 400; font-size: clamp(1.7rem, 2.8vw, 2.5rem); margin: 0 0 0.5rem; }
   .pillar-row h3 a { color: var(--ink); text-decoration: none; }
   .pillar-row h3 a:hover { color: var(--burg); text-decoration: underline; }
   .lede { font-size: 1.08rem; }
-  .side-h { font-weight: 700; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--burg); margin-bottom: 0.5rem; }
+  .side-h { font-weight: 700; font-size: 0.78rem; color: var(--burg); margin-bottom: 0.5rem; }
   .side ul { list-style: none; padding: 0; margin: 0 0 1.25rem; }
   .side li a { font-weight: 550; }
 </style>

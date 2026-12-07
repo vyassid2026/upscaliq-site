@@ -79,7 +79,7 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   ];
   const html = `<h2 style="font-family:sans-serif">New website enquiry</h2>
 <table style="font-family:sans-serif;border-collapse:collapse">${rows.map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${k}</td><td style="padding:4px 0"><strong>${esc(v)}</strong></td></tr>`).join('')}</table>
-<p style="font-family:sans-serif;white-space:pre-wrap;border-left:3px solid #a61e34;padding-left:12px">${esc(message)}</p>
+<p style="font-family:sans-serif;white-space:pre-wrap;border-left:3px solid #98174f;padding-left:12px">${esc(message)}</p>
 <p style="font-family:sans-serif"><a href="https://wa.me/${(dial + digits).replace(/\D/g, '')}">Reply on WhatsApp</a></p>`;
 
   try {

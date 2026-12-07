@@ -6,6 +6,8 @@ export interface CaseStudy {
   /** 'engagement' = Upscaliq client engagement. 'experience' = founder's professional experience before/outside Upscaliq. */
   type: 'engagement' | 'experience';
   businessType: string;
+  /** Client name. Leave out until the client has agreed in writing to be named. */
+  client?: string;
   capability: string;
   challenge: string;
   whyItMattered: string;
