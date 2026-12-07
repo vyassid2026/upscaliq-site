@@ -6,11 +6,11 @@ import Process from '../../components/Process.astro';
 import { divisions, categoriesOf, childrenOf } from '../../data/services';
 ---
 <Layout
-  title="Business & AI Automation Consulting Services | Upscaliq"
-  description="Business process, sales and marketing consulting, plus AI automation, SaaS, MVP and website development. Eleven services, one accountable team."
+  title="Indian Consultancy Company: Business & AI | Upscaliq"
+  description="Indian consultancy company for business process, sales and marketing consulting, plus AI, SaaS and website development. One accountable team."
   breadcrumbs={[{ name: 'Services', href: '/services/' }]}
 >
-  <PageHero title="Business Consulting and Technology Delivery" lede="We understand the business, design the solution and deliver the technology. Our work is organised in two divisions and eleven service categories, and most engagements draw on both.">
+  <PageHero title="Indian Consultancy Company for Business and AI" lede="Upscaliq is based in Ahmedabad and works with clients across India and internationally. We understand the business, design the solution and deliver the technology. Our work is organised in two divisions and eleven service categories, and most engagements draw on both.">
     <Fragment slot="aside">
       <p class="ph-k">Jump to a service</p>
       <ul class="ph-list" role="list">{divisions.flatMap((d) => categoriesOf(d.slug)).map((c) => <li><a href={`/services/${c.slug}/`}>{c.navTitle}</a></li>)}</ul>
