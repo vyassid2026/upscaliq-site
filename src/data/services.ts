@@ -248,7 +248,7 @@ export const services: ServicePage[] = [
     number: '04',
     navTitle: 'Pre-sales & Sales Consulting',
     h1: 'Pre-sales & Sales Consulting for B2B and SaaS Teams',
-    seoTitle: 'Pre-sales & Sales Consulting | Upscaliq',
+    seoTitle: 'Pre-sales & Sales Consulting for B2B SaaS | Upscaliq',
     description: 'Sales process and CRM design, pitch decks, product demo strategy, proposals, RFP/RFI responses and presales playbooks that help B2B and SaaS teams explain value and win more deals.',
     summary: 'Pitches, demos, proposals and RFP responses that make your value obvious to buyers.',
     forWho:
@@ -447,7 +447,7 @@ export const services: ServicePage[] = [
     parent: 'marketing-growth-consulting',
     navTitle: 'SEO, GEO & AEO',
     h1: 'SEO, GEO & AEO Strategy for Business Visibility',
-    seoTitle: 'SEO, GEO & AEO Consulting | Upscaliq',
+    seoTitle: 'SEO, GEO & AEO Consultant in Ahmedabad | Upscaliq',
     description:
       'Technical SEO, on-page SEO, local SEO and GEO/AEO content readiness so search engines and AI answer tools can understand, trust and surface your business.',
     summary: 'Be understandable to search engines and answer engines — and useful to the people using them.',
@@ -708,10 +708,10 @@ export const services: ServicePage[] = [
     division: 'product',
     number: '04',
     navTitle: 'Business Workflow Automation',
-    h1: 'Business Workflow Automation with AI',
-    seoTitle: 'Business Workflow Automation & AI Agents | Upscaliq',
+    h1: 'AI Automation Consultant in Ahmedabad',
+    seoTitle: 'AI Automation Consultant in Ahmedabad | Upscaliq',
     description:
-      'Design and implement AI-assisted workflows, automations and human-approved AI agents across sales, operations, support and back-office processes.',
+      'AI automation consultant in Ahmedabad. We design and build business workflow automation and AI agents, with human approval, for sales and operations.',
     summary: 'AI-assisted workflows with human approval built in — from pilot to everyday use.',
     forWho:
       'Operations, sales and support teams with high-volume, repetitive work — lead research, document drafting, data entry, triage and reporting — that still needs human judgement at key points.',
@@ -761,6 +761,7 @@ export const services: ServicePage[] = [
     ],
     industries: ['saas-technology', 'startups-smes', 'pharmaceutical'],
     faqs: [
+      { q: 'Do you work with businesses in Ahmedabad and Gujarat?', a: 'Yes. Upscaliq is based on Shahibaug Road, Ahmedabad, and works with businesses in the city, across Gujarat and the rest of India, and internationally. It starts with a free 30-minute discovery call.' },
       { q: 'What is human-in-the-loop AI?', a: 'It means the AI prepares work — a draft, a summary, a recommendation — and a person reviews and approves it before it is sent or acted on.' },
       { q: 'Do we need developers to run the automations?', a: 'Not always. Many workflows can run on no-code or low-code platforms your team can maintain. More complex integrations are built with our partners.' },
       { q: 'How do you measure success?', a: 'We record a baseline before the pilot — time taken, error rate, volume handled — and compare it after the pilot with the same measures.' },

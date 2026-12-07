@@ -38,8 +38,8 @@ const offer = aiPage.offer!;
 const latest = (await getCollection('insights')).sort((a, b) => +b.data.date - +a.data.date).slice(0, 3);
 ---
 <Layout
-  title="Business Consultant & Technology Partner, Ahmedabad | Upscaliq"
-  description="Founder-led business consultant in Ahmedabad. We fix how your business runs, then build the software, AI automation and growth systems to run it."
+  title="Upscaliq | Business Consultant in Ahmedabad, Gujarat"
+  description="Upscaliq is a founder-led business consultant in Ahmedabad. We fix how your business runs, then build the software, AI automation and growth systems to run it."
   jsonLd={[{ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: homeFaqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }]}
 >
   <!-- a. HERO -->

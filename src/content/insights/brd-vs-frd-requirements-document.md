@@ -1,13 +1,18 @@
 ---
 title: "BRD vs FRD: What Goes into a Useful Requirements Document"
-seoTitle: "BRD vs FRD: Differences, Templates and What to Include | Upscaliq"
+seoTitle: "What Is BRD and FRD? Differences, Example and Template"
 description: "BRD vs FRD explained: what each document contains, how they differ, and how to write requirements developers and vendors can build from."
 category: "Business Analysis"
 date: 2026-12-02
+updated: 2026-12-07
 readMinutes: 9
 answer: "A BRD explains what the business needs and why — goals, scope, stakeholders and business rules. An FRD explains how the system must behave to meet those needs — screens, data, roles, workflows and acceptance criteria. Most projects need both, at a level of detail that matches the risk."
 services: ["business-analysis-documentation", "implementation-consulting", "business-process-transformation"]
 faqs:
+  - q: "What is the full form of BRD and FRD?"
+    a: "BRD stands for Business Requirements Document. FRD stands for Functional Requirements Document. The BRD sets out what the business needs and why; the FRD sets out how the system must behave to meet that need."
+  - q: "Which comes first, the BRD or the FRD?"
+    a: "The BRD comes first. Once the business agrees the problem, scope and rules, the FRD turns each business requirement into testable system behaviour."
   - q: "Do agile teams still need a BRD or FRD?"
     a: "They need the thinking, not necessarily the format. A short business brief plus well-written user stories with acceptance criteria can replace a formal BRD and FRD for an internal agile team. Vendor contracts usually still need formal documents."
   - q: "Who should write the requirements document?"
@@ -57,6 +62,54 @@ A useful FRD includes:
 | **Language** | Business outcomes and rules | Functions, data, flows, criteria |
 | **Written** | First | After the BRD is agreed |
 | **Used for** | Approval and scope | Estimation, build and UAT |
+
+## BRD and FRD example: assigning sales leads
+
+Here is one business need written both ways. The company and figures are illustrative.
+
+**In the BRD:**
+
+> **BR-01.** New website enquiries must reach the right salesperson within 15 minutes during working hours, so that fewer leads go cold. Today a coordinator forwards them by hand.
+
+**In the FRD:**
+
+> **FR-01.1.** When an enquiry is submitted, the system shall assign it to an active salesperson whose territory matches the enquiry's PIN code.
+>
+> **FR-01.2.** If no territory matches, the system shall assign the enquiry to the sales manager.
+>
+> **FR-01.3.** If the assigned salesperson has not opened the enquiry within 15 working minutes, the system shall notify the sales manager.
+>
+> **Acceptance criterion for FR-01.2.** Given an enquiry with an unmapped PIN code, when it is submitted, then it appears in the sales manager's queue.
+
+Each functional requirement carries the number of the business requirement it serves. That link, called traceability, shows what is affected when a need changes.
+
+## BRD and FRD template
+
+Copy these headings into a document and fill in each line.
+
+**BRD template**
+
+1. Problem statement: what is not working, for whom, and what it costs
+2. Objectives: the measures that should change, and by how much
+3. Scope: what is included and what is not
+4. Stakeholders: who decides, who uses it, who is affected
+5. Current and target process
+6. Business requirements, numbered BR-01, BR-02 and so on
+7. Business rules and exceptions
+8. Assumptions, constraints and risks
+9. Sign-off
+
+**FRD template**
+
+1. Overview, with a link to the approved BRD
+2. Roles and permissions
+3. Functional requirements, numbered FR-01.1 and traced to BR-01
+4. Workflows and screens
+5. Data fields and validation
+6. Integrations
+7. Notifications and reports
+8. Non-functional requirements
+9. Acceptance criteria and sign-off
 
 ## Where requirements usually go wrong
 

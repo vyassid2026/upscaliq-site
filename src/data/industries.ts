@@ -22,7 +22,7 @@ export const industries: Industry[] = [
     slug: 'pharmaceutical',
     name: 'Pharmaceutical',
     h1: 'Pharmaceutical Sales, Distribution and Field-Force Technology Consulting',
-    seoTitle: 'Pharma Field-Force & Sales Consulting | Upscaliq',
+    seoTitle: 'Pharma Field Force Consulting in India | Upscaliq',
     description:
       'Pharma process and technology consulting: field-force reporting, chemist and stockist workflows, distribution visibility and sales analytics.',
     cardText: 'Field-force reporting, chemist and stockist workflows, distribution visibility and adoption.',
@@ -55,7 +55,7 @@ export const industries: Industry[] = [
     slug: 'saas-technology',
     name: 'SaaS & Technology',
     h1: 'SaaS Product, Implementation and Sales Enablement Consulting',
-    seoTitle: 'SaaS Product, Implementation & Presales Consulting | Upscaliq',
+    seoTitle: 'SaaS Product & Presales Consulting | Upscaliq',
     description:
       'Consulting for SaaS companies: product enhancement, integrations, customer implementation, onboarding, product demos, presales and AI adoption.',
     cardText: 'Product enhancement, integrations, implementation, demos, presales and customer adoption.',

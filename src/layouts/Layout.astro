@@ -30,6 +30,7 @@ const baseLd: Record<string, unknown>[] = [
     '@type': ['Organization', 'ProfessionalService'],
     '@id': orgId,
     name: site.name,
+    alternateName: ['UpscaliQ', 'Upscaliq Consulting', 'upscaliq.com'],
     url: site.url,
     logo: new URL('/icon-512.png', site.url).href,
     image: ogImage,
@@ -49,7 +50,7 @@ const baseLd: Record<string, unknown>[] = [
     knowsAbout: ['Business growth strategy', 'Sales enablement', 'Presales consulting', 'Business process transformation', 'Business analysis', 'BRD and FRD documentation', 'Software implementation', 'MVP development', 'SaaS product enhancement', 'Website development', 'SEO, GEO and AEO', 'AI workflow automation', 'AI agents', 'Pharmaceutical sales technology'],
     contactPoint: [{ '@type': 'ContactPoint', contactType: 'sales', email: site.contact.email, telephone: site.contact.phoneE164, availableLanguage: ['English'], areaServed: 'Worldwide' }],
   },
-  { '@context': 'https://schema.org', '@type': 'WebSite', name: site.name, url: site.url, inLanguage: 'en-IN', publisher: { '@id': orgId } },
+  { '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${site.url}/#website`, name: site.name, alternateName: ['UpscaliQ', 'upscaliq.com'], url: `${site.url}/`, inLanguage: 'en-IN', publisher: { '@id': orgId } },
 ];
 if (breadcrumbs.length) {
   baseLd.push({
