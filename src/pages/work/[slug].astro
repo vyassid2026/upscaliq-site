@@ -5,6 +5,7 @@ import CtaBand from '../../components/CtaBand.astro';
 import { caseStudies, typeLabel, type CaseStudy } from '../../data/caseStudies';
 import { getService } from '../../data/services';
 import { getIndustry } from '../../data/industries';
+import { site } from '../../config/site';
 
 export function getStaticPaths() {
   return caseStudies.map((c) => ({ params: { slug: c.slug }, props: { c } }));
@@ -13,8 +14,24 @@ const { c } = Astro.props as { c: CaseStudy };
 const svc = c.services.map(getService).filter((x) => !!x);
 const inds = c.industries.map(getIndustry).filter((x) => !!x);
 const more = caseStudies.filter((x) => x.slug !== c.slug).slice(0, 3);
+const url = new URL(`/work/${c.slug}/`, site.url).href;
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  '@id': `${url}#article`,
+  headline: c.title,
+  description: c.description,
+  url,
+  mainEntityOfPage: url,
+  image: new URL('/og-image.png', site.url).href,
+  inLanguage: 'en-IN',
+  articleSection: 'Case study',
+  author: { '@type': 'Person', name: site.founder.name, url: new URL('/about/', site.url).href },
+  publisher: { '@id': `${site.url}/#organization` },
+  about: [...svc.map((s) => s!.navTitle), ...inds.map((i) => i!.name)],
+};
 ---
-<Layout title={c.seoTitle} description={c.description} breadcrumbs={[{ name: 'Our Work', href: '/work/' }, { name: c.title, href: `/work/${c.slug}/` }]}>
+<Layout title={c.seoTitle} description={c.description} ogType="article" jsonLd={[articleLd]} breadcrumbs={[{ name: 'Our Work', href: '/work/' }, { name: c.title, href: `/work/${c.slug}/` }]}>
   <PageHero eyebrow={typeLabel[c.type]} title={c.title} lede={c.description}>
     <Fragment slot="aside">
       {c.metrics ? (

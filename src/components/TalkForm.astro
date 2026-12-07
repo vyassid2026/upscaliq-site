@@ -29,10 +29,13 @@ const f = (n: string) => `${id}-${n}`;
         <optgroup label="Popular">
           {priorityCountries.map((c) => <option value={`${c.dial} ${c.iso}`} selected={c.iso === 'IN'}>{flag(c.iso)} {c.dial} · {c.name}</option>)}
         </optgroup>
-        <optgroup label="All countries">
-          {otherCountries.map((c) => <option value={`${c.dial} ${c.iso}`}>{flag(c.iso)} {c.dial} · {c.name}</option>)}
-        </optgroup>
+        <optgroup label="All countries" data-more-countries></optgroup>
       </select>
+      {/* The long country list sits in a <template> (not page text for search engines) and is
+          moved into the select the first time a visitor interacts with it. */}
+      <template data-more-countries-tpl>
+        {otherCountries.map((c) => <option value={`${c.dial} ${c.iso}`}>{flag(c.iso)} {c.dial} · {c.name}</option>)}
+      </template>
       <input id={f('phone')} name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required maxlength="16" aria-describedby={f('e-phone')} placeholder="98765 43210" />
     </div>
     <p class="err" id={f('e-phone')} hidden>Please enter a valid phone number (digits only).</p>
@@ -98,6 +101,14 @@ const f = (n: string) => `${id}-${n}`;
     const submit = form.querySelector<HTMLButtonElement>('.submit')!;
     const src = form.querySelector<HTMLInputElement>('[name="source_page"]')!;
     src.value = location.pathname;
+    const cc = form.querySelector<HTMLSelectElement>('select[name="country_code"]');
+    const tpl = form.querySelector<HTMLTemplateElement>('[data-more-countries-tpl]');
+    const group = form.querySelector<HTMLOptGroupElement>('[data-more-countries]');
+    const fillCountries = () => {
+      if (!tpl || !group || group.childElementCount) return;
+      group.append(tpl.content.cloneNode(true));
+    };
+    ['pointerdown', 'focus', 'keydown', 'touchstart'].forEach((ev) => cc?.addEventListener(ev, fillCountries, { once: true, passive: true }));
     const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input[name="name"], input[name="phone"], input[name="email"], textarea')];
 
     const check = (el: HTMLInputElement | HTMLTextAreaElement) => {
